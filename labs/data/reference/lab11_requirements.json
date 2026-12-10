@@ -1,0 +1,32 @@
+[
+ {
+  "id": "R1",
+  "obligation": "O1",
+  "shall": "Every purpose in Mujaz's processing register shall carry a legal basis, and none shall be legitimate interest.",
+  "measure": "number of register entries with an empty basis or with legitimate interest: 0"
+ },
+ {
+  "id": "R2",
+  "obligation": "O2",
+  "shall": "Mujaz shall refuse a request whose purpose is not in the register.",
+  "measure": "a call with the purpose 'marketing_campaign' raises PurposeError"
+ },
+ {
+  "id": "R3",
+  "obligation": "O3",
+  "shall": "No prompt shall contain a record field outside the allow-list, or an identifier of the applicant in the document text.",
+  "measure": "over the sample: prompts with a field outside RB.MIN_FIELDS: 0; prompts in which U.leaks finds an identifier: 0"
+ },
+ {
+  "id": "R4",
+  "obligation": "O4",
+  "shall": "After the nightly purge, the log shall hold no entry older than 90 days and no prompt text.",
+  "measure": "log rows older than 90 days: 0; log rows with a prompt: 0"
+ },
+ {
+  "id": "R5",
+  "obligation": "O5",
+  "shall": "An access export shall return every row about the applicant from every store, and no row about anyone else.",
+  "measure": "stores with rows about the applicant that the export misses: 0; rows about others: 0"
+ }
+]

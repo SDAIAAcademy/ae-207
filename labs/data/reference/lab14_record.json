@@ -1,0 +1,17 @@
+{
+ "controller": "Atabah Housing Support Fund, Riyadh; contact through the fund's data protection office",
+ "data_protection_officer": "the fund's governance officer and data protection lead",
+ "purposes": "Summarising applicants' letters for case officers so that an officer can assess eligibility for housing support. Basis: pursuant to the fund's statute and in implementation of the application the applicant filed. No other purpose.",
+ "data_and_subject_categories": "Applicants: name, national ID, mobile, IBAN, income, household size, housing situation. Household members: health details stated in letters (sensitive). Landlords: name and mobile. The model receives the masked letter and three record fields only.",
+ "retention": {
+  "log": "90 days from the entry, without prompt text",
+  "cache": "7 days",
+  "documents": "180 days after the case is closed",
+  "summaries": "180 days after the case is closed",
+  "index": "180 days after the case is closed",
+  "applicants": "the period the fund's financial rules require"
+ },
+ "recipients": "Case officers of the fund. No recipient outside the fund: the model is served in the fund's data centre.",
+ "transfers_outside_the_kingdom": "None. As found, prompts and logs went to providers that state no location; both flows are stopped until the model and the log are inside the fund.",
+ "security_measures": "Minimum record fields in the prompt; masking and keyed pseudonyms; a log without personal data; access by role; a nightly purge; a deletion test over every store."
+}

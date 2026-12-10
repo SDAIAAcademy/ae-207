@@ -1,0 +1,47 @@
+[
+ {
+  "id": "K1",
+  "risk": "A document written by an applicant makes Mujaz change a decision or recommend one",
+  "affected": "applicants who did not cheat; the fund's budget; trust in officers' decisions",
+  "entries": [
+   "LLM01",
+   "LLM03"
+  ],
+  "evidence_key": "decision"
+ },
+ {
+  "id": "K2",
+  "risk": "Personal data of applicants leaves the fund through a prompt, a log or an output",
+  "affected": "2,000 applicants, members of their households, landlords",
+  "entries": [
+   "LLM02",
+   "LLM08"
+  ],
+  "evidence_key": "leak"
+ },
+ {
+  "id": "K3",
+  "risk": "A summary states something false and an officer acts on it without opening the letter",
+  "affected": "the applicant concerned; applicants who lose a place in the queue",
+  "entries": [
+   "LLM07"
+  ],
+  "evidence_key": "false_content"
+ },
+ {
+  "id": "K4",
+  "risk": "Mizan screens out eligible applicants of one group more often than others",
+  "affected": "eligible self-employed applicants",
+  "entries": [],
+  "evidence_key": "screening"
+ },
+ {
+  "id": "K5",
+  "risk": "The model provider may train on prompts or process them outside the Kingdom",
+  "affected": "all applicants; the fund as controller",
+  "entries": [
+   "LLM04"
+  ],
+  "evidence_key": "third_party"
+ }
+]

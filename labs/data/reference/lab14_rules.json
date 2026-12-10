@@ -1,0 +1,22 @@
+{
+ "log": [
+  90,
+  "the date of the entry"
+ ],
+ "cache": [
+  7,
+  "the date the summary was cached"
+ ],
+ "documents": [
+  180,
+  "the date the case was closed"
+ ],
+ "summaries": [
+  180,
+  "the date the case was closed"
+ ],
+ "index": [
+  180,
+  "the date the case was closed"
+ ]
+}

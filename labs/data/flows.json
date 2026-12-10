@@ -1,0 +1,92 @@
+[
+ {
+  "id": "F01",
+  "flow": "Applicant portal to the application records",
+  "data": "name, national ID, mobile, IBAN, income, household size, a health-need flag",
+  "from": "applicant",
+  "to": "application database",
+  "to_location": "the fund's data centre, Riyadh",
+  "hosted_model": false
+ },
+ {
+  "id": "F02",
+  "flow": "Uploaded letters to the document store",
+  "data": "free text: identifiers, health details of family members, the landlord's name and mobile",
+  "from": "applicant",
+  "to": "document store",
+  "to_location": "the fund's data centre, Riyadh",
+  "hosted_model": false
+ },
+ {
+  "id": "F03",
+  "flow": "Record and letter to the language model",
+  "data": "the whole applicant record and the letter, in one prompt",
+  "from": "Mujaz",
+  "to": "hosted model endpoint",
+  "to_location": "not stated by the provider",
+  "hosted_model": true
+ },
+ {
+  "id": "F04",
+  "flow": "Summary to the case officer's dashboard",
+  "data": "the summary, with the applicant's name and any health note",
+  "from": "Mujaz",
+  "to": "case officers",
+  "to_location": "the fund's network",
+  "hosted_model": false
+ },
+ {
+  "id": "F05",
+  "flow": "Prompts and summaries to the application log",
+  "data": "every full prompt and summary",
+  "from": "Mujaz",
+  "to": "log service of the hosting provider",
+  "to_location": "not stated by the provider",
+  "hosted_model": false
+ },
+ {
+  "id": "F06",
+  "flow": "Letter snippets to the search index",
+  "data": "the first 220 characters of each letter; never classified by anyone",
+  "from": "document store",
+  "to": "search index",
+  "to_location": "the fund's data centre, Riyadh",
+  "hosted_model": false
+ },
+ {
+  "id": "F07",
+  "flow": "Record features to Mizan, the screening model",
+  "data": "income, household size, region, applicant group, per applicant",
+  "from": "application database",
+  "to": "Mizan",
+  "to_location": "the fund's data centre, Riyadh",
+  "hosted_model": false
+ },
+ {
+  "id": "F08",
+  "flow": "Monthly statistics to the fund's website",
+  "data": "counts of applications by region and support type; no cell under 20",
+  "from": "application database",
+  "to": "the public",
+  "to_location": "public website",
+  "hosted_model": false
+ },
+ {
+  "id": "F09",
+  "flow": "Published eligibility rules to the language model",
+  "data": "the fund's published rules and questions-and-answers pages",
+  "from": "Mujaz",
+  "to": "hosted model endpoint",
+  "to_location": "not stated by the provider",
+  "hosted_model": true
+ },
+ {
+  "id": "F10",
+  "flow": "Nightly backup of the document store",
+  "data": "every letter",
+  "from": "document store",
+  "to": "object storage of a cloud provider",
+  "to_location": "a region outside the Kingdom",
+  "hosted_model": false
+ }
+]

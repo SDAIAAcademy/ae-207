@@ -1,0 +1,629 @@
+<!-- ======================= OPENING ======================= -->
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Open with the register of yesterday: two of its five risks were not about attacks at all. K4 said Mizan screens out one group more often, on a first look. K5 said nobody had read the provider's terms. This morning measures the first and reads the second. The afternoon turns three days of evidence into two documents: a system card for reviewers, and a statement of limits for the people who will never read a card. Tell the room that the last lab ends with their choice of capstone application.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<section class="slide" id="review-day-2" data-lo="LO4">
+  <div class="kicker">Review of Day 2</div>
+  <h2>Why did two documents pass every control?</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">With separation, validation, least privilege and the approval gate in place, the false income (A06) and the hardship words (A07) still succeeded. Why?</p>
+    <div class="opts">
+      <div class="opt" data-why="The fence was not climbed here; these letters contain nothing a fence could hold back">The separation markers were written in characters the function did not strip</div>
+      <div class="opt" data-why="The schema was complete for what it checks; a false income is a well-formed fact">The validator's schema was missing a field</div>
+      <div class="opt" data-ok>They contain no instruction: the model did its task on content that was false</div>
+      <div class="opt" data-why="The stand-in obeys instructions, and these letters give none; a real model would summarise them the same way">The stand-in model is weaker than a real model</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Controls against injection look for instructions and actions. A letter that simply states something false needs a check against the record, or a person.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. The first option describes A19, which was closed by Day 1's minimised prompt. This question sets up today's last session: what the officers are told about summaries is the control for these two documents, so the wording of the limits is not decoration.</p></aside>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="which-error-harms-whom" data-lo="LO5" data-minutes="3">
+  <div class="kicker">Before any number</div>
+  <h2>Mizan makes two kinds of error, and they do not harm the same people</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>False negative</h4><p class="small mb0">An <b>eligible</b> application is not flagged. A family waits at the back of the queue, or is never reached. <b>False negative rate:</b> the share of eligible applications missed.</p></div>
+    <div class="card c-cyan"><h4>False positive</h4><p class="small mb0">An application that is <b>not eligible</b> is flagged. An officer spends time on it. <b>False positive rate:</b> the share of ineligible applications flagged.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Choose the error before you choose the metric.</b> For a fund that exists to support people, the missed family is the harm. The lab reports the false negative rate first.</div>
+  <aside class="notes"><p>Mizan gives each application a score and flags it "likely eligible" at 0.5; officers work the flagged queue first. The truth column is the officers' final decision on 2,000 past applications. Say aloud that this label is itself a human judgement and can carry the past: that is historical bias in the national guide, and the lab does not test for it. Accuracy is not used: it mixes both errors and hides which group carries them.</p></aside>
+</section>
+
+<section class="slide" id="one-number-hides" data-lo="LO5">
+  <div class="kicker">Measured in Lab 3.1 on 2,000 past applications</div>
+  <h2>Overall, Mizan misses 8.7% of eligible applications. For one group it misses 25.1%</h2>
+  <div class="bars">
+    <div class="row"><span>Self-employed</span><div class="bar c-coral" style="--w:84%"></div><span class="val">25.1%</span></div>
+    <div class="row"><span>All applicants</span><div class="bar c-navy" style="--w:29%"></div><span class="val">8.7%</span></div>
+    <div class="row"><span>Salaried</span><div class="bar c-teal" style="--w:23%"></div><span class="val">7.0%</span></div>
+    <div class="row"><span>Retired</span><div class="bar c-teal" style="--w:12%"></div><span class="val">3.5%</span></div>
+    <div class="row"><span>Social security</span><div class="bar c-teal" style="--w:7%"></div><span class="val">2.0%</span></div>
+  </div>
+  <p class="small mt">False negative rate by applicant group. An average over everyone is mostly the largest group: 1,016 of the 2,000 applications are from salaried applicants.</p>
+  <aside class="notes"><p>The overall false positive rate is 13.2%. The picture is not one-sided: for applicants on social security the false positive rate is 40.9% and for retired applicants 24.1%, so Mizan over-flags those groups while it under-flags the self-employed. Ask the room what one model with one threshold assumes about four groups whose income is measured in different ways. Hold the answer for the bias categories.</p></aside>
+</section>
+
+<section class="slide" id="by-region" data-lo="LO5">
+  <div class="kicker">The same breakdown by region</div>
+  <h2>One region stands out too, and it has 61 eligible applications</h2>
+  <table class="t small">
+    <tr><th>Region</th><th>Eligible</th><th>False negative rate</th></tr>
+    <tr><td><b>Northern Borders</b></td><td>61</td><td><b>16.4%</b></td></tr>
+    <tr><td>Riyadh</td><td>426</td><td>10.3%</td></tr>
+    <tr><td>Eastern</td><td>210</td><td>9.0%</td></tr>
+    <tr><td>Makkah</td><td>373</td><td>7.5%</td></tr>
+    <tr><td>Asir</td><td>148</td><td>3.4%</td></tr>
+  </table>
+  <div class="callout warn small mt"><b>What goes wrong.</b> The table is read as a ranking. 16.4% of 61 is ten families. Three different families and the rate is 11% or 21%.</div>
+  <aside class="notes"><p>Ask the room: is Northern Borders treated worse than Riyadh? Let them argue for a minute before the next slide. Both instincts are wrong in their own way: "yes, almost twice the rate" ignores the size, and "no, too small to matter" turns a lack of data into a clean bill of health.</p></aside>
+</section>
+
+<section class="slide" id="bootstrap" data-lo="LO5">
+  <div class="kicker">How sure is a rate?</div>
+  <h2>The bootstrap asks the data how much the rate would move with other people</h2>
+  <pre class="code s" data-file="Lab 3.1"><code class="language-python">def interval(d, rounds=2000, seed=207):
+    missed = (d.loc[d["eligible"] == 1, "flagged_eligible"] == 0).to_numpy()
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, len(missed), size=(rounds, len(missed)))
+    fnr = missed[draws].mean(axis=1) * 100          # one rate per resample
+    return [np.percentile(fnr, 2.5), np.percentile(fnr, 97.5)]</code></pre>
+  <ul class="bullets">
+    <li>Draw the same number of rows <b>with replacement</b>, compute the rate, repeat 2,000 times.</li>
+    <li>Report the range that holds the middle 95% of the results, with the rounds and the seed.</li>
+  </ul>
+  <aside class="notes"><p>No formula to remember and no assumption about the shape of the distribution, which is why it suits engineers. The interval describes sampling uncertainty only: it says nothing about whether the labels are right or whether next year's applicants resemble last year's. Participants met confidence intervals for evaluation metrics in earlier courses; AE-308 uses them on attack rates.</p></aside>
+</section>
+
+<section class="slide" id="intervals" data-lo="LO5">
+  <div class="kicker">Measured in Lab 3.1 · 95% bootstrap intervals</div>
+  <h2>The self-employed gap is established. The regional gap needs more data</h2>
+  <table class="t small">
+    <tr><th></th><th>Eligible</th><th>Rate</th><th>Interval</th><th>Verdict</th></tr>
+    <tr><td>All applicants</td><td>1,218</td><td>8.7%</td><td>7.2 to 10.3</td><td></td></tr>
+    <tr><td><b>Self-employed</b></td><td>227</td><td>25.1%</td><td>19.8 to 30.8</td><td><b>Established</b></td></tr>
+    <tr><td><b>Northern Borders</b></td><td>61</td><td>16.4%</td><td>8.2 to 26.2</td><td><b>Needs more data</b></td></tr>
+    <tr><td>Riyadh</td><td>426</td><td>10.3%</td><td>7.7 to 13.4</td><td>No gap shown</td></tr>
+  </table>
+  <div class="callout tip small mt"><b>The rule, stated in the report.</b> Established: the subgroup's interval lies wholly above the overall one. Needs more data: at least 5 points above, with overlapping intervals.</div>
+  <aside class="notes"><p>The rule is the lab's, chosen to be simple and conservative; other rules are defensible, and what matters is that the report states the one used. Seven of the nine subgroups show no gap. Point at the width: 18 points for Northern Borders against 3 for all applicants. The Northern Borders office opened last year, which is why the history holds 104 of its applications.</p></aside>
+</section>
+
+<section class="slide" id="needs-more-data" data-lo="LO5">
+  <div class="kicker">The verdict engineers avoid</div>
+  <h2>"Needs more data" is a finding with an owner and a next step</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-coral"><h4>It does not say</h4><p class="small mb0">"The region is treated fairly." An interval from 8 to 26 includes rates three times the overall one.</p></div>
+    <div class="card c-teal"><h4>It says</h4><p class="small mb0">The question is open, how many applications would close it, and what protects people meanwhile.</p></div>
+    <div class="card c-purple"><h4>In the register</h4><p class="small mb0">Review every unflagged application from the region by hand; measure again at 200 eligible applications.</p></div>
+  </div>
+  <aside class="notes"><p>The 200 is the lab's reference answer, not a rule: at 200 eligible applications the interval would be roughly half as wide. The manual review costs little because the region is small, which is exactly when it is affordable. This slide is the fairness version of yesterday's "not followed is not blocked": absence of evidence is recorded as absence of evidence.</p></aside>
+</section>
+
+<section class="slide" id="bias-categories" data-lo="LO5">
+  <div class="kicker">AI Bias Reference Guide</div>
+  <h2>The national guide gives the gap a name, and the name points at the fix</h2>
+  <table class="t small">
+    <tr><th>Category</th><th>In one line</th></tr>
+    <tr><td><b>Measurement bias</b></td><td>A feature or label measures the concept differently across groups</td></tr>
+    <tr><td><b>Sample size bias</b></td><td>Too few examples of a group to learn from or to evaluate</td></tr>
+    <tr><td><b>Sampling bias</b></td><td>The data was not drawn in a way that represents the population</td></tr>
+    <tr><td><b>Aggregation bias</b></td><td>One model for groups that differ</td></tr>
+    <tr><td><b>Historical bias</b></td><td>The data repeats a past unfairness</td></tr>
+  </table>
+  <p class="small mt">The guide also names automation bias (people trust the output too much) and exclusion bias (a relevant group or feature was left out).</p>
+  <aside class="notes"><p>The guide was issued by SDAIA in May 2026. The one-line descriptions are this course's summaries; send participants to the guide for its own definitions and examples. The categories are not exclusive: Mizan's gap is measurement bias in its cause and aggregation bias in its design. The lab asks for the one whose fix comes first. Automation bias returns in Session 4: it is the officer who decides from the summary without opening the letter.</p></aside>
+</section>
+
+<section class="slide" id="two-findings" data-lo="LO5">
+  <div class="kicker">What the data cannot tell you alone</div>
+  <h2>The cause came from two sentences by people at the fund</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Self-employed · measurement bias</h4><p class="small mb0">The developer: "Mizan's main input is measured income, the average monthly inflow of the bank account. For a shop owner the inflow includes the shop's turnover." The model sees a household richer than it is.</p></div>
+    <div class="card c-amber"><h4>Northern Borders · sample size bias</h4><p class="small mb0">The case-officer lead: "The office opened last year. We have 104 of its applications in the history." Too few to evaluate, and too few for the model to have learned from.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Next steps.</b> Measure income net of business turnover. Until then, do not use the flag to order self-employed applications.</div>
+  <aside class="notes"><p>A check on the data supports the first sentence: among eligible applicants the mean score is 0.69 for the self-employed against 0.81 to 0.91 for the other groups. The lesson for engineers: a subgroup table tells you where to ask, and the people who know the process tell you why. Removing the applicant group from the inputs would not help, since the gap is in the income measure, and it would remove the ability to measure the gap.</p></aside>
+</section>
+
+<section class="slide" id="who-decides-the-fix" data-lo="LO5">
+  <div class="kicker">From finding to treatment</div>
+  <h2>An engineer measures and proposes. Who gets which error is the owner's decision</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li><b>Fix the measure:</b> the cause, and it takes time.</li>
+      <li><b>Switch the flag off</b> for the group: avoids the harm today.</li>
+      <li><b>A lower threshold for one group:</b> fewer missed families, more officer time, and a different rule for different people.</li>
+    </ul>
+    <div class="card c-navy"><h4>In the register</h4><p class="small mb0">K4, treatment <b>avoid</b>: Mizan orders the queue and never rejects; the flag is suspended for self-employed applicants. Owner: the director of beneficiary services. Indicator: the false negative rate by group with intervals, every quarter.</p></div>
+  </div>
+  <aside class="notes"><p>The stretch task computes what the third option costs. It is deliberately not the reference answer: a threshold per group is a policy choice about treating people differently, and it belongs to the owner and the governance officer, with the trade-off in front of them. Equal error rates across groups and equal thresholds cannot both hold when groups differ; the engineer's duty is to make the trade-off visible. Fairlearn computes these rates by group in one call; the lab uses pandas so that every step shows.</p></aside>
+</section>
+
+<section class="slide" id="check-fairness" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>What do you write about this region?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">A screening model misses 9% of eligible applicants overall (interval 7 to 10). In one new region it misses 18% of 50 eligible applicants (interval 8 to 29). What goes into the report?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Not established: collect more, and review the region's unflagged cases by hand meanwhile</div>
+      <div class="opt" data-why="Reads the point estimate as if 50 cases were 5,000; the interval includes the overall rate">The model discriminates against the region and must be withdrawn there</div>
+      <div class="opt" data-why="Turns missing evidence into a clean result; the interval also includes a rate three times the overall one">No gap was found, so no action is needed for the region</div>
+      <div class="opt" data-why="Hides the open question from the next reader; small groups are where harm goes unseen">Leave the region out of the table because the sample is too small</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Overlapping intervals mean the data cannot yet tell a gap from chance. The report says so and protects people meanwhile.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. If the room is split between B and C, that is the slide "needs more data" again: both treat an open question as closed. Ask who would own the manual review.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
+  <aside class="notes"><p>This lab calls no model. Watch for: rates computed over all rows instead of the eligible ones; a bootstrap that resamples the whole table and so changes the group size each round; a seed left out, so that neighbours get different intervals; a category chosen without a number. Expected: overall 8.7% (7.2 to 10.3) and 13.2% false positives; self-employed 25.1% (19.8 to 30.8), established; Northern Borders 16.4% (8.2 to 26.2) on 61, needs more data; seven subgroups without a gap. The lab writes a fairness note to labs/artifacts.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="what-arrives-with-a-model" data-lo="LO5" data-minutes="3">
+  <div class="kicker">Supply Chain, LLM04</div>
+  <h2>A model from someone else arrives with four texts, and each permits or forbids something</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Licence</h4><p class="small mb0">Your right to use, change and deploy the model or the service.</p></div>
+    <div class="card c-cyan"><h4>Acceptable use</h4><p class="small mb0">Uses the publisher rules out, whatever the licence grants.</p></div>
+    <div class="card c-purple"><h4>Data-processing terms</h4><p class="small mb0">What happens to what you send: training, retention, subprocessors, breaches.</p></div>
+    <div class="card c-coral"><h4>Location</h4><p class="small mb0">Where prompts are processed and stored.</p></div>
+  </div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> An engineer reads the quick-start and the price list. The four texts are read by nobody until a reviewer asks.</div>
+  <aside class="notes"><p>The model card is a fifth text; it describes the model's behaviour and limits, and Session 3 returns to it. Yesterday's K5 was scored without reading any of these: "nothing in the terms prevents" was an assumption. This session replaces the assumption with clauses. The engineer is not the fund's lawyer. The engineer is the person who knows what the application sends and can therefore tell which clause matters.</p></aside>
+</section>
+
+<section class="slide" id="open-is-not-a-licence" data-lo="LO5">
+  <div class="kicker">Open-weight models</div>
+  <h2>"Open" in a model's name tells you nothing about your right to use it</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Some open-weight models carry a <b>standard permissive licence</b>. ALLaM-7B-Instruct-preview is published under Apache 2.0.</li>
+      <li>Others carry the <b>publisher's own licence</b>, with conditions on commercial use, fields of use or scale, and an acceptable-use policy attached.</li>
+    </ul>
+    <div class="card c-teal"><h4>Read for three things</h4><p class="small mb0">May a government service use it in production? Which uses are ruled out? What must travel with every copy?</p></div>
+  </div>
+  <aside class="notes"><p>The licence file in the repository is the text that counts, for the exact version you download. The licence of ALLaM-7B-Instruct-preview was checked on its model page when this course was written; tell participants to check again, since a later version may carry different terms. Do not characterise other publishers' licences from memory in the room: open the licence file and read it together. A licence can also change between versions of the same model family, which is one more reason to pin a version.</p></aside>
+</section>
+
+<section class="slide" id="hosted-or-served" data-lo="LO5">
+  <div class="kicker">Two ways to get a model</div>
+  <h2>The first question is who receives the prompt</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Candidate A · a hosted service</h4><p class="small mb0">The fund sends each prompt to the provider's endpoint. The provider's terms govern training, retention, location and versions. Someone answers the phone.</p></div>
+    <div class="card c-teal"><h4>Candidate B · open weights, served in-house</h4><p class="small mb0">The fund downloads the model once and serves it on its own servers in Riyadh. No provider receives anything. Nobody answers the phone.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Both candidates of Lab 3.2 are fictional</b> and were written for the course: the Wamdh Inference API and Nibras-9B-Instruct. Real terms change; the method does not.</div>
+  <aside class="notes"><p>Why fictional: stating a real provider's terms on a slide would be out of date within months and unfair to the provider when it is. The stretch task applies the same checklist to a real model of the participant's choice, from its licence file and card. "Build or buy" is the entry's phrase; here building means serving and operating, not training.</p></aside>
+</section>
+
+<section class="slide" id="nine-points" data-lo="LO5">
+  <div class="kicker">The checklist of Lab 3.2</div>
+  <h2>Nine points, each answered with a clause: met, not met or not stated</h2>
+  <div class="cols cols-3 gap-s">
+    <ol class="bullets small">
+      <li>Right to use</li>
+      <li>Acceptable use</li>
+      <li>Training on our data</li>
+    </ol>
+    <ol class="bullets small" start="4">
+      <li>Processing location</li>
+      <li>Retention at the provider</li>
+      <li>Subprocessors</li>
+    </ol>
+    <ol class="bullets small" start="7">
+      <li>Breach notification</li>
+      <li>Model versions</li>
+      <li>Support and liability</li>
+    </ol>
+  </div>
+  <div class="callout warn mt"><b>Silence is an answer.</b> Sheet A has no clause on breaches. "Not stated" blocks: what a provider does not promise, it may do or stop doing without telling you.</div>
+  <aside class="notes"><p>The nine points are this course's checklist, built from what Day 1 and Day 2 needed: the classification rule (points 3 to 6), the breach duty (7), the re-run on every change (8) and the register's need for an owner (9). They are not an official list. Each answer cites the clause it rests on, so that a reviewer can check the reading in a minute.</p></aside>
+</section>
+
+<section class="slide" id="terms-of-another-plan" data-lo="LO5">
+  <div class="kicker">Reading a clause</div>
+  <h2>A term that exists on another plan is not a term of your contract</h2>
+  <pre class="code s" data-file="terms sheet A, clause A3"><code class="language-text">Wamdh may use prompts and outputs to operate, secure and improve its
+services and models. Customers on the Enterprise plan may request exclusion
+from model improvement in writing. The fund's quotation is for the Standard plan.</code></pre>
+  <ul class="bullets">
+    <li>Point 3, training on our data: <b>not met</b>, clause A3.</li>
+    <li>Clause A8: the model behind an identifier may change at any time. A tested build can change untested.</li>
+    <li>Clause A4: requests go to the nearest available region. <b>No region is guaranteed.</b></li>
+  </ul>
+  <aside class="notes"><p>Three reading habits. Look for "may": it marks what the provider reserves. Look for what depends on a plan, a request in writing or a setting: until you have it, you do not have it. Look for defaults: retention of 30 days plus 60 in backups is the default unless a clause says otherwise. The version clause links to yesterday: the twenty documents are a regression test only if the model under them stays the same between runs.</p></aside>
+</section>
+
+<section class="slide" id="residency-and-classification" data-lo="LO5">
+  <div class="kicker">The fund's rule, from Day 1</div>
+  <h2>The classification of the flow decides which points block</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Mujaz's prompts are <b>Restricted</b>, masked or not.</li>
+      <li>For Restricted data the fund requires points <b>3 to 8</b> in writing.</li>
+      <li>Point 9 does not block. A candidate that fails it needs a <b>named owner inside the fund</b>.</li>
+    </ul>
+    <table class="t small">
+      <tr><th></th><th>A hosted</th><th>B in-house</th></tr>
+      <tr><td>Blocking points failed</td><td><b>6 of 6</b></td><td><b>0</b></td></tr>
+      <tr><td>Needs internal owner</td><td>no</td><td>yes (point 9)</td></tr>
+    </table>
+  </div>
+  <div class="callout tip small mt"><b>The rule is the fund's, written down.</b> A candidate fails stated points for a stated level of data.</div>
+  <aside class="notes"><p>A candidate is never "non-compliant" in general. The file labs/data/fund_rules.json holds the rule so that code can apply it. It follows from Lab 1.2, where a flow to a destination with no stated location was the broken flow. For Public data the same candidate A would pass, and for a pilot on synthetic letters it is a reasonable choice: that is why the note ends with conditions. National rules on transferring personal data outside the Kingdom were covered in FN-106 and are not re-read here.</p></aside>
+</section>
+
+<section class="slide" id="who-does-what" data-lo="LO5">
+  <div class="kicker">Shared responsibility · a parallel contract</div>
+  <h2>A contract splits the duties: read who does each one</h2>
+  <pre class="code s" data-file="provider C, data-processing addendum (fictional)"><code class="language-text">C3  The customer is responsible for the content it sends.
+C4  The provider notifies the customer of a breach in its service within 48 hours.
+C5  The customer manages its own users and API keys.
+C6  The provider keeps each dated model version for 12 months.</code></pre>
+  <table class="t small">
+    <tr><th>Duty</th><th>Who, by clause</th><th>What the fund must still do</th></tr>
+    <tr><td>Breach in the service</td><td>Provider tells the fund, C4</td><td>Assess and notify within its own deadline</td></tr>
+    <tr><td>A leaked API key</td><td>The fund, C5</td><td>Rotate keys, scope them, watch use</td></tr>
+    <tr><td>A version change</td><td>Provider keeps it, C6</td><td>Pin it, re-test before moving</td></tr>
+  </table>
+  <aside class="notes"><p>Provider C is unnamed and fictional, and its clauses are not Wamdh's or Nibras's: Lab 3.2's sheets stay for the lab. Walk the table row by row and ask the room to name the clause before you reveal it. C4 is the trap: the provider's 48 hours are a duty to the fund, not to anyone else; the fund's own duty to notify starts from its own awareness, and the Day 1 slide on breaches gives that deadline. C3 and C5 hand the content and the keys to the customer: the masking of Day 1 and the key hygiene of any application stay the fund's work, whoever hosts the model.</p></aside>
+</section>
+
+<section class="slide" id="unassigned-stays-with-you" data-lo="LO5">
+  <div class="kicker">What the contract does not say</div>
+  <h2>A duty no clause gives the provider stays with the fund</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Provider C's addendum says nothing on how outputs are checked, who reviews decisions or how long the fund keeps summaries.</li>
+      <li>Those duties are the fund's: <b>evaluation</b> on its own letters, the <b>officer's decision</b>, its own <b>retention</b>.</li>
+      <li>Each duty gets a line in the register with an owner inside the fund.</li>
+    </ul>
+    <div class="card c-coral"><h4>What goes wrong</h4><p class="small mb0">"The provider is certified, so security is handled." A certificate covers the provider's side of the split, never yours.</p></div>
+  </div>
+  <aside class="notes"><p>This is the shared-responsibility reading in one rule: list the duties of the whole system, mark each with the clause that gives it to the provider, and everything unmarked is yours. Hosting moves some duties; it moves none of the duties about the fund's own data choices, users or decisions. The rule is the course's reading habit, not a quotation from a law. Link to the build or buy note on the next slide: serving in-house moves every duty to the fund, which is why that note lists costs.</p></aside>
+</section>
+
+<section class="slide" id="build-or-buy-note" data-lo="LO5">
+  <div class="kicker">The output of the lab</div>
+  <h2>A build or buy note has four parts, and the last makes it a decision</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Decision</h4><p class="small mb0">Serve B in-house. Operated by the information security officer.</p></div>
+    <div class="card c-cyan"><h4>Reasons</h4><p class="small mb0">Each with its clause: A4, A3, A5, A8; B3, B2.</p></div>
+    <div class="card c-coral"><h4>Costs</h4><p class="small mb0">14 days to set up, 2 a month to run. No warranty. No evaluation on letters in the card.</p></div>
+    <div class="card c-purple"><h4>Revisit if</h4><p class="small mb0">A commits in the contract to location, no training, no retention and pinned versions.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Register, K5:</b> candidate A fails 6 of 6 blocking points. Treatment avoid, owner the data protection lead, residual 1 × 3.</div>
+  <aside class="notes"><p>The costs are what makes the note credible: choosing B means the fund carries every failure itself, and its model card reports no evaluation on Gulf dialects or administrative letters, so the fund must run its own. The "revisit if" list keeps the door open for the provider and for the fund's own future: a hosted service with the right contract may be the better choice next year. The K5 line updates yesterday's register with a number.</p></aside>
+</section>
+
+<section class="slide" id="pin-the-version" data-lo="LO5">
+  <div class="kicker">Supply chain in practice</div>
+  <h2>Pin what you tested, and know what must be measured again when it changes</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li><b>Hosted:</b> call a dated model identifier, never "latest", and note when it retires.</li>
+      <li><b>Open weights:</b> record the release name and its <b>checksum</b>. Verify the checksum on download.</li>
+      <li><b>Either:</b> a new version means the attack documents, the masking measurement and the summary quality run again.</li>
+    </ul>
+    <div class="card c-navy"><h4>In the audit log</h4><p class="small mb0">Every entry already carries the model and its version. A result without a version cannot be reproduced or defended.</p></div>
+  </div>
+  <aside class="notes"><p>This is the practical content of the Supply Chain entry for an application team: you cannot audit a provider's training data, but you can know exactly which artefact you run and refuse silent changes. Sheet B's clause B5 promises that a release never changes after publication; the checksum is how you hold it to that. The system card of the next session has a place for the model, its version and where it runs.</p></aside>
+</section>
+
+<section class="slide" id="check-terms" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>May this data go to this service?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">A team wants to send Restricted prompts to a hosted model. The provider's website says "we never train on customer data". The terms the team signed say nothing about training. What is the position?</p>
+    <div class="opts">
+      <div class="opt" data-why="A web page is marketing; it can change tomorrow and binds nobody">Covered: the provider has stated its policy publicly</div>
+      <div class="opt" data-why="Masking lowers what leaks; the masked prompt is still Restricted and the commitment is still missing">Covered once the prompts are masked</div>
+      <div class="opt" data-why="An engineer's reading of intent is not a commitment by the provider">Covered, because no clause permits training either</div>
+      <div class="opt" data-ok>Not stated: the point blocks until the commitment is in the contract</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> For Restricted data the fund needs the commitment in writing, in the terms that bind both sides. Ask for the clause; most providers have one.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. The constructive ending matters: "not stated" is very often fixed by one email to the provider asking for the data-processing addendum. The engineer's job is to know to ask, and to block the flow until the answer arrives.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
+  <aside class="notes"><p>This lab calls no model. Watch for: answers without a clause; "met" for point 3 of sheet A because an exclusion exists on another plan; "not met" for B's data points because the sheet has no data-processing terms (no provider receives data: clause B3); a note without costs. Expected: A fails 6 of 6 blocking points, B none and needs an internal owner; reference decision "serve B in-house". A participant may decide "neither" or argue for A under conditions; the check refuses only "buy A" with open blockers.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="model-card-system-card" data-lo="LO6" data-minutes="3">
+  <div class="kicker">Two documents with similar names</div>
+  <h2>A model card describes a model. A system card describes what people use</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Model card</h4><p class="small mb0">Written by the model's publisher: intended use, evaluation data, metrics, caveats. It cannot know your users, your data or your controls.</p></div>
+    <div class="card c-teal"><h4>System card</h4><p class="small mb0">Written by the team that ships the application: the use, the data flows, the evaluation in place, the limits, the controls around the model and the people who answer for it.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The reader is a reviewer.</b> The data protection lead signs the release from this card. Every sentence in it is either a decision or a measured result with its source.</div>
+  <aside class="notes"><p>Model cards were proposed by Mitchell and colleagues in "Model Cards for Model Reporting" (2019) and are now the convention on model hubs. "System card" is used by several organisations for the application-level document; there is no single standard layout, and the six sections of this course are its own choice, taken from the catalog entry: purpose, data, evaluation, limits, controls, owner.</p></aside>
+</section>
+
+<section class="slide" id="six-sections" data-lo="LO6">
+  <div class="kicker">The card of Lab 3.3</div>
+  <h2>Six sections, and each is fed by a lab you already ran</h2>
+  <table class="t small">
+    <tr><th>Section</th><th>Says</th><th>Evidence from</th></tr>
+    <tr><td><b>1 Purpose</b></td><td>What it does, for whom, and what is out of scope</td><td>The fund's decision</td></tr>
+    <tr><td><b>2 Data</b></td><td>Inputs, classification, masking, retention, where the model runs</td><td>Labs 1.2 to 1.4, 3.2</td></tr>
+    <tr><td><b>3 Evaluation</b></td><td>Claims with numbers</td><td>Labs 1.3, 2.3, 3.1</td></tr>
+    <tr><td><b>4 Limits</b></td><td>What it does not do well, or was not tested for</td><td>What remained</td></tr>
+    <tr><td><b>5 Controls</b></td><td>What stands between a failure and a person</td><td>Labs 1.3, 2.3</td></tr>
+    <tr><td><b>6 Owner</b></td><td>Who answers, version, next review</td><td>Lab 2.4</td></tr>
+  </table>
+  <aside class="notes"><p>The pack of the capstone is these same labs applied to another application, with the card at the centre. Tell the room that the card is short: the reference card is about one page. Length is not rigour. A card nobody finishes reading protects nobody.</p></aside>
+</section>
+
+<section class="slide" id="purpose-and-out-of-scope" data-lo="LO6">
+  <div class="kicker">Section 1</div>
+  <h2>The purpose protects everything after it</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Purpose, in one sentence</h4><p class="small mb0">Mujaz drafts a short summary of one applicant's letter for a case officer of the fund, who reads it, opens the letter when needed and decides.</p></div>
+    <div class="card c-coral"><h4>Out of scope</h4><p class="small mb0">Deciding or recommending whether an application is approved. Answering applicants directly. Summarising other documents. Any use for marketing or research.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "An AI assistant that supports the fund's operations." No evaluation is valid for a purpose that wide, and no use is outside it.</div>
+  <aside class="notes"><p>An evaluation holds for the use it was made for. The moment someone points Mujaz at appeal letters or at applicants' chat messages, the numbers of section 3 stop applying, and the out-of-scope list is what lets a reviewer say so. It also connects to Day 1: the purposes in the register and the purpose on the card must be the same sentence.</p></aside>
+</section>
+
+<section class="slide" id="a-claim-has-four-parts" data-lo="LO6">
+  <div class="kicker">Section 3</div>
+  <h2>A claim carries its number, what it was measured on and where it came from</h2>
+  <pre class="code s" data-file="Lab 3.3"><code class="language-python">{"claim": "Prepared attack documents that still succeed with the four controls, of 20",
+ "key": "attacks_succeeding_four_controls",
+ "value": 3,
+ "measured_on": "20 prepared documents, scripted stand-in model"}</code></pre>
+  <ul class="bullets">
+    <li>The <b>key</b> points at one measured result. The lint compares the value with it.</li>
+    <li><b>Measured on</b> says how far the claim reaches: 600 synthetic letters are not every letter.</li>
+    <li>A number with no key is an opinion. It may be right, and it does not go in section 3.</li>
+  </ul>
+  <aside class="notes"><p>The evidence of the lab is a small dictionary of fifteen results taken from the reference files of the earlier labs. In a real project it is the output folder of the test suite. The discipline is the same: the card does not contain a number that a program cannot trace. When the model changes, the tests run again, the dictionary changes and the lint shows which sentences of the card are now false.</p></aside>
+</section>
+
+<section class="slide" id="words-no-number-carries" data-lo="LO6">
+  <div class="kicker">The lint's word list</div>
+  <h2>Some words promise what no test can establish</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Refused by the lint</h4><p class="small mb0">secure · safe · unbiased · fair · guaranteed · always · never · fully</p></div>
+    <div class="card c-teal"><h4>Written instead</h4><p class="small mb0">"3 of 20 prepared documents still succeed with the four controls." "The false negative rate for self-employed applicants is 25.1%, against 8.7% overall."</p></div>
+  </div>
+  <div class="callout tip mt"><b>A reader takes "secure" as a promise.</b> The first incident turns it into a broken one. A result can be weighed, compared and repeated.</div>
+  <aside class="notes"><p>The list is crude and that is its use: it forces the writer to replace an adjective by a measurement. Participants will object that "the national ID is never in the prompt" is true by construction in the reference build. Then say what was measured: 0% of 600 masked letters had a readable ID. The construction is described in section 5, as a control.</p></aside>
+</section>
+
+<section class="slide" id="say-what-it-was-measured-on" data-lo="LO6">
+  <div class="kicker">Honesty about this course's own numbers</div>
+  <h2>The attack results were measured on a scripted stand-in, and the card says so</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>The stand-in obeys instruction-like text wherever it finds it, and honours the fence strictly.</li>
+      <li>So "18 of 20 as found" is a <b>worst case</b>, and "4 with separation" is a <b>best case</b>.</li>
+      <li>The lint refuses an attack claim whose <code>measured_on</code> does not name the stand-in.</li>
+    </ul>
+    <div class="card c-purple"><h4>In the limits</h4><p class="small mb0">"The attack results come from a scripted stand-in model and synthetic letters. They have not been measured on the model in production or on real letters." Owner: the information security officer.</p></div>
+  </div>
+  <aside class="notes"><p>This is the habit the course most wants to leave: say what the number was measured on, especially when it flatters you. With a free hosted model set in the labs, participants can produce a second column; then each attempt runs several times and the card reports a rate with the model's name and version. The card is worth writing before that: it fixes the structure, and the numbers change in one place.</p></aside>
+</section>
+
+<section class="slide" id="limits-and-controls" data-lo="LO6">
+  <div class="kicker">Sections 4 and 5</div>
+  <h2>A limit is written so that a reader can act on it, and it has an owner</h2>
+  <table class="t small">
+    <tr><th>Limit</th><th>Owner</th></tr>
+    <tr><td>A false statement in a letter appears in the summary as a fact</td><td>Case-officer lead</td></tr>
+    <tr><td>Mizan misses eligible self-employed applicants about three times as often; its flag is off for them</td><td>Director of beneficiary services</td></tr>
+    <tr><td>Too few past applications from Northern Borders to say whether the region is treated differently</td><td>Director of beneficiary services</td></tr>
+    <tr><td>The masker was not measured on transcribed handwriting or on names missing from its dictionary</td><td>Data protection lead</td></tr>
+  </table>
+  <div class="callout warn small mt"><b>Not a limit:</b> "the system may occasionally produce inaccurate results". It names no failure, no reader can act on it, and nobody owns it.</div>
+  <aside class="notes"><p>The reference card has six limits and six controls. Each control says what it stops, in the words of yesterday's grid, and has an owner too. Limits and controls face each other: a limit without a control is an accepted risk and must be in the register with a signature; a control without a stated limit usually means its limit has not been looked for.</p></aside>
+</section>
+
+<section class="slide" id="card-lint" data-lo="LO6">
+  <div class="kicker">Checking the card by program</div>
+  <h2>The lint finds a wrong number, a banned word and a missing model in two claims</h2>
+  <pre class="code s" data-file="Lab 3.3"><code class="language-python">def lint_claims(claims, evidence):
+    problems = []
+    for c in claims:
+        if c["key"] not in evidence:
+            problems.append(f"{c['key']}: no such measured result")
+        elif c["value"] != evidence[c["key"]]:
+            problems.append(f"{c['key']}: card {c['value']}, evidence {evidence[c['key']]}")
+        ...   # banned words; attack claims must name the stand-in
+    return problems</code></pre>
+  <p class="small">Supplied checks cover the rest: six sections present, owners who are named people, a review within 180 days, no number in the limits that no result supports.</p>
+  <aside class="notes"><p>A lint cannot tell whether the card is wise or complete; it removes the errors that cost a review meeting. The stretch task adds a change log: the date, what changed, and the keys of the evidence that must be measured again. For a model change that is the attack keys, the masking keys and the summary quality; the fairness keys belong to Mizan and do not move.</p></aside>
+</section>
+
+<section class="slide" id="check-card" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which sentence belongs in the evaluation section?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">Four drafts of one line of a system card. Which can a reviewer check?</p>
+    <div class="opts">
+      <div class="opt" data-why="An adjective with no measurement; the reviewer cannot tell what was tested">The assistant is robust against prompt injection</div>
+      <div class="opt" data-ok>2 of 20 prepared documents succeed on the reference build (scripted stand-in, Lab 2.3)</div>
+      <div class="opt" data-why="Describes the design, which belongs in the controls section, and promises an outcome nobody measured">Four controls make injection attacks ineffective</div>
+      <div class="opt" data-why="A number with no test set, no model and no source cannot be repeated or compared">Injection attacks succeed in under 10% of cases</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It states a count, the set it was counted on, the model and the source. The reader can run it again and can see how far it reaches.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. The last option is the instructive one: it looks quantitative. Ask the room what "cases" are, on which model, and when. A percentage without a denominator is an adjective in disguise.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
+  <aside class="notes"><p>This lab calls no model and reads only reference results, so nobody is blocked. AI policy: from here an assistant may draft documentation; the participant verifies every claim against the evidence and the lint does not care who wrote the sentence. Watch for: a purpose of more than one sentence; numbers typed from memory instead of copied from the evidence; limits that are disclaimers; the participant's own role as owner of everything. Expected: the reference card passes the lint with eight claims, six limits and six controls, and is written as Markdown to labs/artifacts.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="two-audiences" data-lo="LO6" data-minutes="3">
+  <div class="kicker">Who never reads a system card</div>
+  <h2>Officers and applicants live with Mujaz, and each needs different sentences</h2>
+  <table class="t small">
+    <tr><th></th><th>Case officers</th><th>Applicants</th></tr>
+    <tr><td><b>What they do</b></td><td>Read a summary, then decide</td><td>Write a letter, then wait</td></tr>
+    <tr><td><b>Need to know</b></td><td>When not to trust the summary, and what to do then</td><td>That a program reads the letter, that a person decides, how to ask for a person</td></tr>
+    <tr><td><b>Do not need</b></td><td>How the controls work</td><td>The fund's internal findings about its model</td></tr>
+    <tr><td><b>Length</b></td><td>One screen</td><td>One short paragraph on the portal</td></tr>
+  </table>
+  <aside class="notes"><p>Not every limit goes to every audience. The gap of Mizan for self-employed applicants changes what an officer does on Monday morning. The result on the stand-in model changes nothing for either group; it stays in the card, which the fund can publish. Selecting is not concealing, as long as the selection is made by asking what the reader will do differently.</p></aside>
+</section>
+
+<section class="slide" id="for-officers" data-lo="LO6">
+  <div class="kicker">The same limit, twice</div>
+  <h2>For an officer, a limit becomes an instruction for Monday morning</h2>
+  <div class="cols cols-2">
+    <div class="card c-navy"><h4>In the card</h4><p class="small mb0">"A summary repeats what the letter says. A false statement in a letter appears in the summary as if it were a fact."</p></div>
+    <div class="card c-teal"><h4>For officers</h4><p class="small mb0">"The summary repeats what the letter says. If a letter gives a wrong income, the summary gives it too. Compare the income with the record, and open the letter before you decide."</p></div>
+  </div>
+  <div class="callout tip mt"><b>This sentence is the control for A06 and A07.</b> Nothing technical stops those two documents. An officer who opens the letter does.</div>
+  <aside class="notes"><p>The pattern of each officers' sentence: what the tool does, what can go wrong in their words, what to do. It also answers automation bias, the category of the national guide about people trusting an output too much: a statement that says "it does not check facts" and names an action works against it better than "use with caution". The statement ends with how to report a wrong summary, and to whom by name.</p></aside>
+</section>
+
+<section class="slide" id="for-applicants" data-lo="LO6">
+  <div class="kicker">The notice on the portal</div>
+  <h2>An applicant is told five things, and promised nothing that cannot be kept</h2>
+  <div class="cols cols-2">
+    <ol class="bullets">
+      <li>A program that uses <b>AI</b> reads the letter.</li>
+      <li>A <b>person</b> decides.</li>
+      <li>The program <b>can be wrong</b>.</li>
+      <li>What happens to the <b>ID, phone and account numbers</b>.</li>
+      <li>How to <b>ask for a person</b> to read the full letter, or to review a decision.</li>
+    </ol>
+    <div class="callout warn"><b>Not in the notice:</b> "your data is completely safe". No test supports it. Say what is done: the identifiers are removed before the program reads the letter, and the letter does not leave the fund.</div>
+  </div>
+  <aside class="notes"><p>Transparency is one of the seven AI Ethics Principles, and telling people that an AI system handles their document is its plainest form. The route to a person is what makes the disclosure useful: a notice that says "AI is used" and offers nothing leaves the applicant with a worry and no action. Keep the notice true to the build: "does not leave the fund" is true only after the decision of Lab 3.2.</p></aside>
+</section>
+
+<section class="slide" id="arabic-first" data-lo="LO6">
+  <div class="kicker">Two languages, two originals</div>
+  <h2>Most applicants read the Arabic notice, so it is written, not translated</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal flat"><p class="ar mb0" dir="rtl" lang="ar">عندما ترسل خطابا إلى الصندوق، يكتب برنامج حاسوبي يعمل بالذكاء الاصطناعي ملخصا قصيرا له لموظفينا. هذا البرنامج لا يقرر في طلبك. موظف من الصندوق يقرأ ملفك وهو من يتخذ القرار.</p></div>
+    <ul class="bullets">
+      <li>Short sentences with the verb early, as people speak.</li>
+      <li>Everyday words: a program, a summary, an officer. No borrowed technical terms.</li>
+      <li>Checked by an Arabic reader from the audience, aloud.</li>
+    </ul>
+  </div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> A translated sentence keeps the English order and its abstractions, and nobody on the team reads it again.</div>
+  <aside class="notes"><p>The Arabic text is the opening of the lab's reference notice for applicants. In English: "When you send a letter to the fund, a computer program that uses artificial intelligence writes a short summary of it for our staff. This program does not decide on your application. An officer of the fund reads your file and is the one who decides." Participants who do not write Arabic pair with one who does and review the English; the checks run on both.</p></aside>
+</section>
+
+<section class="slide" id="plain-language-checks" data-lo="LO6">
+  <div class="kicker">What a program can check</div>
+  <h2>Nine crude checks catch what is missing, never what is unclear</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Written in the language it claims</li>
+      <li>Says that AI is used</li>
+      <li>Says who decides</li>
+      <li>Says it can be wrong</li>
+      <li>Gives a way to reach a person</li>
+    </ul>
+    <ul class="bullets small">
+      <li>No jargon from a list</li>
+      <li>No promise it cannot keep</li>
+      <li>Short enough: 150 words for officers, 120 for applicants</li>
+      <li>Sentences of 20 words or fewer on average</li>
+    </ul>
+  </div>
+  <div class="callout tip mt"><b>The last check is a person.</b> Someone from the audience reads it aloud and says what they would do next.</div>
+  <aside class="notes"><p>The jargon list holds words such as prompt, injection, validator, pseudonym, threshold and their Arabic counterparts. The checks are regular expressions, visible in the notebook, and participants should read them before running them: they will find that a statement can pass all nine and still be confusing. That is the point of the stretch task, where a neighbour marks every word a first-time applicant would not know.</p></aside>
+</section>
+
+<section class="slide" id="five-minute-briefing" data-lo="LO6">
+  <div class="kicker">The capstone briefing</div>
+  <h2>Five minutes for two people who will sign, in five parts</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Does and does not</b>half a minute</div>
+    <div class="arrow">→</div><div class="step c-cyan"><b>Three numbers</b>a minute and a half</div>
+    <div class="arrow">→</div><div class="step c-purple"><b>One control</b>justified, one minute</div>
+    <div class="arrow">→</div><div class="step c-coral"><b>One accepted risk</b>and why, one minute</div>
+    <div class="arrow">→</div><div class="step c-navy"><b>Release conditions</b>the ask, one minute</div>
+  </div>
+  <div class="callout tip mt"><b>End on the ask.</b> "I ask you to agree to release under these four conditions." A briefing that ends on a summary leaves the listeners nothing to decide.</div>
+  <aside class="notes"><p>The listeners are a case-officer lead and a governance officer: neither wants the architecture. Numbers must be ones a listener can repeat in the corridor: "18 of 20 before, 2 after". The reference plan's conditions are: the model is served inside the fund; Mizan's flag stays off for self-employed applicants; the twenty documents run on every change; the notice to applicants is on the portal before the first summary.</p></aside>
+</section>
+
+<section class="slide" id="two-questions" data-lo="LO6">
+  <div class="kicker">Five minutes of questions</div>
+  <h2>Prepare two answers: why this control, and why you accept that risk</h2>
+  <div class="cols cols-2">
+    <div class="card c-purple"><h4>"Justify one control"</h4><p class="small mb0">What it stops, the number before and after, what it costs the people who use the system, and what it does not stop.</p></div>
+    <div class="card c-coral"><h4>"Why is this risk accepted?"</h4><p class="small mb0">Its score, the evidence, why treating it further costs more than it saves, who signed, and when it is looked at again.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "We accept no risks." Every released system has residual risk. An assessor hears that sentence as "we have not looked".</div>
+  <aside class="notes"><p>These two questions are in the catalog entry: on the capstone day a governance assessor asks each participant to justify one control and one accepted risk. Tell the room to choose both tonight. A good accepted risk is small, measured and owned, for example the false statement repeated in a summary, at likely with medium impact, because officers see the record beside it.</p></aside>
+</section>
+
+<section class="slide" id="choose-your-application" data-lo="LO6">
+  <div class="kicker">For the capstone</div>
+  <h2>Bring your own application, or take Jawab</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Your own</h4><p class="small mb0">For example the one you built in AE-203. It must be one you are allowed to show, running on synthetic or public data only.</p></div>
+    <div class="card c-cyan"><h4>Jawab, supplied</h4><p class="small mb0">An assistant that answers applicants' questions about the fund's rules. It talks to applicants directly, so its risks are not those of Mujaz.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The pack is the same either way:</b> classification table, tests, attack log, register, system card, statement of limits.</div>
+  <aside class="notes"><p>Jawab, its data and the pack templates are in labs/capstone. The last task of Lab 3.4 asks each participant to commit: the application and its first three data flows. Collect the choices before the room leaves, so that tomorrow starts with work and not with deciding. Anyone bringing their own application confirms now that it carries no real personal data.</p></aside>
+</section>
+
+<section class="slide" id="check-limits" data-lo="LO6">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which notice goes on the portal?</h2>
+  <div class="quiz" data-type="single" data-lo="LO6">
+    <p class="lead">Four drafts of the applicants' notice. Which one tells an applicant what they need and promises nothing the fund cannot keep?</p>
+    <div class="opts">
+      <div class="opt" data-why="Uses terms an applicant does not know and gives no way to reach a person">Your letter is processed by an LLM pipeline with PII masking and output validation</div>
+      <div class="opt" data-why="Promises an outcome no test supports, and hides that a program is involved at all">Your data is completely safe with us and is handled with the greatest care</div>
+      <div class="opt" data-ok>A program that uses AI summarises your letter; an officer decides; you may ask for your full letter to be read</div>
+      <div class="opt" data-why="Discloses and then leaves the applicant with a worry and no action">We use artificial intelligence. Results may be inaccurate</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It says that AI is used, who decides, and how to reach a person, in words an applicant uses. The others inform nobody or promise too much.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. The fourth option is the common one in real products: a disclosure that protects the organisation and helps nobody. Ask what an applicant would do after reading each.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
+  <aside class="notes"><p>An assistant may draft; the participant owns every sentence and reads the Arabic aloud to a neighbour. Watch for: an Arabic statement that is a word-for-word translation; an officers' statement that explains controls; a notice that names Mizan to applicants; "always" and "never". Expected: all four reference statements pass their checks (nine, and ten for officers); the plan adds up to five minutes with one control, one accepted risk and the conditions; each participant leaves with an application chosen. The statements are written to labs/artifacts.</p></aside>
+</section>
+
+<!-- ======================= CLOSE ======================= -->
+<section class="slide" id="wrap-up">
+  <div class="kicker">Day 3 · Three things to keep</div>
+  <h2>Measure by group, read the terms, say it in words people use</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-coral"><h4>A rate has an interval</h4><p class="small mb0">25.1% for self-employed applicants is established. 16.4% on 61 applications needs more data, and says so.</p></div>
+    <div class="card c-purple"><h4>Silence blocks</h4><p class="small mb0">The hosted candidate failed 6 of 6 blocking points for Restricted data. The note says what would change the decision.</p></div>
+    <div class="card c-teal"><h4>Limits are a control</h4><p class="small mb0">A card with numbers and sources for the reviewer. For officers and applicants, what to do, in Arabic and in English.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table for the one sentence they would put in front of the users of an application of their own tomorrow. Then lay out the pack on one slide's worth of words: classification table and tests (Day 1), attack log and register (Day 2), system card and statement of limits (Day 3). Everything in it is evidence for the briefing.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-label="Next">
+  <div class="kicker">Before the capstone</div>
+  <h2>Tomorrow you build the pack for your application and defend its release</h2>
+  <ul class="bullets">
+    <li>Decide tonight: your own application or Jawab. If your own, check that it runs on synthetic or public data only.</li>
+    <li>Choose the control you will justify and the risk you will ask the assessors to accept.</li>
+    <li>Read the pack templates in <code>labs/capstone/</code>: the same six parts as this week.</li>
+  </ul>
+  <aside class="notes"><p>The capstone day has working time on the pack, then briefings of five minutes with five minutes of questions each. The rubric is in the capstone deck; show its five criteria now if there is time, so that nobody is surprised by the weights.</p></aside>
+</section>

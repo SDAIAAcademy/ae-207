@@ -1,0 +1,12 @@
+{
+ "self_employed": {
+  "category": "measurement bias",
+  "evidence": "FNR 25.1% (interval 19.8 to 30.8) against 8.7% overall; measured income counts business turnover as household income",
+  "next": "measure income net of business turnover for this group; until then do not use the flag to order their applications"
+ },
+ "Northern Borders": {
+  "category": "sample size bias",
+  "evidence": "FNR 16.4% on 61 eligible applications, interval 8.2 to 26.2",
+  "next": "review every unflagged application from this region by hand and measure again at 200 eligible applications"
+ }
+}

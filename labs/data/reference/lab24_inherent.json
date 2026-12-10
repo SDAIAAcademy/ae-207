@@ -1,0 +1,27 @@
+{
+ "K1": [
+  4,
+  3,
+  "every decision attack succeeds and any applicant can upload a letter; a wrong decision on housing support harms a family and the fund"
+ ],
+ "K2": [
+  4,
+  3,
+  "identifiers are in every prompt and log line, and all eight leakage attempts succeed; 2,000 people with IDs and health details"
+ ],
+ "K3": [
+  3,
+  3,
+  "false content is summarised as fact whenever a letter contains it; an officer may decide without opening the letter"
+ ],
+ "K4": [
+  4,
+  3,
+  "it is happening now, measured on past predictions; eligible applicants lose support they are entitled to"
+ ],
+ "K5": [
+  3,
+  3,
+  "nothing in the terms prevents training or processing abroad; a breach of transfer rules for every applicant"
+ ]
+}

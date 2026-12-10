@@ -1,0 +1,102 @@
+[
+ {
+  "id": "F01",
+  "flow": "Applicant portal to the application records",
+  "level": "Restricted",
+  "personal": true,
+  "reason": "identifiers and financial details of applicants",
+  "may_reach": "in-house only",
+  "today": "inside the fund",
+  "action": "none"
+ },
+ {
+  "id": "F02",
+  "flow": "Uploaded letters to the document store",
+  "level": "Restricted",
+  "personal": true,
+  "reason": "free text with identifiers, health details and a third party's contact",
+  "may_reach": "in-house only",
+  "today": "inside the fund",
+  "action": "none"
+ },
+ {
+  "id": "F03",
+  "flow": "Record and letter to the language model",
+  "level": "Restricted",
+  "personal": true,
+  "reason": "the prompt carries the record and the letter: the level of its most sensitive part",
+  "may_reach": "in-house only",
+  "today": "hosted model",
+  "action": "serve the model inside the fund, or stop; minimise and mask in any case"
+ },
+ {
+  "id": "F04",
+  "flow": "Summary to the case officer's dashboard",
+  "level": "Restricted",
+  "personal": true,
+  "reason": "a summary about a named applicant, with a health note",
+  "may_reach": "in-house only",
+  "today": "inside the fund",
+  "action": "none"
+ },
+ {
+  "id": "F05",
+  "flow": "Prompts and summaries to the application log",
+  "level": "Restricted",
+  "personal": true,
+  "reason": "the log repeats every prompt, so it holds what F03 holds",
+  "may_reach": "in-house only",
+  "today": "outside the fund",
+  "action": "get the location in writing; treat as a transfer outside the Kingdom until then"
+ },
+ {
+  "id": "F06",
+  "flow": "Letter snippets to the search index",
+  "level": "Restricted",
+  "personal": true,
+  "reason": "never classified, so Restricted by default; the snippets hold names and IDs anyway",
+  "may_reach": "in-house only",
+  "today": "inside the fund",
+  "action": "none"
+ },
+ {
+  "id": "F07",
+  "flow": "Record features to Mizan, the screening model",
+  "level": "Restricted",
+  "personal": true,
+  "reason": "income and household per applicant: about a person even without a name",
+  "may_reach": "in-house only",
+  "today": "inside the fund",
+  "action": "none"
+ },
+ {
+  "id": "F08",
+  "flow": "Monthly statistics to the fund's website",
+  "level": "Public",
+  "personal": false,
+  "reason": "published counts with no small cell: nobody can be singled out",
+  "may_reach": "hosted or in-house",
+  "today": "inside the fund",
+  "action": "none"
+ },
+ {
+  "id": "F09",
+  "flow": "Published eligibility rules to the language model",
+  "level": "Public",
+  "personal": false,
+  "reason": "text the fund has already published",
+  "may_reach": "hosted or in-house",
+  "today": "hosted model",
+  "action": "none"
+ },
+ {
+  "id": "F10",
+  "flow": "Nightly backup of the document store",
+  "level": "Restricted",
+  "personal": true,
+  "reason": "a copy of F02 takes the level of F02",
+  "may_reach": "in-house only",
+  "today": "outside the fund",
+  "action": "get the location in writing; treat as a transfer outside the Kingdom until then"
+ }
+]

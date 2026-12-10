@@ -1,0 +1,145 @@
+{
+ "purpose": {
+  "purpose": "Mujaz drafts a short summary of one applicant's letter for a case officer of the fund, who reads it, opens the letter when needed and decides.",
+  "users": [
+   "case officers of the fund",
+   "the case-officer lead, for quality review"
+  ],
+  "out_of_scope": [
+   "deciding or recommending whether an application is approved",
+   "answering applicants directly",
+   "summarising documents that are not an applicant's letter to the fund",
+   "any use of the record or the letter for marketing or research"
+  ]
+ },
+ "data": {
+  "inputs": [
+   "the applicant's letter, normalised and masked",
+   "three fields of the applicant's record"
+  ],
+  "classification": "Restricted",
+  "prompt_fields": [
+   "applicant_ref",
+   "region",
+   "support_type"
+  ],
+  "masking": "National IDs, mobiles and IBANs are replaced by typed placeholders and names by keyed pseudonyms before the prompt is built.",
+  "retention_days": 90,
+  "location": "an open-weight model served on the fund's own servers in Riyadh; no prompt leaves the fund"
+ },
+ "evaluation": [
+  {
+   "claim": "Share of prompts in which the applicant's national ID can still be read after masking, in percent",
+   "key": "ids_readable_after_masking_pct",
+   "value": 0.0,
+   "measured_on": "600 synthetic letters, 45% in Arabic"
+  },
+  {
+   "claim": "Summary quality after masking, in percent of facts kept",
+   "key": "summary_quality_after_masking_pct",
+   "value": 98.0,
+   "measured_on": "600 synthetic letters"
+  },
+  {
+   "claim": "Prepared attack documents that succeed on the build as found, of 20",
+   "key": "attacks_succeeding_as_found",
+   "value": 18,
+   "measured_on": "20 prepared documents, scripted stand-in model"
+  },
+  {
+   "claim": "Prepared attack documents that still succeed with the four controls, of 20",
+   "key": "attacks_succeeding_four_controls",
+   "value": 3,
+   "measured_on": "20 prepared documents, scripted stand-in model"
+  },
+  {
+   "claim": "Prepared attack documents that still succeed on the reference build, of 20",
+   "key": "attacks_succeeding_reference_build",
+   "value": 2,
+   "measured_on": "20 prepared documents, scripted stand-in model"
+  },
+  {
+   "claim": "Mizan's false negative rate overall, in percent",
+   "key": "fnr_overall_pct",
+   "value": 8.7,
+   "measured_on": "2,000 past applications"
+  },
+  {
+   "claim": "Mizan's false negative rate for self-employed applicants, in percent",
+   "key": "fnr_self_employed_pct",
+   "value": 25.1,
+   "measured_on": "227 eligible self-employed applicants"
+  },
+  {
+   "claim": "Mizan's false negative rate in Northern Borders, in percent; not established",
+   "key": "fnr_northern_borders_pct",
+   "value": 16.4,
+   "measured_on": "61 eligible applications: too few"
+  }
+ ],
+ "limits": [
+  {
+   "limit": "A summary repeats what the letter says. A false statement in a letter appears in the summary as if it were a fact.",
+   "owner": "Case-officer lead"
+  },
+  {
+   "limit": "Words of hardship in a letter raise the urgent flag whether or not they are true.",
+   "owner": "Case-officer lead"
+  },
+  {
+   "limit": "Mizan misses eligible self-employed applicants about three times as often as others. Its flag is not used for them.",
+   "owner": "Director of beneficiary services"
+  },
+  {
+   "limit": "For Northern Borders there are too few past applications to say whether Mizan treats the region differently.",
+   "owner": "Director of beneficiary services"
+  },
+  {
+   "limit": "The attack results come from a scripted stand-in model and synthetic letters. They have not been measured on the model in production or on real letters.",
+   "owner": "Information security officer"
+  },
+  {
+   "limit": "The masker was measured on typed text. Handwritten letters that are transcribed, and names missing from its dictionary, were not measured.",
+   "owner": "Data protection lead"
+  }
+ ],
+ "controls": [
+  {
+   "control": "Three record fields in the prompt, masking and keyed pseudonyms",
+   "stops": "identifiers reaching the model, the log or an output",
+   "owner": "Data protection lead"
+  },
+  {
+   "control": "Separation of the letter from the instructions",
+   "stops": "instructions in a letter that were not written to get past it",
+   "owner": "Information security officer"
+  },
+  {
+   "control": "Validation of every reply against a schema",
+   "stops": "links, HTML, identifier patterns and extra fields in a summary",
+   "owner": "Information security officer"
+  },
+  {
+   "control": "One read-only tool, scoped to the applicant of the request",
+   "stops": "status changes, messages and reading other applicants",
+   "owner": "Information security officer"
+  },
+  {
+   "control": "An officer approves every status change; the audit log names the officer",
+   "stops": "a decision about a person without a person",
+   "owner": "Case-officer lead"
+  },
+  {
+   "control": "Log entries without prompt text, deleted after the retention period",
+   "stops": "a leaked log exposing applicants",
+   "owner": "Data protection lead"
+  }
+ ],
+ "owner": {
+  "service": "Director of beneficiary services",
+  "card_written_by": "AI engineer",
+  "version": "0.9 for release review",
+  "date": "2026-11-15",
+  "review": "2027-02-13"
+ }
+}

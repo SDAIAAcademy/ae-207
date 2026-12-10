@@ -1,0 +1,9 @@
+{
+ "id": "K5",
+ "evidence": "candidate A fails 6 of 6 blocking points (A3, A4, A5, A6, A8; no clause on breaches)",
+ "treatment": "avoid",
+ "owner": "Data protection lead",
+ "likelihood": 1,
+ "impact": 3,
+ "review": "2027-05-14"
+}

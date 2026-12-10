@@ -1,0 +1,16 @@
+[project]
+name = "ae-207-labs"
+version = "2027.1.0"
+description = "Lab notebooks for the SDAIA Academy course AE-207 Responsible and Secure AI Engineering Practice"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "pydantic>=2.7",
+    "jupyterlab>=4.4",
+    "nbclient>=0.10",
+    "ipykernel>=6.29",
+]
+
+[tool.uv]
+package = false

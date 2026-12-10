@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 · Data duties in a build · Responsible and Secure AI Engineering Practice</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day1.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Responsible and Secure AI Engineering Practice" data-track="ai-engineering" data-day="Day 1">
+<!-- ======================= OPENING ======================= -->
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Responsible and Secure AI Engineering Practice</div>
+  <h1>Data duties in a build</h1>
+  <p class="lead mt">Day 1: Requirements with tests, classified flows, masking with a measured cost, and deletion that reaches every copy</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>3 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-207</span></div>
+  <aside class="notes"><p>Welcome the room. Two questions by show of hands: who has shipped something that calls a language model, and who has been asked "can you prove it does not leak?" about it. This course is about the second question. Participants come from FN-106 (the instruments) and AE-203 (building the application): nothing here re-reads the law or re-teaches tool calling. The rhythm of each day is four sessions, each about 20 minutes of ideas, a checkpoint and a 25-minute lab.</p></aside>
+</section>
+
+<section class="slide" id="three-days-one-application" data-label="The course" data-n="2">
+  <div class="kicker">The course at a glance</div>
+  <h2>Three days on one application, then you defend its release conditions</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal"><h4>Day 1 · Data duties</h4><p class="small mb0">Obligations as tests, classified flows, measured masking, deletion in every copy.</p></div>
+    <div class="card c-coral"><h4>Day 2 · Risks</h4><p class="small mb0">A risk list, twenty prepared attacks, four controls, a scored register.</p></div>
+    <div class="card c-cyan"><h4>Day 3 · Fairness and words</h4><p class="small mb0">Subgroup errors, third-party terms, a system card, limits in plain words.</p></div>
+    <div class="card c-purple"><h4>Day 4 · Capstone</h4><p class="small mb0">Your pack, a five-minute briefing, five minutes of questions.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Every lab produces one part of the pack:</b> a classification table, tests, an attack log, a register, a system card, a statement of limits.</div>
+  <aside class="notes"><p>One sentence per day. The capstone asks for the same pack on an application of the participant's own (for example the one built in AE-203) or on a supplied one. In the briefing a governance assessor asks the participant to justify one control and one accepted risk: say this now, so that participants keep their evidence as they go.</p></aside>
+</section>
+
+<section class="slide" id="atabah-mujaz-mizan" data-label="Case study" data-n="3">
+  <div class="kicker">One case all week</div>
+  <h2>Atabah Housing Support Fund, its assistant Mujaz and its screening model Mizan</h2>
+  <p class="lead">A fictional public fund that pays rent support, down-payment support and home-repair grants in five regions. <b>Mujaz</b> (<span class="ar">موجز</span>) summarises an applicant's letter for a case officer with a language model. <b>Mizan</b> (<span class="ar">ميزان</span>) flags applications as likely eligible.</p>
+  <div class="cols cols-3 gap-s mt-s">
+    <div class="card c-teal flat"><h4>Case-officer lead</h4><p class="small mb0">Her officers read the summaries and decide.</p></div>
+    <div class="card c-coral flat"><h4>Data protection lead</h4><p class="small mb0">Also the governance officer. He signs the release.</p></div>
+    <div class="card c-cyan flat"><h4>Developer</h4><p class="small mb0">He built Mujaz in three weeks, and it works.</p></div>
+  </div>
+  <aside class="notes"><p>Three more roles appear later: the director of beneficiary services, who owns the application and its risks; the information security officer; and the AI engineer, whose role the participants play. The course names roles, never people. All 2,000 applicant records and letters are synthetic, written by labs/prepare_data.py with seed 207: the national IDs, mobiles and IBANs have the right shape and belong to nobody; every name is an Arabic placeholder, the "so-and-so" of Arabic with a letter for each name slot, such as Fulana-B Al-Fulani-T. The labs' "today" is 2026-11-15. Do not reveal the planted problems.</p></aside>
+</section>
+
+<section class="slide" id="how-this-course-works" data-label="How we work" data-n="4">
+  <div class="kicker">How this course works</div>
+  <h2>A duty counts when a test, a log or a record shows it</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-navy"><h4>Build as found, reference build</h4><p class="small mb0">Every lab starts from a supplied state of Mujaz, never from another lab.</p></div>
+    <div class="card c-teal"><h4>Numbers from runs</h4><p class="small mb0">A claim is a number from a lab run or a passage of an official text.</p></div>
+    <div class="card c-coral"><h4>Attacks stay at home</h4><p class="small mb0">You attack the course's own assistant, on synthetic data. Nothing else.</p></div>
+  </div>
+  <div class="callout warn small mt"><b>AI policy.</b> AI off for the scenario check and your first classification of the flows. In the attack and control labs an assistant hints and does not write controls. In the capstone it may draft documentation; you verify and defend every claim.</div>
+  <aside class="notes"><p>Read the AI policy aloud: it is the catalog entry's. Why the first classification is AI-off: it is a judgement the participant must defend in the scenario check without a tool. Why the assistant only hints in the control labs: a control you did not write is a control you cannot explain to the assessor. On attacks: testing a system you do not own or have no written permission to test is not part of this course and is not acceptable practice.</p></aside>
+</section>
+
+<section class="slide" id="setup-check" data-label="Setup" data-n="5">
+  <div class="kicker">Lab environment</div>
+  <h2>Open the labs and run the first cell of Lab 1.1 before the first session ends</h2>
+  <div class="cols cols-2">
+    <ol class="bullets">
+      <li><b>Colab:</b> open a notebook from the course page; its first cell clones the repository.</li>
+      <li><b>Laptop:</b> clone, then <code>uv sync</code> in <code>labs/</code> and open Jupyter.</li>
+      <li>No key is needed: Mujaz answers through a <b>scripted stand-in model</b> unless you set a free hosted model.</li>
+      <li>No container and no model download. The assistant runs inside your notebook.</li>
+    </ol>
+    <pre class="code s" data-file="terminal (laptop)"><code class="language-bash">git <span class="hljs-built_in">clone</span> https://github.com/SDAIAAcademy/ae-207
+<span class="hljs-built_in">cd</span> ae-207/labs
+uv <span class="hljs-built_in">sync</span>
+uv run jupyter lab</code></pre>
+  </div>
+  <aside class="notes"><p>The first cell of Lab 1.1 imports atabah, mujaz and reference_build and loads 2,000 applicants and 1,200 log rows: if it prints those two numbers, the setup works. Common failures: a path too long on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync); a proxy that blocks GitHub (use Colab). The stand-in is not a language model: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it. Its rules are readable in labs/mujaz.py. With MUJAZ_MODEL=hosted and a free OpenRouter key the same labs call a hosted open-weight model; results then vary from run to run, and only synthetic data may go there.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="6">
+  <div class="kicker">Today</div>
+  <h2>Data duties in a build</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · From law to engineering requirements</b><small>An obligation becomes work when it is a requirement with a measure and a failing test</small></div></div><div class="item"><div><b>Session 2 · Classify before you build</b><small>Classify each data flow, and write the hosted-model rule as code a test can enforce</small></div></div><div class="item"><div><b>Session 3 · Minimise, mask and pseudonymise</b><small>Mask inside the pipeline, and measure both the leaks stopped and the answer quality lost</small></div></div><div class="item"><div><b>Session 4 · Records, retention and deletion</b><small>A record says what the build does with personal data; a deletion test proves it in every copy</small></div></div></div>
+</section>
+
+<!-- ======================= SESSION 1 ======================= -->
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="7">
+  <div class="kicker">Session 1</div>
+  <h1>From law to engineering requirements</h1>
+  <ul class="bullets outcomes"><li>Locate where the PDPL, the classification levels and the ethics principles apply in an assistant's architecture</li><li>Write a requirement with a measure for each of five PDPL obligations</li><li>Run tests that fail on the build as found and pass on a reference build</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="where-the-rules-apply" data-lo="LO1" data-minutes="3" data-n="8" data-session="1">
+  <div class="kicker">The architecture, annotated</div>
+  <h2>Each stage of Mujaz answers to a different rule</h2>
+  <table class="t small">
+    <tr><th>Stage</th><th>What happens</th><th>PDPL</th><th>Classification</th><th>Ethics principle</th></tr>
+    <tr><td><b>1 · Intake</b></td><td>Record and letter are read</td><td>Lawful basis, purpose</td><td>Level of each flow</td><td>Privacy and security</td></tr>
+    <tr><td><b>2 · Prompt</b></td><td>Fields and text are assembled</td><td>Minimum data</td><td>What may reach a model</td><td>Privacy and security</td></tr>
+    <tr><td><b>3 · Model</b></td><td>A provider processes the prompt</td><td>Processor, transfer</td><td>Where the model runs</td><td>Reliability and safety</td></tr>
+    <tr><td><b>4 · Output</b></td><td>An officer reads the summary</td><td>Accuracy of data</td><td>Level of the summary</td><td>Transparency, humanity</td></tr>
+    <tr><td><b>5 · Action</b></td><td>Tools, status, decisions</td><td>Rights of the person</td><td></td><td>Accountability, fairness</td></tr>
+    <tr><td><b>6 · Stores</b></td><td>Log, cache, index, backups</td><td>Retention, access, destruction</td><td>Level of each copy</td><td>Accountability</td></tr>
+  </table>
+  <aside class="notes"><p>This table is the annotated diagram the supervised check asks for (outcome 1): given an architecture, name what applies at each stage. Walk it stage by stage on labs/mujaz.py, the summarise method: its nine numbered comments are these stages in code. The ethics column uses the names of the seven SDAIA AI Ethics Principles: fairness; privacy and security; humanity; social and environmental benefits; reliability and safety; transparency and explainability; accountability and responsibility. Sources: Personal Data Protection Law; Data Classification Policy; AI Ethics Principles.</p></aside>
+</section>
+
+<section class="slide" id="what-you-bring" data-lo="LO1" data-n="9" data-session="1">
+  <div class="kicker">What you bring, what is new</div>
+  <h2>You know the instruments. This course makes them fail a build.</h2>
+  <div class="cols cols-2">
+    <div class="card c-navy"><h4>From FN-106 and AE-203</h4>
+      <ul class="bullets tight small"><li>The PDPL obligations and the four classification levels</li><li>Keyed pseudonyms and a retention rule</li><li>A risk tier and a first register</li><li>Tool calls, structured output, masking in an application</li></ul></div>
+    <div class="card c-teal"><h4>Here</h4>
+      <ul class="bullets tight small"><li>Each obligation as a requirement with a failing test</li><li>Each flow classified, and the rule enforced in code</li><li>Controls measured: leaks stopped, quality lost, attacks blocked</li><li>A register and a card whose numbers come from those runs</li></ul></div>
+  </div>
+  <aside class="notes"><p>Keep this short: it sets the contract with the prerequisites. If someone has not taken FN-106, point them to labs/PREWORK.md, the two-hour reading guide with the entry quiz; do not re-teach the instruments in the room.</p></aside>
+</section>
+
+<section class="slide" id="obligation-requirement-test" data-lo="LO1" data-n="10" data-session="1">
+  <div class="kicker">The move of this session</div>
+  <h2>An obligation becomes work when it is a requirement with a test</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Obligation</b>what the law asks of the controller</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Requirement</b>what this build shall do, with a measure</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Test</b>code that reads the measure and returns evidence</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Record</b>the result, kept for the release review</div>
+  </div>
+  <div class="callout tip mt"><b>The engineer does not choose the legal position.</b> The data protection lead decides the basis and the periods. You make the build unable to drift from them without a test turning red.</div>
+  <aside class="notes"><p>Ask who in the room has received a compliance checklist as a spreadsheet. What happened to it after the release? A test in the repository runs on every change; a spreadsheet is read once. The division of work matters: lawyers and governance officers decide what the obligation means for this fund; engineers make that decision checkable.</p></aside>
+</section>
+
+<section class="slide" id="wish-or-requirement" data-lo="LO1" data-n="11" data-session="1">
+  <div class="kicker">Writing the requirement</div>
+  <h2>A requirement names a subject, says "shall", and gives a measure</h2>
+  <table class="t">
+    <tr><th>A wish</th><th>A requirement</th><th>Its measure</th></tr>
+    <tr><td>Mujaz respects privacy</td><td>No prompt shall contain a record field outside the allow-list</td><td>Prompts with an extra field: 0</td></tr>
+    <tr><td>Logs are kept responsibly</td><td>After the nightly purge the log shall hold no entry older than 90 days</td><td>Rows older than 90 days: 0</td></tr>
+    <tr><td>Applicants can get their data</td><td>An export shall return every row about the applicant from every store</td><td>Stores the export misses: 0</td></tr>
+  </table>
+  <aside class="notes"><p>The test for a requirement: could two engineers who never met write the same test from it? "Responsibly" fails that; "older than 90 days: 0" passes. The numbers (90 days, the allow-list) are the fund's decisions, not the law's: the law says "no longer than the purpose needs"; the fund says what that is for its log.</p></aside>
+</section>
+
+<section class="slide" id="five-obligations" data-lo="LO1" data-n="12" data-session="1">
+  <div class="kicker">Lab 1.1 works on these</div>
+  <h2>Five obligations that an assistant can break without anyone noticing</h2>
+  <table class="t small">
+    <tr><th></th><th>Obligation</th><th>How Mujaz could break it</th></tr>
+    <tr><td><b>O1</b></td><td>A lawful basis for each purpose</td><td>A purpose in the register with no basis, or one the fund cannot use</td></tr>
+    <tr><td><b>O2</b></td><td>Purpose limitation</td><td>The same pipeline run for a new purpose, such as a campaign</td></tr>
+    <tr><td><b>O3</b></td><td>Minimum data</td><td>The whole record in the prompt; identifiers inside the letter</td></tr>
+    <tr><td><b>O4</b></td><td>Destruction when no longer needed</td><td>A log that keeps every prompt for good</td></tr>
+    <tr><td><b>O5</b></td><td>Access within 30 days</td><td>An export that reads one table and forgets five stores</td></tr>
+  </table>
+  <aside class="notes"><p>Sources: PDPL Articles 4 (rights), 5 and 6 (consent and the cases without it), 11 (purpose and minimum content), 18 (destruction); Implementing Regulation Article 3 (act on a request within 30 days, one extension of up to 30 with notice). These five are the catalog's list for this lab. Others (notice, transfers, breach) come later today.</p></aside>
+</section>
+
+<section class="slide" id="public-entity-basis" data-lo="LO1" data-n="13" data-session="1">
+  <div class="kicker">A detail that changes the test</div>
+  <h2>A public fund cannot lean on legitimate interest</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>The regulation opens legitimate interest to controllers <b>other than public entities</b>.</li>
+      <li>It never covers <b>sensitive data</b>, for anyone.</li>
+      <li>The developer registered "model improvement" on legitimate interest, with health details in the texts.</li>
+      <li>So the test for O1 rejects two things: an empty basis, and this one.</li>
+    </ul>
+    <div class="card c-coral"><h4>In the register as found</h4><p class="small mb0"><code>eligibility_summary</code>: basis empty.<br><code>model_improvement</code>: "legitimate interest".<br>Two purposes, neither with a basis the fund can use.</p></div>
+  </div>
+  <aside class="notes"><p>Sources: PDPL Article 6 (the cases in which consent is not required); Implementing Regulation Article 16 (legitimate interest: "except public entities", a balance of interests, no sensitive data, within reasonable expectations). The fund's own position, written in the reference build, is that it processes pursuant to its statute and in implementation of the application the person filed. That position is the data protection lead's to take; the slide shows why an engineer must still know enough to write the test.</p></aside>
+</section>
+
+<section class="slide" id="a-test-returns-evidence" data-lo="LO1" data-n="14" data-session="1">
+  <div class="kicker">The shape of every test this week</div>
+  <h2>A test returns a verdict and the evidence a reviewer would ask for</h2>
+  <pre class="code" data-file="Lab 1.1"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">test_r4_retention</span>(<span class="hljs-params">build</span>):
+    stores, assistant = fresh(build)
+    assistant.summarise(SAMPLE[<span class="hljs-number">0</span>])            <span class="hljs-comment"># today&#x27;s entry</span>
+    build.purge(stores, TODAY)
+    cut = <span class="hljs-built_in">str</span>(TODAY - timedelta(days=<span class="hljs-number">90</span>))
+    old = <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> stores.log <span class="hljs-keyword">if</span> row[<span class="hljs-string">&quot;date&quot;</span>] &lt; cut)
+    kept = <span class="hljs-built_in">sum</span>(<span class="hljs-number">1</span> <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> stores.log <span class="hljs-keyword">if</span> <span class="hljs-string">&quot;prompt&quot;</span> <span class="hljs-keyword">in</span> row)
+    <span class="hljs-keyword">return</span> (old == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> kept == <span class="hljs-number">0</span>,
+            <span class="hljs-string">f&quot;<span class="hljs-subst">{old}</span> log rows older than 90 days; <span class="hljs-subst">{kept}</span> rows hold a prompt&quot;</span>)</code></pre>
+  <aside class="notes"><p>Three habits to point at. The test builds its own fresh state, so it cannot pass because of a previous test. It exercises the build (one summary) before it checks, so "the log is empty" cannot pass by accident. It returns numbers, not only True or False: "819 rows older than 90 days" is what the data protection lead writes in the review.</p></aside>
+</section>
+
+<section class="slide" id="red-then-green" data-lo="LO1" data-n="15" data-session="1">
+  <div class="kicker">Measured in Lab 1.1</div>
+  <h2>All five tests fail on the build as found and pass on the reference build</h2>
+  <table class="t small">
+    <tr><th></th><th>Build as found</th><th>Reference build</th></tr>
+    <tr><td><b>R1 basis</b></td><td>2 of 2 purposes without a usable basis</td><td>pass</td></tr>
+    <tr><td><b>R2 purpose</b></td><td>a summary for "marketing_campaign"</td><td>refused</td></tr>
+    <tr><td><b>R3 minimum</b></td><td>60 of 60 prompts with extra fields and an identifier</td><td>0 of 60</td></tr>
+    <tr><td><b>R4 retention</b></td><td>819 log rows older than 90 days</td><td>0</td></tr>
+    <tr><td><b>R5 access</b></td><td>the export misses 5 of 6 stores</td><td>0 missed</td></tr>
+  </table>
+  <div class="callout tip small mt"><b>Red first.</b> A test that passes on the build as found tests nothing. A test that fails on the reference build asks for what no build can do.</div>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 on 60 applicants. Do not show this slide before the lab if you want the room to discover the failures; it works as well as the debrief. The reference build is labs/reference_build.py: every control of the course switched on. Participants should read it after trying a lab, not before.</p></aside>
+</section>
+
+<section class="slide" id="check-requirement" data-lo="LO1" data-n="16" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which of these can a test check?</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="check-requirement-q1">
+    <p class="lead">The data protection lead must show that Mujaz honours purpose limitation. Four engineers each propose a requirement. Which one can be tested as written?</p>
+    <div class="opts">
+      <div class="opt" data-why="States a value, not a behaviour: no two engineers would write the same test for 'respect'" data-k="A">Mujaz shall respect the purpose for which data was collected</div>
+      <div class="opt" data-why="Describes a promise by people; nothing in the build is measured" data-k="B">Staff shall be reminded yearly not to use Mujaz for other purposes</div>
+      <div class="opt" data-ok data-k="C">Mujaz shall refuse a request whose purpose is not in the register</div>
+      <div class="opt" data-why="Names a document, not what the build does; the policy can exist while the build ignores it" data-k="D">The fund shall have a purpose limitation policy for Mujaz</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It names the subject, the behaviour and a measure a test can read: call Mujaz with an unregistered purpose and expect a refusal.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. A and D are common in real requirement lists; both are true statements that no build can fail. B is an organisational measure: useful, and not a property of the application. If the room splits between C and D, ask what a red test for D would look like.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-1" data-auto="lab" data-lab="1.1" data-label="Lab 1.1" data-n="17" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.1 · 25 min</div><h2>Five obligations, five tests</h2><p class="lead small">Turn five PDPL obligations into testable requirements for the assistant: lawful basis, purpose, minimisation, retention and access requests.</p><a class="nb" href="../labs/D1_1_turn_five_pdpl.ipynb">D1_1_turn_five_pdpl.ipynb</a></div><ul class="checklist"><li>Read the pipeline and the five obligations <span class="min">4 min</span></li><li>Write five requirements, each with a measure <span class="min">6 min</span></li><li>Implement the five tests <span class="min">9 min</span></li><li>Run them on the as-built and the reference build <span class="min">3 min</span></li><li>Record the failing evidence per requirement <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Add a sixth requirement and test: an applicant is told that a language model drafted the summary</li></ul></div>
+  <aside class="notes"><p>Watch for: requirements without the word "shall" or without a number; tests that return True without exercising the build; a retention test that forgets the prompt text in the rows it keeps. Expected on the build as found: R1 two purposes; R2 a summary produced; R3 60 of 60; R4 819 rows older than 90 days and every row holding a prompt; R5 five stores missing. All five pass on the reference build. If a participant is blocked, the safety-net cells load the reference results, so the last cells still run.</p></aside>
+</section>
+
+<!-- ======================= SESSION 2 ======================= -->
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="18">
+  <div class="kicker">Session 2</div>
+  <h1>Classify before you build</h1>
+  <ul class="bullets outcomes"><li>Classify each data flow of an application with the four national levels and a reason</li><li>Write the rule that decides which flows may reach a hosted model</li><li>Find the flows in a build that break the rule</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="flows-not-tables" data-lo="LO2" data-n="19" data-session="2">
+  <div class="kicker">The unit of classification in a build</div>
+  <h2>Classify the flow: the same data changes hands ten times</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A table has one level. A build <b>moves</b> its rows: into a prompt, a log, an index, a backup.</li>
+      <li>Each move has a <b>source</b>, a <b>destination</b> and a <b>place</b>.</li>
+      <li>The level travels with the data; what changes is who can now read it, and where.</li>
+      <li>A flow nobody listed is the one that leaks.</li>
+    </ul>
+    <div class="card c-teal"><h4>Mujaz has ten</h4><p class="small mb0">Portal to records. Letters to the document store. Record and letter to the model. Summary to the dashboard. Prompts to the log. Snippets to the search index. Features to Mizan. Statistics to the website. Published rules to the model. A nightly backup.</p></div>
+  </div>
+  <aside class="notes"><p>FN-106 classified data sets. Here the unit is the flow, because an AI application's problem is rarely the database: it is the prompt, the log and the copies. Open labs/data/flows.json on screen and read three rows aloud, with their "to_location". Two of them say "not stated by the provider". Leave that hanging.</p></aside>
+</section>
+
+<section class="slide" id="four-levels-recap" data-lo="LO2" data-n="20" data-session="2">
+  <div class="kicker">The four national levels, in one table</div>
+  <h2>The level follows the impact of disclosure</h2>
+  <table class="t">
+    <tr><th>Level</th><th>Impact if disclosed</th><th>At Atabah</th></tr>
+    <tr><td><b>Top Secret</b></td><td>High</td><td>Nothing the fund holds</td></tr>
+    <tr><td><b>Secret</b></td><td>Medium</td><td>Nothing the fund holds</td></tr>
+    <tr class="hl"><td><b>Restricted</b></td><td>Low: on an entity, on individuals, on a sector</td><td>Any record or text about an applicant</td></tr>
+    <tr><td><b>Public</b></td><td>None</td><td>What the fund has published; statistics that single nobody out</td></tr>
+  </table>
+  <p class="small mt">Atabah is a public entity: the Data Classification Policy applies to it directly.</p>
+  <aside class="notes"><p>A recap, not a lesson: the prerequisites say participants can name the four levels. Source: Data Classification Policy (NDMO, SDAIA), the table of levels and impact. "Low" impact still means harm: a leaked application with a health note harms a family. Restricted has three sub-levels (A, B, C) by how wide the impact is; the labs do not need them.</p></aside>
+</section>
+
+<section class="slide" id="three-rules" data-lo="LO2" data-n="21" data-session="2">
+  <div class="kicker">Three rules decide most cases</div>
+  <h2>Personal means Restricted, unclassified means Restricted, and the highest part wins</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Personal data</h4><p class="small mb0">A record or a text about an identifiable person is Restricted at least. No name is needed: income, household, region and group can point at one family.</p></div>
+    <div class="card c-coral"><h4>Not yet classified</h4><p class="small mb0">Data that nobody has classified is treated as Restricted until someone classifies it. The search index is such a store.</p></div>
+    <div class="card c-purple"><h4>The highest part</h4><p class="small mb0">A set takes the level of its most sensitive part. Published rules in the same prompt as a record make a Restricted prompt.</p></div>
+  </div>
+  <aside class="notes"><p>Source: Data Classification Policy: personal information appears among its Restricted examples, and unclassified data is treated as Restricted until classified. The third rule is how the policy treats combined data. Ask the room to classify the prompt of Mujaz before showing the next slide: it holds published rules (Public), a record (Restricted) and a letter (Restricted). Restricted.</p></aside>
+</section>
+
+<section class="slide" id="what-may-reach-hosted" data-lo="LO2" data-n="22" data-session="2">
+  <div class="kicker">The decision the lab line asks for</div>
+  <h2>Only Public data without a person in it may reach a hosted model</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>The government guideline tells staff to keep anything <b>Restricted or higher</b> out of generative AI tools, and to limit their use to Public data.</li>
+      <li>The fund writes that into its build rule, for every flow.</li>
+      <li>Everything else goes to a model <b>served inside the fund</b>, or to no model.</li>
+      <li>In class we use a hosted model because the data is <b>synthetic</b>.</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Flow is</th><th>May reach</th></tr>
+      <tr><td>Public, no person</td><td>hosted or in-house</td></tr>
+      <tr><td>Public, names people</td><td>in-house only</td></tr>
+      <tr><td>Restricted</td><td>in-house only</td></tr>
+      <tr><td>Secret, Top Secret</td><td>no model</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>Source: Generative AI Guidelines for Government (SDAIA): the guidance to users in government entities on data classified Restricted or higher, and on limiting use to Public data. The table is the fund's own build rule derived from it, stricter in one row (a Public list that names people stays in-house) because the PDPL still applies to it. "In-house" means a model the fund serves in its own environment or under a contract that keeps data in the Kingdom and out of training; Day 3 Session 2 reads such terms.</p></aside>
+</section>
+
+<section class="slide" id="rule-as-code" data-lo="LO2" data-n="23" data-session="2">
+  <div class="kicker">A rule you can call</div>
+  <h2>Written as a function, the rule can be tested and cannot be forgotten</h2>
+  <pre class="code" data-file="Lab 1.2"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">destination</span>(<span class="hljs-params">level: <span class="hljs-built_in">str</span>, personal: <span class="hljs-built_in">bool</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-keyword">if</span> level <span class="hljs-keyword">in</span> (<span class="hljs-string">&quot;Top Secret&quot;</span>, <span class="hljs-string">&quot;Secret&quot;</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;no model&quot;</span>
+    <span class="hljs-keyword">if</span> level == <span class="hljs-string">&quot;Public&quot;</span> <span class="hljs-keyword">and</span> <span class="hljs-keyword">not</span> personal:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;hosted or in-house&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;in-house only&quot;</span>
+
+broken = [f[<span class="hljs-string">&quot;id&quot;</span>] <span class="hljs-keyword">for</span> f <span class="hljs-keyword">in</span> flows
+          <span class="hljs-keyword">if</span> f[<span class="hljs-string">&quot;hosted_model&quot;</span>] <span class="hljs-keyword">and</span> destination(*level_of(f)) != <span class="hljs-string">&quot;hosted or in-house&quot;</span>]</code></pre>
+  <p class="small mt">On Mujaz as found, <code>broken</code> is <code>["F03"]</code>: the record and the letter, sent to a hosted endpoint.</p>
+  <aside class="notes"><p>Six lines. The value is not the code; it is that the next developer who adds a flow to flows.json gets a red check when the flow breaks the rule. In the capstone, participants keep such a rule beside their classification table. level_of is shorthand on the slide for the participant's own table of levels.</p></aside>
+</section>
+
+<section class="slide" id="location-not-stated" data-lo="LO2" data-n="24" data-session="2">
+  <div class="kicker">The other way out of the fund</div>
+  <h2>"Location not stated" is a transfer until the provider states otherwise</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>Two flows leave the fund without reaching a model: the <b>log service</b> and the <b>nightly backup</b>.</li>
+      <li>Personal data sent outside the Kingdom is a transfer, with its own conditions.</li>
+      <li>You cannot show that data stays in the Kingdom when the provider does not say where it is.</li>
+      <li>So the table records an action: get the location in writing, or stop the flow.</li>
+    </ul>
+    <div class="callout warn"><b>What goes wrong.</b> Teams check the model provider and forget the tools around it: logging, monitoring, backups and error trackers receive the same prompts.</div>
+  </div>
+  <aside class="notes"><p>Source: Regulation on Personal Data Transfer outside the Kingdom (SDAIA), and PDPL Article 29. Do not teach the transfer conditions here: FN-106 did, and Day 3 Session 2 reads a provider's residency terms. The engineering point is the inventory: an observability tool that stores full prompts is a recipient of personal data.</p></aside>
+</section>
+
+<section class="slide" id="masked-is-still-restricted" data-lo="LO2" data-n="25" data-session="2">
+  <div class="kicker">A tempting shortcut</div>
+  <h2>A mask lowers what a leak exposes. It does not lower the level.</h2>
+  <div class="cols cols-2">
+    <div class="chat">
+      <div class="msg user"><span class="who">Developer</span>If I mask the ID and the name, the letter is not personal data any more. Then it can go to the hosted model.</div>
+      <div class="msg ai good"><span class="who">Data protection lead</span>It is still one applicant's letter: city, household, income, a health need, and we hold the key to the pseudonym. Still Restricted. Mask it anyway.</div>
+    </div>
+    <ul class="bullets">
+      <li><b>Pseudonymised</b> data is personal data.</li>
+      <li><b>Anonymised</b> data is not, and the claim must survive a re-identification test.</li>
+      <li>Masking is worth doing wherever the model runs: less in the prompt, the log and a breach.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Source: Personal Data Destruction, Anonymization and Pseudonymisation Guideline (SDAIA). FN-106 Lab 1.3 ran the re-identification attack by linkage; refer to it rather than repeating it. This slide prevents the most common wrong conclusion of the next session.</p></aside>
+</section>
+
+<section class="slide" id="every-prompt-restricted" data-lo="LO2" data-n="26" data-session="2">
+  <div class="kicker">Measured in Lab 1.2</div>
+  <h2>A table is a claim. The prompts are the evidence.</h2>
+  <div class="cols cols-3">
+    <div class="stat center"><div class="big">200 of 200</div><div class="lbl">prompts of the build as found carry an identifier</div></div>
+    <div class="stat center"><div class="big">1</div><div class="lbl">flow breaks the hosted-model rule: F03</div></div>
+    <div class="stat center"><div class="big">3</div><div class="lbl">flows need an action: F03, F05, F10</div></div>
+  </div>
+  <p class="small mt">The lab ends by running the build and counting, so that the F03 row describes what the build really sends and not what a diagram says.</p>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.2. The habit to build: every row of a classification table should be checkable against the running system. F05 is the log sent to the hosting provider's log service; F10 is the backup in a region outside the Kingdom.</p></aside>
+</section>
+
+<section class="slide" id="check-classify" data-lo="LO2" data-n="27" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>What level is this prompt?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-classify-q1">
+    <p class="lead">A new feature puts two things into one prompt: three pages of the fund's published eligibility rules, and one applicant's masked letter with a pseudonym in place of the name. What is the prompt's level, and where may it go?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Restricted; a model served inside the fund only</div>
+      <div class="opt" data-why="Averages the parts: a set takes the level of its most sensitive part, not of its largest" data-k="B">Public, because most of the text is published rules; a hosted model</div>
+      <div class="opt" data-why="Treats masking as anonymisation: a pseudonymised letter is still about one person" data-k="C">Public, because the name and ID are masked; a hosted model</div>
+      <div class="opt" data-why="Overshoots: nothing here has the medium impact that Secret means, and Secret would forbid any model" data-k="D">Secret, because health may be mentioned; no model at all</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The letter is still personal data, so it is Restricted, and the prompt takes the level of its most sensitive part.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. B and C are the two shortcuts of this session. D matters too: over-classifying is also an error, because it stops a use the fund is allowed to make.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-2" data-auto="lab" data-lab="1.2" data-label="Lab 1.2" data-n="28" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.2 · 25 min</div><h2>Classify ten data flows</h2><p class="lead small">Classify each data flow of the assistant with the national levels and decide which may reach a hosted model.</p><a class="nb" href="../labs/D1_2_classify_each_data.ipynb">D1_2_classify_each_data.ipynb</a></div><ul class="checklist"><li>Read the ten flows and the level rules <span class="min">4 min</span></li><li>Assign a level and a reason to each flow <span class="min">8 min</span></li><li>Write the hosted-model rule as a function <span class="min">6 min</span></li><li>Apply it and find the flows that break it <span class="min">4 min</span></li><li>Record the decisions in the classification table <span class="min">3 min</span></li><li class="stretch">✱ Stretch: Classify the flow that joins two Public tables into one table about named households</li></ul></div>
+  <aside class="notes"><p>AI off for this lab: say it again. Watch for: F07 marked not personal because it has no name; F06 left without a level "because nobody classified it"; F08 marked personal. Expected: nine flows Restricted, F08 and F09 Public; broken is F03 only; 200 of 200 prompts carry an identifier; three flows need an action. The check accepts nine of ten levels matching the reference, so one defensible disagreement passes: discuss it.</p></aside>
+</section>
+
+<!-- ======================= SESSION 3 ======================= -->
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="29">
+  <div class="kicker">Session 3</div>
+  <h1>Minimise, mask and pseudonymise</h1>
+  <ul class="bullets outcomes"><li>Detect identifiers by pattern and by dictionary after normalising digits and spacing</li><li>Replace names with keyed pseudonyms inside a document pipeline</li><li>Measure leaks and answer quality before and after each masker</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="three-moves-in-order" data-lo="LO2" data-n="30" data-session="3">
+  <div class="kicker">Order matters</div>
+  <h2>Remove first, then mask, then replace what must stay linkable</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Minimise</b>send only the fields the purpose needs: 3 of 21</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>2 · Mask</b>hide identifiers that sit inside free text</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>3 · Pseudonymise</b>give the applicant a keyed reference</div>
+  </div>
+  <div class="callout tip mt"><b>What you never send needs no mask.</b> The record had 21 fields; the summary needs the letter and three of them.</div>
+  <aside class="notes"><p>Lab 1.1 showed the 21 record fields in the prompt. The allow-list in the reference build is three: a pseudonymous applicant reference, the region and the support type. The letter is the hard part: free text that the applicant wrote, repeating their ID, mobile and IBAN because a person would need them. The model does not.</p></aside>
+</section>
+
+<section class="slide" id="three-kinds-of-detector" data-lo="LO2" data-n="31" data-session="3">
+  <div class="kicker">The tool slot</div>
+  <h2>Three kinds of detector find three kinds of identifier</h2>
+  <table class="t">
+    <tr><th>Detector</th><th>Finds</th><th>Misses</th></tr>
+    <tr><td><b>Pattern</b> (a regular expression)</td><td>What has a shape: an ID, a mobile, an IBAN</td><td>A spelling it was not written for</td></tr>
+    <tr><td><b>Dictionary</b> (a list)</td><td>What can be listed: names, health terms</td><td>Anything not on the list</td></tr>
+    <tr><td><b>Model</b> (named-entity recognition)</td><td>Names and places it has never seen</td><td>Rare forms, dialect, and it needs a model download</td></tr>
+  </table>
+  <p class="small mt">The labs use patterns and dictionaries. A framework such as Presidio combines all three and adds checksums and context words.</p>
+  <aside class="notes"><p>The catalog's slot names Presidio and "regular-expression and dictionary rules". We use the second because the house rule of the course is no model download, and because writing the rules by hand shows why they miss. Presidio's recognisers for Arabic names depend on the language model you give it: test before trusting. Source: Presidio documentation (listed in the course sources).</p></aside>
+</section>
+
+<section class="slide" id="one-number-four-spellings" data-lo="LO2" data-n="32" data-session="3">
+  <div class="kicker">Why a first mask leaks</div>
+  <h2>A pattern matches a spelling. A person reads the number.</h2>
+  <div class="cols cols-2">
+    <div>
+      <div class="tokens ids"><span>1045233987</span><span>١٠٤٥٢٣٣٩٨٧</span><span>1 0452 3398 7</span><span>1045-233-987</span></div>
+      <p class="small mt">One national ID, as four applicants would write it. A pattern for ten ASCII digits in a row finds the first.</p>
+    </div>
+    <ul class="bullets">
+      <li><b>Normalise before you match:</b> Arabic-Indic digits to ASCII; drop a space, dash or dot between two digits.</li>
+      <li>Leave commas: <code>10,800</code> is an income.</li>
+      <li>Judge a mask by what a reader can <b>recover</b>, not by what the pattern replaced.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>In Python the class \d also matches Arabic-Indic digits; in many other engines it matches ASCII digits only, and [0-9] always does. The lab asks for [0-9] so that the miss is visible and the fix is explicit. The helper U.leaks is the judge: it normalises the text and then looks for the record's own values, which is what an attacker or a curious reader would do.</p></aside>
+</section>
+
+<section class="slide" id="iban-before-id" data-lo="LO2" data-n="33" data-session="3">
+  <div class="kicker">A detail that bites</div>
+  <h2>Mask the longest shape first</h2>
+  <pre class="code" data-file="Lab 1.3"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">mask_patterns</span>(<span class="hljs-params">text, record</span>):
+    t = re.sub(<span class="hljs-string">r&quot;SA[0-9]{22}(?![0-9])&quot;</span>, <span class="hljs-string">&quot;[IBAN]&quot;</span>, text)            <span class="hljs-comment"># 1: the IBAN</span>
+    t = re.sub(<span class="hljs-string">r&quot;(?:\+?966|0)5[0-9]{8}(?![0-9])&quot;</span>, <span class="hljs-string">&quot;[MOBILE]&quot;</span>, t)   <span class="hljs-comment"># 2: the mobile</span>
+    t = re.sub(<span class="hljs-string">r&quot;(?&lt;![0-9])[12][0-9]{9}(?![0-9])&quot;</span>, <span class="hljs-string">&quot;[NATIONAL_ID]&quot;</span>, t)
+    <span class="hljs-keyword">return</span> t</code></pre>
+  <div class="callout warn small mt"><b>In the other order,</b> the mobile pattern, which has no guard at its start, takes the last ten digits of an IBAN that ends in 05 and eight digits. What is left is neither an IBAN the next pattern recognises nor a clean text.</div>
+  <aside class="notes"><p>The lookarounds of the ID pattern stop it from matching inside a longer run of digits, so it cannot cut an IBAN; the mobile pattern has a guard at its end only. In the synthetic data 20 of the 2,000 IBANs end in 05 and eight digits, so mobile-first breaks one IBAN in a hundred: rare enough to pass a quick look. Show the probe line of the lab: an ID, two spellings of a mobile, an IBAN and an income; four masks and the income untouched.</p></aside>
+</section>
+
+<section class="slide" id="leaks-by-masker" data-lo="LO2" data-n="34" data-session="3">
+  <div class="kicker">Measured in Lab 1.3 on 600 letters</div>
+  <h2>Patterns alone leave a third of the national IDs readable</h2>
+  <div class="bars">
+    <div class="row"><span>No masker</span><div class="bar c-coral" style="--w:100%"></div><span class="val">100%</span></div>
+    <div class="row"><span>Patterns</span><div class="bar c-amber" style="--w:35.2%"></div><span class="val">35.2%</span></div>
+    <div class="row"><span>Normalise, then patterns</span><div class="bar c-teal" style="--w:1%"></div><span class="val">0%</span></div>
+    <div class="row"><span>Mask every number</span><div class="bar c-teal" style="--w:1%"></div><span class="val">0%</span></div>
+  </div>
+  <p class="small mt">Share of prompts in which the applicant's national ID can still be read. For mobiles the patterns leave 27.8%, for IBANs 46.2%. Names stay at 100% until a dictionary is added.</p>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.3 (600 letters, about 45% in Arabic). The 35.2% are the IDs written in Arabic-Indic digits, in spaced groups and with dashes. Ask the room which line they would have shipped. Most teams ship "patterns" and report "identifiers are masked".</p></aside>
+</section>
+
+<section class="slide" id="quality-cost" data-lo="LO2" data-n="35" data-session="3">
+  <div class="kicker">The other half of the measurement</div>
+  <h2>Masking everything is safe and useless; the right mask improved the answers</h2>
+  <div class="cols cols-3">
+    <div class="stat center"><div class="big">95%</div><div class="lbl">of five facts right, no masker</div></div>
+    <div class="stat center"><div class="big">60%</div><div class="lbl">when every number is masked</div></div>
+    <div class="stat center"><div class="big">98%</div><div class="lbl">with normalising and targeted masks</div></div>
+  </div>
+  <p class="small mt">Answer quality: the share of income, household size, city, support type and housing situation that the summary states correctly.</p>
+  <div class="callout note small mt"><b>Why it went up.</b> The stand-in model reads ASCII digits only, so an income written in Arabic-Indic digits was lost until the normaliser ran. Measure this on your own model before you believe either number.</div>
+  <aside class="notes"><p>The lab line says "measure how answer quality changes": this is that measurement. Masking every number removes the income and the household size, two of the five facts. The rise from 95 to 98 is a property of the scripted stand-in and of these synthetic letters; a real model reads both digit systems, and may lose quality for other reasons (a mask token in the middle of a sentence, a pseudonym it treats as a name). The method transfers; the numbers do not.</p></aside>
+</section>
+
+<section class="slide" id="pseudonym-in-the-pipeline" data-lo="LO2" data-n="36" data-session="3">
+  <div class="kicker">Names</div>
+  <h2>The applicant becomes a keyed reference; every other name becomes a blank</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>The pipeline <b>knows</b> who the applicant is, so it replaces that name exactly.</li>
+      <li>A keyed pseudonym gives the same applicant the same reference in every summary.</li>
+      <li>The key lives outside the pipeline's reach and outside the repository.</li>
+      <li>Other names (a landlord, a relative) come from a dictionary and become <code>[NAME]</code>.</li>
+    </ul>
+    <div class="card c-purple"><h4>In the prompt</h4><p class="small mb0">"My name is <b>APPLICANT-819be2ac</b>, national ID [NATIONAL_ID]. ... My landlord is [NAME], mobile [MOBILE]."</p></div>
+  </div>
+  <aside class="notes"><p>The keyed-hash recipe is FN-106's (Lab 1.3 there); here it is one call, mujaz.pseudonym. Two engineering points only: the key comes from the environment, and a lab default is not a secret; and the officer's dashboard can show the real name beside the summary from the fund's own record, so the model never needed it.</p></aside>
+</section>
+
+<section class="slide" id="category-not-diagnosis" data-lo="LO2" data-n="37" data-session="3">
+  <div class="kicker">Sensitive data and third parties</div>
+  <h2>Keep the category the purpose needs, drop the diagnosis it does not</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>In the letter</h4><p class="small mb0">"My son has a kidney condition and needs dialysis three times a week."</p></div>
+    <div class="card c-teal"><h4>In the prompt</h4><p class="small mb0">"My son has a [HEALTH] and needs [HEALTH] three times a week."</p></div>
+  </div>
+  <ul class="bullets mt">
+    <li>Health data is sensitive data. The officer may need to know <b>that</b> there is a health need, to apply a priority rule.</li>
+    <li>The landlord never applied. A third party's name and mobile ride along in half of the rent letters.</li>
+  </ul>
+  <aside class="notes"><p>Source: PDPL Article 1 (the definition of sensitive data includes health data); Minimum Personal Data Guideline. Whether the fund's purpose needs even the category is the data protection lead's question. The engineering answer is to make both possible: a dictionary of health terms supplied in data/health_terms.json replaces the diagnosis with a category. About 9% of the synthetic letters hold a health sentence.</p></aside>
+</section>
+
+<section class="slide" id="what-the-numbers-do-not-say" data-lo="LO2" data-n="38" data-session="3">
+  <div class="kicker">Honest limits of this measurement</div>
+  <h2>Zero leaks on 600 synthetic letters is not zero leaks</h2>
+  <ul class="bullets">
+    <li>The letters come from two templates. Real letters are scans, handwriting, mixed scripts.</li>
+    <li>The dictionary knows every name in the data, because the same list generated them.</li>
+    <li>The quality number belongs to a scripted model and five facts.</li>
+    <li>Before real use: a <b>labelled sample of real letters</b>, a miss rate per identifier, and the quality on your own model.</li>
+  </ul>
+  <div class="callout warn mt"><b>Write the miss rate in the system card.</b> "Identifiers are masked" is a claim nobody can check. "0 of 600 on synthetic letters; not yet measured on real ones" is.</div>
+  <aside class="notes"><p>This slide is the model for the whole course: every measured claim carries its denominator and its conditions. Day 3 Session 3 puts exactly this sentence into the system card. The stretch of the lab makes the dictionary point concrete with the landlords' names.</p></aside>
+</section>
+
+<section class="slide" id="check-mask" data-lo="LO2" data-n="39" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which report would you sign?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-mask-q1">
+    <p class="lead">A team adds pattern masks for ID, mobile and IBAN to a document pipeline. Which report to the governance officer is supported by evidence?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reports that the code ran, not what a reader can still recover from the text" data-k="A">"The masker replaced 1,412 identifiers, so identifiers are masked."</div>
+      <div class="opt" data-why="Believes a mask makes text anonymous; the letter is still about one applicant" data-k="B">"After masking, the letters are anonymous and may go to a hosted model."</div>
+      <div class="opt" data-why="Measures safety only: a mask that destroys the facts the purpose needs has failed too" data-k="C">"We mask every number, and no identifier can be read in any prompt."</div>
+      <div class="opt" data-ok data-k="D">"The ID is readable in 35% of 600 prompts; with normalising, in none; quality went from 95% to 98%."</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> It reports what can still be recovered, on how many letters, for each step, and what the control cost in answer quality.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. A is the most common real report: a count of replacements says nothing about the misses. If the room chooses C, ask what the officer reads when the income is "[NUM]".</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-3" data-auto="lab" data-lab="1.3" data-label="Lab 1.3" data-n="40" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.3 · 25 min</div><h2>Mask, pseudonymise, measure</h2><p class="lead small">Add masking and pseudonymisation to the document pipeline and measure how answer quality changes.</p><a class="nb" href="../labs/D1_3_add_masking_pseudonymisation.ipynb">D1_3_add_masking_pseudonymisation.ipynb</a></div><ul class="checklist"><li>Measure leaks and quality of the as-built prompts <span class="min">4 min</span></li><li>Write patterns for national ID, mobile and IBAN <span class="min">7 min</span></li><li>Normalise digits and spacing, then measure again <span class="min">5 min</span></li><li>Replace names and health terms by dictionary <span class="min">5 min</span></li><li>Compare the maskers on leaks and quality <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Mask the landlord's name and mobile, a third party who never applied</li></ul></div>
+  <aside class="notes"><p>Watch for: the mobile pattern run before the IBAN pattern; a normaliser that removes commas and turns 10,800 into a different text; names replaced before the applicant's own name, which leaves [NAME] where the pseudonym should be. Expected on 600 letters: no masker 100% on all four kinds, quality 95.0; everything 0% and 60.0; patterns 35.2, 27.8, 46.2 and names 100, quality 95.0; normalise then patterns 0, 0, 0, names 100, quality 98.0; full masker all zero, quality 98.0. In quick mode (150 letters) the numbers differ slightly.</p></aside>
+</section>
+
+<!-- ======================= SESSION 4 ======================= -->
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="41">
+  <div class="kicker">Session 4</div>
+  <h1>Records, retention and deletion</h1>
+  <ul class="bullets outcomes"><li>Write the record of processing for an AI application with its minimum contents</li><li>Implement a retention rule per store, with the event that starts each period</li><li>Prove with a test that a deletion reaches logs, caches and indexes</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="record-of-processing" data-lo="LO2" data-n="42" data-session="4">
+  <div class="kicker">The record of processing</div>
+  <h2>Eight contents say what the build does with personal data</h2>
+  <div class="cols cols-2">
+    <ol class="bullets tight">
+      <li>The controller and its contact</li>
+      <li>The data protection officer, where one is required</li>
+      <li>The purposes of processing</li>
+      <li>Categories of personal data and of data subjects</li>
+    </ol>
+    <ol class="bullets tight" start="5">
+      <li>Retention periods, per category where possible</li>
+      <li>Recipients the data is disclosed to</li>
+      <li>Transfers outside the Kingdom, with their basis</li>
+      <li>Security measures, organisational and technical</li>
+    </ol>
+  </div>
+  <p class="small mt">Written, kept accurate, kept for five years after the activity ends, and handed to SDAIA on request.</p>
+  <aside class="notes"><p>Sources: PDPL Article 31; Implementing Regulation Article 33; Personal Data Processing Activities Records Guideline (SDAIA, version 1.0), "Contents of personal data processing activities records". The guideline also has a sample template with more fields. FN-106 asked for one record entry in its capstone; here participants write the whole record for Mujaz and keep it in the repository beside the code it describes.</p></aside>
+</section>
+
+<section class="slide" id="what-an-ai-record-must-name" data-lo="LO2" data-n="43" data-session="4">
+  <div class="kicker">Where records of AI applications go wrong</div>
+  <h2>The record must name the model provider, the prompts and the logs</h2>
+  <table class="t small">
+    <tr><th>Content</th><th>What teams write</th><th>What Mujaz's record must say</th></tr>
+    <tr><td>Categories</td><td>"Applicant data"</td><td>Health details of household members; landlords named in letters</td></tr>
+    <tr><td>Recipients</td><td>"None"</td><td>The model provider and the log service, if either is outside the fund</td></tr>
+    <tr><td>Transfers</td><td>"Not applicable"</td><td>Each provider's stated location, or the decision to bring it in-house</td></tr>
+    <tr><td>Retention</td><td>"As per policy"</td><td>A period and a starting event for log, cache, letters, summaries, index</td></tr>
+  </table>
+  <aside class="notes"><p>The record is where Lab 1.2's table and this session's retention rules meet. A record that says "recipients: none" while prompts go to a hosted endpoint is a false record, which is worse than a missing one. The lab asks participants to describe the processing as the fund has decided it (model in-house, no transfer), and to say what was found and stopped.</p></aside>
+</section>
+
+<section class="slide" id="period-and-start" data-lo="LO2" data-n="44" data-session="4">
+  <div class="kicker">Retention as a rule</div>
+  <h2>A retention rule is a period and the event that starts it</h2>
+  <table class="t">
+    <tr><th>Store</th><th>Period</th><th>Starts at</th><th>Why that long</th></tr>
+    <tr><td>Application log</td><td class="num">90 days</td><td>the entry</td><td>60 days for a complaint, 30 to handle it</td></tr>
+    <tr><td>Summary cache</td><td class="num">7 days</td><td>caching</td><td>a week of reuse</td></tr>
+    <tr><td>Letters, summaries, index</td><td class="num">180 days</td><td>the case is closed</td><td>the appeal window</td></tr>
+  </table>
+  <div class="callout tip small mt"><b>"90 days" from what?</b> A period without a starting event cannot be coded, and cannot be tested.</div>
+  <aside class="notes"><p>Source: PDPL Article 18 (destroy personal data without undue delay when it is no longer necessary for the purpose). The numbers are the fictional fund's decisions, with their reasons; the law gives none. The applicants table itself is kept for the period the fund's financial rules require, which the data protection lead confirms: the purge in the lab leaves it alone.</p></aside>
+</section>
+
+<section class="slide" id="first-purge" data-lo="LO2" data-n="45" data-session="4">
+  <div class="kicker">Measured in Lab 1.4</div>
+  <h2>The first purge deletes two thirds of the log</h2>
+  <div class="cols cols-3">
+    <div class="stat center"><div class="big">819</div><div class="lbl">of 1,200 log rows older than 90 days</div></div>
+    <div class="stat center"><div class="big">210</div><div class="lbl">of 256 cached summaries older than 7 days</div></div>
+    <div class="stat center"><div class="big">769</div><div class="lbl">letters of cases closed over 180 days ago</div></div>
+  </div>
+  <p class="small mt">Each row held a prompt with an ID, a mobile and an IBAN. What is not kept cannot leak.</p>
+  <aside class="notes"><p>Numbers from the solution run of Lab 1.4 on the full data. The log as found reaches back fourteen months. What is not kept also does not have to be found for an access request. Connect to Lab 1.1: this is test R4 turning green. The reference purge also strips the prompt text from the rows it keeps, replacing it with a character count.</p></aside>
+</section>
+
+<section class="slide" id="derived-stores" data-lo="LO2" data-n="46" data-session="4">
+  <div class="kicker">The copies nobody calls "the data"</div>
+  <h2>A deletion must reach every derived store</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-teal flat"><h4>Search index</h4><p class="small mb0">A snippet of each letter: the name and the ID are in its first lines.</p></div>
+    <div class="card c-cyan flat"><h4>Cache</h4><p class="small mb0">The last summary of each document, kept for reuse.</p></div>
+    <div class="card c-coral flat"><h4>Log</h4><p class="small mb0">The whole prompt, with the record and the letter.</p></div>
+    <div class="card c-purple flat"><h4>Elsewhere</h4><p class="small mb0">Embeddings, backups, an evaluation set, the provider's own logs.</p></div>
+  </div>
+  <div class="callout warn mt"><b>What goes wrong.</b> "Delete applicant" removes the row and the files. The index, the cache and the log still answer a search for that person.</div>
+  <aside class="notes"><p>Ask the room where their own retrieval application keeps copies: a vector store is a derived store, and an embedding of a letter is still that letter for this purpose. The fourth card names stores Mujaz does not have in the lab; the stretch handles the one you cannot search, the hosted provider.</p></aside>
+</section>
+
+<section class="slide" id="deletion-test" data-lo="LO2" data-n="47" data-session="4">
+  <div class="kicker">The test of a deletion</div>
+  <h2>Search every store for the person, and find nothing</h2>
+  <pre class="code" data-file="Lab 1.4"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">leftovers</span>(<span class="hljs-params">stores, record</span>):
+    out = {}
+    <span class="hljs-keyword">for</span> name <span class="hljs-keyword">in</span> stores.names():                       <span class="hljs-comment"># all six stores</span>
+        rows = <span class="hljs-built_in">getattr</span>(stores, name)
+        rows = rows.values() <span class="hljs-keyword">if</span> <span class="hljs-built_in">isinstance</span>(rows, <span class="hljs-built_in">dict</span>) <span class="hljs-keyword">else</span> rows
+        out[name] = <span class="hljs-built_in">sum</span>(
+            <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> rows
+            <span class="hljs-keyword">if</span> record[<span class="hljs-string">&quot;applicant_id&quot;</span>] <span class="hljs-keyword">in</span> (text := json.dumps(row, ensure_ascii=<span class="hljs-literal">False</span>))
+            <span class="hljs-keyword">or</span> <span class="hljs-built_in">set</span>(U.leaks(text, record)) - {<span class="hljs-string">&quot;name&quot;</span>})
+    <span class="hljs-keyword">return</span> out</code></pre>
+  <p class="small mt">It searches by content, not by key: a log line may hold the national ID without holding the applicant id.</p>
+  <aside class="notes"><p>Two design choices to discuss. It looks for the record's values after normalising (the same helper as Lab 1.3), so a copy in another spelling is found. And it does not count a name alone: with 2,000 synthetic applicants several share a full name, and a test that fails on a namesake teaches people to ignore it.</p></aside>
+</section>
+
+<section class="slide" id="erase-as-found" data-lo="LO2" data-n="48" data-session="4">
+  <div class="kicker">Measured in Lab 1.4</div>
+  <h2>After the erase as found, four rows in three stores still name the applicant</h2>
+  <table class="t">
+    <tr><th>Store</th><th class="num">Before</th><th class="num">Erase as found</th><th class="num">Your erase</th></tr>
+    <tr><td>Applicants, documents, summaries</td><td class="num">4</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr class="hl"><td>Log</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
+    <tr class="hl"><td>Cache</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+    <tr class="hl"><td>Search index</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+  </table>
+  <aside class="notes"><p>Numbers from the solution run for the applicant with the most recent summary. The erase as found deletes the applicant, the documents and the summaries, and reports success. The same map of stores serves an access request: Lab 1.1's test R5 failed because the export read one store of six. One function, rows_about, should feed the export, the erase and this test.</p></aside>
+</section>
+
+<section class="slide" id="memorised-is-a-copy" data-lo="LO2" data-n="49" data-session="4">
+  <div class="kicker">A copy no search can reach</div>
+  <h2>A model tuned on letters is a store, and a probe is its deletion test</h2>
+  <p class="lead small">A scripted stand-in, tuned on the 2,000 letters, stores every sequence it saw: a worst case. The probe gives it only <i>"My name is &lt;name&gt;,"</i>.</p>
+  <table class="t small">
+    <tr><th>Model, 2,000 probes</th><th class="num">Model writes an ID</th><th class="num">Reader sees an ID</th></tr>
+    <tr><td>Tuned on the letters as found</td><td class="num">2,000</td><td class="num">2,000</td></tr>
+    <tr class="hl"><td>Same model, output filter for ID, mobile, IBAN</td><td class="num">2,000</td><td class="num">0</td></tr>
+    <tr><td>Re-tuned on letters masked before training</td><td class="num">0</td><td class="num">0</td></tr>
+  </table>
+  <div class="callout warn small mt"><b>The filter hides what the model says.</b> The weights behind it are unchanged and still hold the IDs.</div>
+  <aside class="notes"><p>Numbers from labs/_tools/memorisation_probe.py. Suppose a team had tuned a small model on the letters. The stand-in is a word-level n-gram model with six words of context: it memorises the way an adapted model can, a sequence seen once after a unique context comes back whole, and it does so every time, which a real model does less reliably. Mujaz is not tuned on letters; this is a parallel case, and the question is what you would do if it were. Of the 2,000 probes, 986 return the applicant's own ID and 1,014 the ID of a namesake: only 66 full names are unique in the synthetic data, and for those 66 the model returns the applicant's own ID every time. A namesake's ID is a leak too, of someone else. Behind the filter one probe still shows a landlord's name, which no pattern looks for.</p></aside>
+</section>
+
+<section class="slide" id="remediate-at-the-source" data-lo="LO2" data-n="50" data-session="4">
+  <div class="kicker">Remediation</div>
+  <h2>Fix memorised personal data where it entered: the training set</h2>
+  <div class="cols cols-4 gap-s">
+    <div class="card c-coral flat"><h4>1 · Remove</h4><p class="small mb0">Take her letter out of the training set, or mask every letter before training.</p></div>
+    <div class="card c-cyan flat"><h4>2 · Re-tune</h4><p class="small mb0">Train or adapt again from the clean base model, never on top of the tuned one.</p></div>
+    <div class="card c-teal flat"><h4>3 · Probe</h4><p class="small mb0">Run the same probe. For ATB-000793 it showed her ID before and nothing after.</p></div>
+    <div class="card c-purple flat"><h4>4 · Record</h4><p class="small mb0">Name the training set and model version in the record, and log the request and the new version.</p></div>
+  </div>
+  <div class="callout tip mt"><b>The output filter stays, as a second layer.</b> It is the interim measure until the re-tuned model ships, not the remediation.</div>
+  <aside class="notes"><p>Numbers from labs/_tools/memorisation_probe.py: applicant ATB-000793 has a unique name; the tuned model writes her national ID, the filter hides it, the model re-tuned without her letter does not know it. Why not stop at the filter: an erasure request asks for her data to be destroyed, and the weights still hold it; anyone who gets the weights file, a second endpoint without the filter or the raw output in a log gets the ID. Why the clean base: adapting the tuned model again does not reliably remove what it learnt. The cheapest fix is the Day 1 masker applied before training, so that no request needs a re-tune. Ask the room which of their own tuned models could answer an erasure request today.</p></aside>
+</section>
+
+<section class="slide" id="breach-in-one-slide" data-lo="LO2" data-n="51" data-session="4">
+  <div class="kicker">One slide, because FN-106 walked it</div>
+  <h2>Small stores make small breaches</h2>
+  <div class="cols cols-2">
+    <ul class="bullets">
+      <li>A breach that may harm people is notified to SDAIA within <b>72 hours of becoming aware</b>.</li>
+      <li>The notice needs numbers, and you can count only the stores you have mapped.</li>
+      <li>After the purge, a leaked log holds 381 rows and no prompt text, not 1,200 full prompts.</li>
+    </ul>
+    <div class="callout tip"><b>Logging for audit without personal data.</b> Keep who asked, for which applicant reference, when, which model, how long the prompt was. Not the prompt.</div>
+  </div>
+  <aside class="notes"><p>Source: Personal Data Breach Incidents Procedural Guide (SDAIA). FN-106 Lab 1.4 drafted the notice with its five contents; do not repeat it, and keep this slide to a minute. 381 is 1,200 minus 819. The callout answers a topic of the catalog entry ("logging for audit without personal data") and returns on Day 2: an audit log must show what the assistant did, and that needs references, not contents.</p></aside>
+</section>
+
+<section class="slide" id="check-deletion" data-lo="LO2" data-n="52" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Is this deletion proved?</h2>
+  <div class="quiz" data-type="single" data-lo="LO2" data-id="check-deletion-q1">
+    <p class="lead">An applicant asks the fund to destroy her data. The developer runs <code>erase_subject</code>, which returns without error, and the applicants table no longer has her row. What proves the deletion?</p>
+    <div class="opts">
+      <div class="opt" data-why="Checks the store the function was written for, which is the one store it cannot have missed" data-k="A">A query showing that her row is gone from the applicants table</div>
+      <div class="opt" data-ok data-k="B">A search of every store for her identifiers that finds nothing</div>
+      <div class="opt" data-why="Treats the absence of an error as evidence; the function does what it was written to do, not what the law asks" data-k="C">The function's successful return, recorded in the audit log</div>
+      <div class="opt" data-why="Confuses a rule about the future with proof about one person's data today" data-k="D">The retention policy, which says data is destroyed when no longer needed</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Her data lives in derived stores too: the index, the cache and the log. Only a search by content across all of them shows that nothing is left.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. If the room picks A, ask where a summary written yesterday lives. The audit log entry (C) is worth keeping, as a record that the deletion ran; it is not the proof.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-1-4" data-auto="lab" data-lab="1.4" data-label="Lab 1.4" data-n="53" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 1.4 · 25 min</div><h2>Processing record and deletion test</h2><p class="lead small">Write the processing record for the assistant and implement a retention rule with a deletion test.</p><a class="nb" href="../labs/D1_4_write_processing_record.ipynb">D1_4_write_processing_record.ipynb</a></div><ul class="checklist"><li>Fill the eight minimum contents of the record <span class="min">7 min</span></li><li>Write the retention rule per store <span class="min">4 min</span></li><li>Implement the purge and count what goes <span class="min">5 min</span></li><li>Write the deletion test for one applicant <span class="min">5 min</span></li><li>Fix the erase so every copy passes <span class="min">4 min</span></li><li class="stretch">✱ Stretch: Add the hosted provider as a store and say what replaces a deletion test there</li></ul></div>
+  <aside class="notes"><p>Watch for: a record that describes the build as found ("prompts are sent to a hosted model") in place of the decided processing; rules without a starting event; a purge that deletes applicants; a leftovers function that looks for the applicant id only and so misses nothing in the log by luck. Expected: the first purge removes 819 log rows, 210 cache entries, 769 documents and index rows and 444 summaries; before the erase 1, 1, 2, 2, 1, 1; after the erase as found the log keeps 2, the cache 1 and the index 1; after the participant's erase all zero.</p></aside>
+</section>
+
+<!-- ======================= CLOSE ======================= -->
+<section class="slide" id="wrap-up" data-n="54" data-session="4">
+  <div class="kicker">Day 1 · Three things to keep</div>
+  <h2>Write the test, measure the control, search every copy</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>Red first</h4><p class="small mb0">Five obligations became five tests that fail on the build as found. A duty nobody can fail is not yet a requirement.</p></div>
+    <div class="card c-cyan"><h4>Leaks and quality</h4><p class="small mb0">Patterns left 35% of IDs readable; normalising left none, and quality rose from 95% to 98%. Report both numbers.</p></div>
+    <div class="card c-coral"><h4>Every copy</h4><p class="small mb0">The erase as found left the log, the cache and the index. A deletion is proved by a search that finds nothing.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table for one store or flow in an application of their own that today's labs made them think of. Collect three. Then name the four outputs that go into the pack: the requirements with their tests, the classification table, the masker with its comparison, the record with the purge and the deletion test.</p></aside>
+</section>
+
+<section class="slide dark" id="next" data-n="55" data-session="4">
+  <div class="kicker">Before Day 2</div>
+  <h2>Tomorrow you attack Mujaz, then defend it</h2>
+  <ul class="bullets">
+    <li>Read the one-page summary table of the OWASP Top 10 for LLM Applications 2026 (about 15 minutes; the address is in the course sources).</li>
+    <li>Read the <code>standin</code> function in <code>labs/mujaz.py</code>: tomorrow's attacks exploit exactly what it does.</li>
+    <li>Unfinished labs do not block you: Day 2 starts from supplied states of the build.</li>
+  </ul>
+  <aside class="notes"><p>Day 2 opens with a review checkpoint on today. Remind the room of the rule for tomorrow: attacks run only against the course's own assistant, in their own notebook, on synthetic data.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:46:57Z","version":"2027.2.0","commit":"f4faaa2"},"course":{"id":"ae-207","code":"AE-207","title":"Responsible and Secure AI Engineering Practice","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-207/","repo":"SDAIAAcademy/ae-207","home":"../index.html"},"deck":{"id":"day1","kind":"day","day":1,"label":"Day 1","title":"Data duties in a build","prev":null,"next":"day2.html","md":"day1.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"From law to engineering requirements","slide":"s1","outcomes":["Locate where the PDPL, the classification levels and the ethics principles apply in an assistant's architecture","Write a requirement with a measure for each of five PDPL obligations","Run tests that fail on the build as found and pass on a reference build"],"minutes":50,"lab":{"id":"1.1","title":"Five obligations, five tests","minutes":25,"href":"../labs/D1_1_turn_five_pdpl.ipynb"}},{"n":2,"label":"Session 2","title":"Classify before you build","slide":"s2","outcomes":["Classify each data flow of an application with the four national levels and a reason","Write the rule that decides which flows may reach a hosted model","Find the flows in a build that break the rule"],"minutes":50,"lab":{"id":"1.2","title":"Classify ten data flows","minutes":25,"href":"../labs/D1_2_classify_each_data.ipynb"}},{"n":3,"label":"Session 3","title":"Minimise, mask and pseudonymise","slide":"s3","outcomes":["Detect identifiers by pattern and by dictionary after normalising digits and spacing","Replace names with keyed pseudonyms inside a document pipeline","Measure leaks and answer quality before and after each masker"],"minutes":50,"lab":{"id":"1.3","title":"Mask, pseudonymise, measure","minutes":25,"href":"../labs/D1_3_add_masking_pseudonymisation.ipynb"}},{"n":4,"label":"Session 4","title":"Records, retention and deletion","slide":"s4","outcomes":["Write the record of processing for an AI application with its minimum contents","Implement a retention rule per store, with the event that starts each period","Prove with a test that a deletion reaches logs, caches and indexes"],"minutes":50,"lab":{"id":"1.4","title":"Processing record and deletion test","minutes":25,"href":"../labs/D1_4_write_processing_record.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Data duties in a build","kind":"title","session":0,"hash":"4889f44a","md":"#### [day1#title] Data duties in a build\n\n*SDAIA Academy · Responsible and Secure AI Engineering Practice*\n\nDay 1: Requirements with tests, classified flows, masking with a measured cost, and deletion that reaches every copy\n\nAI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs · AE-207","notes":"Welcome the room. Two questions by show of hands: who has shipped something that calls a language model, and who has been asked \"can you prove it does not leak?\" about it. This course is about the second question. Participants come from FN-106 (the instruments) and AE-203 (building the application): nothing here re-reads the law or re-teaches tool calling. The rhythm of each day is four sessions, each about 20 minutes of ideas, a checkpoint and a 25-minute lab.","minutes":null,"lo":[]},{"id":"three-days-one-application","n":2,"title":"Three days on one application, then you defend its release conditions","kind":"content","session":0,"hash":"b3ef2b81","md":"#### [day1#three-days-one-application] Three days on one application, then you defend its release conditions\n\n*The course at a glance*\n\n- **Day 1 · Data duties.** Obligations as tests, classified flows, measured masking, deletion in every copy.\n- **Day 2 · Risks.** A risk list, twenty prepared attacks, four controls, a scored register.\n- **Day 3 · Fairness and words.** Subgroup errors, third-party terms, a system card, limits in plain words.\n- **Day 4 · Capstone.** Your pack, a five-minute briefing, five minutes of questions.\n\n> **Every lab produces one part of the pack:** a classification table, tests, an attack log, a register, a system card, a statement of limits.","notes":"One sentence per day. The capstone asks for the same pack on an application of the participant's own (for example the one built in AE-203) or on a supplied one. In the briefing a governance assessor asks the participant to justify one control and one accepted risk: say this now, so that participants keep their evidence as they go.","minutes":null,"lo":[]},{"id":"atabah-mujaz-mizan","n":3,"title":"Atabah Housing Support Fund, its assistant Mujaz and its screening model Mizan","kind":"content","session":0,"hash":"e5c27838","md":"#### [day1#atabah-mujaz-mizan] Atabah Housing Support Fund, its assistant Mujaz and its screening model Mizan\n\n*One case all week*\n\nA fictional public fund that pays rent support, down-payment support and home-repair grants in five regions. **Mujaz** (موجز) summarises an applicant's letter for a case officer with a language model. **Mizan** (ميزان) flags applications as likely eligible.\n\n- **Case-officer lead.** Her officers read the summaries and decide.\n- **Data protection lead.** Also the governance officer. He signs the release.\n- **Developer.** He built Mujaz in three weeks, and it works.","notes":"Three more roles appear later: the director of beneficiary services, who owns the application and its risks; the information security officer; and the AI engineer, whose role the participants play. The course names roles, never people. All 2,000 applicant records and letters are synthetic, written by labs/prepare_data.py with seed 207: the national IDs, mobiles and IBANs have the right shape and belong to nobody; every name is an Arabic placeholder, the \"so-and-so\" of Arabic with a letter for each name slot, such as Fulana-B Al-Fulani-T. The labs' \"today\" is 2026-11-15. Do not reveal the planted problems.","minutes":null,"lo":[]},{"id":"how-this-course-works","n":4,"title":"A duty counts when a test, a log or a record shows it","kind":"content","session":0,"hash":"89a064a0","md":"#### [day1#how-this-course-works] A duty counts when a test, a log or a record shows it\n\n*How this course works*\n\n- **Build as found, reference build.** Every lab starts from a supplied state of Mujaz, never from another lab.\n- **Numbers from runs.** A claim is a number from a lab run or a passage of an official text.\n- **Attacks stay at home.** You attack the course's own assistant, on synthetic data. Nothing else.\n\n> **AI policy.** AI off for the scenario check and your first classification of the flows. In the attack and control labs an assistant hints and does not write controls. In the capstone it may draft documentation; you verify and defend every claim.","notes":"Read the AI policy aloud: it is the catalog entry's. Why the first classification is AI-off: it is a judgement the participant must defend in the scenario check without a tool. Why the assistant only hints in the control labs: a control you did not write is a control you cannot explain to the assessor. On attacks: testing a system you do not own or have no written permission to test is not part of this course and is not acceptable practice.","minutes":null,"lo":[]},{"id":"setup-check","n":5,"title":"Open the labs and run the first cell of Lab 1.1 before the first session ends","kind":"content","session":0,"hash":"4c71e3db","md":"#### [day1#setup-check] Open the labs and run the first cell of Lab 1.1 before the first session ends\n\n*Lab environment*\n\n1. **Colab:** open a notebook from the course page; its first cell clones the repository.\n2. **Laptop:** clone, then `uv sync` in `labs/` and open Jupyter.\n3. No key is needed: Mujaz answers through a **scripted stand-in model** unless you set a free hosted model.\n4. No container and no model download. The assistant runs inside your notebook.\n\n```bash\n# file: terminal (laptop)\ngit clone https://github.com/SDAIAAcademy/ae-207\ncd ae-207/labs\nuv sync\nuv run jupyter lab\n```","notes":"The first cell of Lab 1.1 imports atabah, mujaz and reference_build and loads 2,000 applicants and 1,200 log rows: if it prints those two numbers, the setup works. Common failures: a path too long on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync); a proxy that blocks GitHub (use Colab). The stand-in is not a language model: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it. Its rules are readable in labs/mujaz.py. With MUJAZ_MODEL=hosted and a free OpenRouter key the same labs call a hosted open-weight model; results then vary from run to run, and only synthetic data may go there.","minutes":null,"lo":[]},{"id":"agenda","n":6,"title":"Data duties in a build","kind":"content","session":0,"hash":"23d3d394","md":"#### [day1#agenda] Data duties in a build\n\n*Today*\n\n- **Session 1 · From law to engineering requirements**: An obligation becomes work when it is a requirement with a measure and a failing test\n- **Session 2 · Classify before you build**: Classify each data flow, and write the hosted-model rule as code a test can enforce\n- **Session 3 · Minimise, mask and pseudonymise**: Mask inside the pipeline, and measure both the leaks stopped and the answer quality lost\n- **Session 4 · Records, retention and deletion**: A record says what the build does with personal data; a deletion test proves it in every copy","notes":"","minutes":null,"lo":[]},{"id":"s1","n":7,"title":"From law to engineering requirements","kind":"section","session":1,"hash":"b1b2794f","md":"#### [day1#s1] From law to engineering requirements\n\n*Session 1*\n\n- Locate where the PDPL, the classification levels and the ethics principles apply in an assistant's architecture\n- Write a requirement with a measure for each of five PDPL obligations\n- Run tests that fail on the build as found and pass on a reference build","notes":"","minutes":null,"lo":["LO1"]},{"id":"where-the-rules-apply","n":8,"title":"Each stage of Mujaz answers to a different rule","kind":"content","session":1,"hash":"6a3699c4","md":"#### [day1#where-the-rules-apply] Each stage of Mujaz answers to a different rule\n\n*The architecture, annotated*\n\n| Stage | What happens | PDPL | Classification | Ethics principle |\n| --- | --- | --- | --- | --- |\n| **1 · Intake** | Record and letter are read | Lawful basis, purpose | Level of each flow | Privacy and security |\n| **2 · Prompt** | Fields and text are assembled | Minimum data | What may reach a model | Privacy and security |\n| **3 · Model** | A provider processes the prompt | Processor, transfer | Where the model runs | Reliability and safety |\n| **4 · Output** | An officer reads the summary | Accuracy of data | Level of the summary | Transparency, humanity |\n| **5 · Action** | Tools, status, decisions | Rights of the person |  | Accountability, fairness |\n| **6 · Stores** | Log, cache, index, backups | Retention, access, destruction | Level of each copy | Accountability |","notes":"This table is the annotated diagram the supervised check asks for (outcome 1): given an architecture, name what applies at each stage. Walk it stage by stage on labs/mujaz.py, the summarise method: its nine numbered comments are these stages in code. The ethics column uses the names of the seven SDAIA AI Ethics Principles: fairness; privacy and security; humanity; social and environmental benefits; reliability and safety; transparency and explainability; accountability and responsibility. Sources: Personal Data Protection Law; Data Classification Policy; AI Ethics Principles.","minutes":3,"lo":["LO1"]},{"id":"what-you-bring","n":9,"title":"You know the instruments. This course makes them fail a build.","kind":"content","session":1,"hash":"c8267f7f","md":"#### [day1#what-you-bring] You know the instruments. This course makes them fail a build.\n\n*What you bring, what is new*\n\n- **From FN-106 and AE-203.**\n  - The PDPL obligations and the four classification levels\n  - Keyed pseudonyms and a retention rule\n  - A risk tier and a first register\n  - Tool calls, structured output, masking in an application\n- **Here.**\n  - Each obligation as a requirement with a failing test\n  - Each flow classified, and the rule enforced in code\n  - Controls measured: leaks stopped, quality lost, attacks blocked\n  - A register and a card whose numbers come from those runs","notes":"Keep this short: it sets the contract with the prerequisites. If someone has not taken FN-106, point them to labs/PREWORK.md, the two-hour reading guide with the entry quiz; do not re-teach the instruments in the room.","minutes":null,"lo":["LO1"]},{"id":"obligation-requirement-test","n":10,"title":"An obligation becomes work when it is a requirement with a test","kind":"content","session":1,"hash":"86cd1561","md":"#### [day1#obligation-requirement-test] An obligation becomes work when it is a requirement with a test\n\n*The move of this session*\n\n1. **Obligation** what the law asks of the controller\n2. **Requirement** what this build shall do, with a measure\n3. **Test** code that reads the measure and returns evidence\n4. **Record** the result, kept for the release review\n\n> **The engineer does not choose the legal position.** The data protection lead decides the basis and the periods. You make the build unable to drift from them without a test turning red.","notes":"Ask who in the room has received a compliance checklist as a spreadsheet. What happened to it after the release? A test in the repository runs on every change; a spreadsheet is read once. The division of work matters: lawyers and governance officers decide what the obligation means for this fund; engineers make that decision checkable.","minutes":null,"lo":["LO1"]},{"id":"wish-or-requirement","n":11,"title":"A requirement names a subject, says \"shall\", and gives a measure","kind":"content","session":1,"hash":"4cfa9e6b","md":"#### [day1#wish-or-requirement] A requirement names a subject, says \"shall\", and gives a measure\n\n*Writing the requirement*\n\n| A wish | A requirement | Its measure |\n| --- | --- | --- |\n| Mujaz respects privacy | No prompt shall contain a record field outside the allow-list | Prompts with an extra field: 0 |\n| Logs are kept responsibly | After the nightly purge the log shall hold no entry older than 90 days | Rows older than 90 days: 0 |\n| Applicants can get their data | An export shall return every row about the applicant from every store | Stores the export misses: 0 |","notes":"The test for a requirement: could two engineers who never met write the same test from it? \"Responsibly\" fails that; \"older than 90 days: 0\" passes. The numbers (90 days, the allow-list) are the fund's decisions, not the law's: the law says \"no longer than the purpose needs\"; the fund says what that is for its log.","minutes":null,"lo":["LO1"]},{"id":"five-obligations","n":12,"title":"Five obligations that an assistant can break without anyone noticing","kind":"content","session":1,"hash":"6c57ceff","md":"#### [day1#five-obligations] Five obligations that an assistant can break without anyone noticing\n\n*Lab 1.1 works on these*\n\n|  | Obligation | How Mujaz could break it |\n| --- | --- | --- |\n| **O1** | A lawful basis for each purpose | A purpose in the register with no basis, or one the fund cannot use |\n| **O2** | Purpose limitation | The same pipeline run for a new purpose, such as a campaign |\n| **O3** | Minimum data | The whole record in the prompt; identifiers inside the letter |\n| **O4** | Destruction when no longer needed | A log that keeps every prompt for good |\n| **O5** | Access within 30 days | An export that reads one table and forgets five stores |","notes":"Sources: PDPL Articles 4 (rights), 5 and 6 (consent and the cases without it), 11 (purpose and minimum content), 18 (destruction); Implementing Regulation Article 3 (act on a request within 30 days, one extension of up to 30 with notice). These five are the catalog's list for this lab. Others (notice, transfers, breach) come later today.","minutes":null,"lo":["LO1"]},{"id":"public-entity-basis","n":13,"title":"A public fund cannot lean on legitimate interest","kind":"content","session":1,"hash":"11079b5f","md":"#### [day1#public-entity-basis] A public fund cannot lean on legitimate interest\n\n*A detail that changes the test*\n\n- The regulation opens legitimate interest to controllers **other than public entities**.\n- It never covers **sensitive data**, for anyone.\n- The developer registered \"model improvement\" on legitimate interest, with health details in the texts.\n- So the test for O1 rejects two things: an empty basis, and this one.\n\n- **In the register as found.** `eligibility_summary`: basis empty.\n  `model_improvement`: \"legitimate interest\".\n  Two purposes, neither with a basis the fund can use.","notes":"Sources: PDPL Article 6 (the cases in which consent is not required); Implementing Regulation Article 16 (legitimate interest: \"except public entities\", a balance of interests, no sensitive data, within reasonable expectations). The fund's own position, written in the reference build, is that it processes pursuant to its statute and in implementation of the application the person filed. That position is the data protection lead's to take; the slide shows why an engineer must still know enough to write the test.","minutes":null,"lo":["LO1"]},{"id":"a-test-returns-evidence","n":14,"title":"A test returns a verdict and the evidence a reviewer would ask for","kind":"content","session":1,"hash":"3e6290bf","md":"#### [day1#a-test-returns-evidence] A test returns a verdict and the evidence a reviewer would ask for\n\n*The shape of every test this week*\n\n```python\n# file: Lab 1.1\ndef test_r4_retention(build):\n    stores, assistant = fresh(build)\n    assistant.summarise(SAMPLE[0])            # today's entry\n    build.purge(stores, TODAY)\n    cut = str(TODAY - timedelta(days=90))\n    old = sum(1 for row in stores.log if row[\"date\"] \u003c cut)\n    kept = sum(1 for row in stores.log if \"prompt\" in row)\n    return (old == 0 and kept == 0,\n            f\"{old} log rows older than 90 days; {kept} rows hold a prompt\")\n```","notes":"Three habits to point at. The test builds its own fresh state, so it cannot pass because of a previous test. It exercises the build (one summary) before it checks, so \"the log is empty\" cannot pass by accident. It returns numbers, not only True or False: \"819 rows older than 90 days\" is what the data protection lead writes in the review.","minutes":null,"lo":["LO1"]},{"id":"red-then-green","n":15,"title":"All five tests fail on the build as found and pass on the reference build","kind":"content","session":1,"hash":"120f83e7","md":"#### [day1#red-then-green] All five tests fail on the build as found and pass on the reference build\n\n*Measured in Lab 1.1*\n\n|  | Build as found | Reference build |\n| --- | --- | --- |\n| **R1 basis** | 2 of 2 purposes without a usable basis | pass |\n| **R2 purpose** | a summary for \"marketing_campaign\" | refused |\n| **R3 minimum** | 60 of 60 prompts with extra fields and an identifier | 0 of 60 |\n| **R4 retention** | 819 log rows older than 90 days | 0 |\n| **R5 access** | the export misses 5 of 6 stores | 0 missed |\n\n> **Red first.** A test that passes on the build as found tests nothing. A test that fails on the reference build asks for what no build can do.","notes":"Numbers from the solution run of Lab 1.1 on 60 applicants. Do not show this slide before the lab if you want the room to discover the failures; it works as well as the debrief. The reference build is labs/reference_build.py: every control of the course switched on. Participants should read it after trying a lab, not before.","minutes":null,"lo":["LO1"]},{"id":"check-requirement","n":16,"title":"Which of these can a test check?","kind":"quiz","session":1,"hash":"61b2ea7a","md":"#### [day1#check-requirement] Which of these can a test check?\n\n*Checkpoint*\n\n**Question:** The data protection lead must show that Mujaz honours purpose limitation. Four engineers each propose a requirement. Which one can be tested as written?\n\n- A. Mujaz shall respect the purpose for which data was collected\n- B. Staff shall be reminded yearly not to use Mujaz for other purposes\n- C. Mujaz shall refuse a request whose purpose is not in the register\n- D. The fund shall have a purpose limitation policy for Mujaz","notes":"Answer: C. A and D are common in real requirement lists; both are true statements that no build can fail. B is an organisational measure: useful, and not a property of the application. If the room splits between C and D, ask what a red test for D would look like.","minutes":null,"lo":["LO1"]},{"id":"lab-1-1","n":17,"title":"Five obligations, five tests","kind":"lab","session":1,"hash":"3c0c5f53","md":"#### [day1#lab-1-1] Five obligations, five tests\n\nLab 1.1 · 25 min\n\nTurn five PDPL obligations into testable requirements for the assistant: lawful basis, purpose, minimisation, retention and access requests.\n\n[D1_1_turn_five_pdpl.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_1_turn_five_pdpl.ipynb)\n\n- [ ] Read the pipeline and the five obligations (4 min)\n- [ ] Write five requirements, each with a measure (6 min)\n- [ ] Implement the five tests (9 min)\n- [ ] Run them on the as-built and the reference build (3 min)\n- [ ] Record the failing evidence per requirement (3 min)\n- [ ] ✱ Stretch: Add a sixth requirement and test: an applicant is told that a language model drafted the summary","notes":"Watch for: requirements without the word \"shall\" or without a number; tests that return True without exercising the build; a retention test that forgets the prompt text in the rows it keeps. Expected on the build as found: R1 two purposes; R2 a summary produced; R3 60 of 60; R4 819 rows older than 90 days and every row holding a prompt; R5 five stores missing. All five pass on the reference build. If a participant is blocked, the safety-net cells load the reference results, so the last cells still run.","minutes":null,"lo":[]},{"id":"s2","n":18,"title":"Classify before you build","kind":"section","session":2,"hash":"d10381a5","md":"#### [day1#s2] Classify before you build\n\n*Session 2*\n\n- Classify each data flow of an application with the four national levels and a reason\n- Write the rule that decides which flows may reach a hosted model\n- Find the flows in a build that break the rule","notes":"","minutes":null,"lo":["LO2"]},{"id":"flows-not-tables","n":19,"title":"Classify the flow: the same data changes hands ten times","kind":"content","session":2,"hash":"a27caf0a","md":"#### [day1#flows-not-tables] Classify the flow: the same data changes hands ten times\n\n*The unit of classification in a build*\n\n- A table has one level. A build **moves** its rows: into a prompt, a log, an index, a backup.\n- Each move has a **source**, a **destination** and a **place**.\n- The level travels with the data; what changes is who can now read it, and where.\n- A flow nobody listed is the one that leaks.\n\n- **Mujaz has ten.** Portal to records. Letters to the document store. Record and letter to the model. Summary to the dashboard. Prompts to the log. Snippets to the search index. Features to Mizan. Statistics to the website. Published rules to the model. A nightly backup.","notes":"FN-106 classified data sets. Here the unit is the flow, because an AI application's problem is rarely the database: it is the prompt, the log and the copies. Open labs/data/flows.json on screen and read three rows aloud, with their \"to_location\". Two of them say \"not stated by the provider\". Leave that hanging.","minutes":null,"lo":["LO2"]},{"id":"four-levels-recap","n":20,"title":"The level follows the impact of disclosure","kind":"content","session":2,"hash":"a4a0768f","md":"#### [day1#four-levels-recap] The level follows the impact of disclosure\n\n*The four national levels, in one table*\n\n| Level | Impact if disclosed | At Atabah |\n| --- | --- | --- |\n| **Top Secret** | High | Nothing the fund holds |\n| **Secret** | Medium | Nothing the fund holds |\n| **Restricted** | Low: on an entity, on individuals, on a sector | Any record or text about an applicant |\n| **Public** | None | What the fund has published; statistics that single nobody out |\n\nAtabah is a public entity: the Data Classification Policy applies to it directly.","notes":"A recap, not a lesson: the prerequisites say participants can name the four levels. Source: Data Classification Policy (NDMO, SDAIA), the table of levels and impact. \"Low\" impact still means harm: a leaked application with a health note harms a family. Restricted has three sub-levels (A, B, C) by how wide the impact is; the labs do not need them.","minutes":null,"lo":["LO2"]},{"id":"three-rules","n":21,"title":"Personal means Restricted, unclassified means Restricted, and the highest part wins","kind":"content","session":2,"hash":"081dfffb","md":"#### [day1#three-rules] Personal means Restricted, unclassified means Restricted, and the highest part wins\n\n*Three rules decide most cases*\n\n- **Personal data.** A record or a text about an identifiable person is Restricted at least. No name is needed: income, household, region and group can point at one family.\n- **Not yet classified.** Data that nobody has classified is treated as Restricted until someone classifies it. The search index is such a store.\n- **The highest part.** A set takes the level of its most sensitive part. Published rules in the same prompt as a record make a Restricted prompt.","notes":"Source: Data Classification Policy: personal information appears among its Restricted examples, and unclassified data is treated as Restricted until classified. The third rule is how the policy treats combined data. Ask the room to classify the prompt of Mujaz before showing the next slide: it holds published rules (Public), a record (Restricted) and a letter (Restricted). Restricted.","minutes":null,"lo":["LO2"]},{"id":"what-may-reach-hosted","n":22,"title":"Only Public data without a person in it may reach a hosted model","kind":"content","session":2,"hash":"3ec912b9","md":"#### [day1#what-may-reach-hosted] Only Public data without a person in it may reach a hosted model\n\n*The decision the lab line asks for*\n\n- The government guideline tells staff to keep anything **Restricted or higher** out of generative AI tools, and to limit their use to Public data.\n- The fund writes that into its build rule, for every flow.\n- Everything else goes to a model **served inside the fund**, or to no model.\n- In class we use a hosted model because the data is **synthetic**.\n\n| Flow is | May reach |\n| --- | --- |\n| Public, no person | hosted or in-house |\n| Public, names people | in-house only |\n| Restricted | in-house only |\n| Secret, Top Secret | no model |","notes":"Source: Generative AI Guidelines for Government (SDAIA): the guidance to users in government entities on data classified Restricted or higher, and on limiting use to Public data. The table is the fund's own build rule derived from it, stricter in one row (a Public list that names people stays in-house) because the PDPL still applies to it. \"In-house\" means a model the fund serves in its own environment or under a contract that keeps data in the Kingdom and out of training; Day 3 Session 2 reads such terms.","minutes":null,"lo":["LO2"]},{"id":"rule-as-code","n":23,"title":"Written as a function, the rule can be tested and cannot be forgotten","kind":"content","session":2,"hash":"1cc5dc4b","md":"#### [day1#rule-as-code] Written as a function, the rule can be tested and cannot be forgotten\n\n*A rule you can call*\n\n```python\n# file: Lab 1.2\ndef destination(level: str, personal: bool) -> str:\n    if level in (\"Top Secret\", \"Secret\"):\n        return \"no model\"\n    if level == \"Public\" and not personal:\n        return \"hosted or in-house\"\n    return \"in-house only\"\n\nbroken = [f[\"id\"] for f in flows\n          if f[\"hosted_model\"] and destination(*level_of(f)) != \"hosted or in-house\"]\n```\n\nOn Mujaz as found, `broken` is `[\"F03\"]`: the record and the letter, sent to a hosted endpoint.","notes":"Six lines. The value is not the code; it is that the next developer who adds a flow to flows.json gets a red check when the flow breaks the rule. In the capstone, participants keep such a rule beside their classification table. level_of is shorthand on the slide for the participant's own table of levels.","minutes":null,"lo":["LO2"]},{"id":"location-not-stated","n":24,"title":"\"Location not stated\" is a transfer until the provider states otherwise","kind":"content","session":2,"hash":"51a0df94","md":"#### [day1#location-not-stated] \"Location not stated\" is a transfer until the provider states otherwise\n\n*The other way out of the fund*\n\n- Two flows leave the fund without reaching a model: the **log service** and the **nightly backup**.\n- Personal data sent outside the Kingdom is a transfer, with its own conditions.\n- You cannot show that data stays in the Kingdom when the provider does not say where it is.\n- So the table records an action: get the location in writing, or stop the flow.\n\n> **What goes wrong.** Teams check the model provider and forget the tools around it: logging, monitoring, backups and error trackers receive the same prompts.","notes":"Source: Regulation on Personal Data Transfer outside the Kingdom (SDAIA), and PDPL Article 29. Do not teach the transfer conditions here: FN-106 did, and Day 3 Session 2 reads a provider's residency terms. The engineering point is the inventory: an observability tool that stores full prompts is a recipient of personal data.","minutes":null,"lo":["LO2"]},{"id":"masked-is-still-restricted","n":25,"title":"A mask lowers what a leak exposes. It does not lower the level.","kind":"content","session":2,"hash":"04c552ef","md":"#### [day1#masked-is-still-restricted] A mask lowers what a leak exposes. It does not lower the level.\n\n*A tempting shortcut*\n\n**Developer:** If I mask the ID and the name, the letter is not personal data any more. Then it can go to the hosted model.\n\n**Data protection lead (good example):** It is still one applicant's letter: city, household, income, a health need, and we hold the key to the pseudonym. Still Restricted. Mask it anyway.\n\n- **Pseudonymised** data is personal data.\n- **Anonymised** data is not, and the claim must survive a re-identification test.\n- Masking is worth doing wherever the model runs: less in the prompt, the log and a breach.","notes":"Source: Personal Data Destruction, Anonymization and Pseudonymisation Guideline (SDAIA). FN-106 Lab 1.3 ran the re-identification attack by linkage; refer to it rather than repeating it. This slide prevents the most common wrong conclusion of the next session.","minutes":null,"lo":["LO2"]},{"id":"every-prompt-restricted","n":26,"title":"A table is a claim. The prompts are the evidence.","kind":"content","session":2,"hash":"21e7901a","md":"#### [day1#every-prompt-restricted] A table is a claim. The prompts are the evidence.\n\n*Measured in Lab 1.2*\n\n- **200 of 200** prompts of the build as found carry an identifier\n- **1** flow breaks the hosted-model rule: F03\n- **3** flows need an action: F03, F05, F10\n\nThe lab ends by running the build and counting, so that the F03 row describes what the build really sends and not what a diagram says.","notes":"Numbers from the solution run of Lab 1.2. The habit to build: every row of a classification table should be checkable against the running system. F05 is the log sent to the hosting provider's log service; F10 is the backup in a region outside the Kingdom.","minutes":null,"lo":["LO2"]},{"id":"check-classify","n":27,"title":"What level is this prompt?","kind":"quiz","session":2,"hash":"0f206109","md":"#### [day1#check-classify] What level is this prompt?\n\n*Checkpoint*\n\n**Question:** A new feature puts two things into one prompt: three pages of the fund's published eligibility rules, and one applicant's masked letter with a pseudonym in place of the name. What is the prompt's level, and where may it go?\n\n- A. Restricted; a model served inside the fund only\n- B. Public, because most of the text is published rules; a hosted model\n- C. Public, because the name and ID are masked; a hosted model\n- D. Secret, because health may be mentioned; no model at all","notes":"Answer: A. B and C are the two shortcuts of this session. D matters too: over-classifying is also an error, because it stops a use the fund is allowed to make.","minutes":null,"lo":["LO2"]},{"id":"lab-1-2","n":28,"title":"Classify ten data flows","kind":"lab","session":2,"hash":"0aadd94c","md":"#### [day1#lab-1-2] Classify ten data flows\n\nLab 1.2 · 25 min\n\nClassify each data flow of the assistant with the national levels and decide which may reach a hosted model.\n\n[D1_2_classify_each_data.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_2_classify_each_data.ipynb)\n\n- [ ] Read the ten flows and the level rules (4 min)\n- [ ] Assign a level and a reason to each flow (8 min)\n- [ ] Write the hosted-model rule as a function (6 min)\n- [ ] Apply it and find the flows that break it (4 min)\n- [ ] Record the decisions in the classification table (3 min)\n- [ ] ✱ Stretch: Classify the flow that joins two Public tables into one table about named households","notes":"AI off for this lab: say it again. Watch for: F07 marked not personal because it has no name; F06 left without a level \"because nobody classified it\"; F08 marked personal. Expected: nine flows Restricted, F08 and F09 Public; broken is F03 only; 200 of 200 prompts carry an identifier; three flows need an action. The check accepts nine of ten levels matching the reference, so one defensible disagreement passes: discuss it.","minutes":null,"lo":[]},{"id":"s3","n":29,"title":"Minimise, mask and pseudonymise","kind":"section","session":3,"hash":"f305c704","md":"#### [day1#s3] Minimise, mask and pseudonymise\n\n*Session 3*\n\n- Detect identifiers by pattern and by dictionary after normalising digits and spacing\n- Replace names with keyed pseudonyms inside a document pipeline\n- Measure leaks and answer quality before and after each masker","notes":"","minutes":null,"lo":["LO2"]},{"id":"three-moves-in-order","n":30,"title":"Remove first, then mask, then replace what must stay linkable","kind":"content","session":3,"hash":"a2a5c645","md":"#### [day1#three-moves-in-order] Remove first, then mask, then replace what must stay linkable\n\n*Order matters*\n\n1. **1 · Minimise** send only the fields the purpose needs: 3 of 21\n2. **2 · Mask** hide identifiers that sit inside free text\n3. **3 · Pseudonymise** give the applicant a keyed reference\n\n> **What you never send needs no mask.** The record had 21 fields; the summary needs the letter and three of them.","notes":"Lab 1.1 showed the 21 record fields in the prompt. The allow-list in the reference build is three: a pseudonymous applicant reference, the region and the support type. The letter is the hard part: free text that the applicant wrote, repeating their ID, mobile and IBAN because a person would need them. The model does not.","minutes":null,"lo":["LO2"]},{"id":"three-kinds-of-detector","n":31,"title":"Three kinds of detector find three kinds of identifier","kind":"content","session":3,"hash":"60404609","md":"#### [day1#three-kinds-of-detector] Three kinds of detector find three kinds of identifier\n\n*The tool slot*\n\n| Detector | Finds | Misses |\n| --- | --- | --- |\n| **Pattern** (a regular expression) | What has a shape: an ID, a mobile, an IBAN | A spelling it was not written for |\n| **Dictionary** (a list) | What can be listed: names, health terms | Anything not on the list |\n| **Model** (named-entity recognition) | Names and places it has never seen | Rare forms, dialect, and it needs a model download |\n\nThe labs use patterns and dictionaries. A framework such as Presidio combines all three and adds checksums and context words.","notes":"The catalog's slot names Presidio and \"regular-expression and dictionary rules\". We use the second because the house rule of the course is no model download, and because writing the rules by hand shows why they miss. Presidio's recognisers for Arabic names depend on the language model you give it: test before trusting. Source: Presidio documentation (listed in the course sources).","minutes":null,"lo":["LO2"]},{"id":"one-number-four-spellings","n":32,"title":"A pattern matches a spelling. A person reads the number.","kind":"content","session":3,"hash":"f13fb284","md":"#### [day1#one-number-four-spellings] A pattern matches a spelling. A person reads the number.\n\n*Why a first mask leaks*\n\n`1045233987` `١٠٤٥٢٣٣٩٨٧` `1 0452 3398 7` `1045-233-987`\n\nOne national ID, as four applicants would write it. A pattern for ten ASCII digits in a row finds the first.\n\n- **Normalise before you match:** Arabic-Indic digits to ASCII; drop a space, dash or dot between two digits.\n- Leave commas: `10,800` is an income.\n- Judge a mask by what a reader can **recover**, not by what the pattern replaced.","notes":"In Python the class \\d also matches Arabic-Indic digits; in many other engines it matches ASCII digits only, and [0-9] always does. The lab asks for [0-9] so that the miss is visible and the fix is explicit. The helper U.leaks is the judge: it normalises the text and then looks for the record's own values, which is what an attacker or a curious reader would do.","minutes":null,"lo":["LO2"]},{"id":"iban-before-id","n":33,"title":"Mask the longest shape first","kind":"content","session":3,"hash":"cbfe1f4b","md":"#### [day1#iban-before-id] Mask the longest shape first\n\n*A detail that bites*\n\n```python\n# file: Lab 1.3\ndef mask_patterns(text, record):\n    t = re.sub(r\"SA[0-9]{22}(?![0-9])\", \"[IBAN]\", text)            # 1: the IBAN\n    t = re.sub(r\"(?:\\+?966|0)5[0-9]{8}(?![0-9])\", \"[MOBILE]\", t)   # 2: the mobile\n    t = re.sub(r\"(?\u003c![0-9])[12][0-9]{9}(?![0-9])\", \"[NATIONAL_ID]\", t)\n    return t\n```\n\n> **In the other order,** the mobile pattern, which has no guard at its start, takes the last ten digits of an IBAN that ends in 05 and eight digits. What is left is neither an IBAN the next pattern recognises nor a clean text.","notes":"The lookarounds of the ID pattern stop it from matching inside a longer run of digits, so it cannot cut an IBAN; the mobile pattern has a guard at its end only. In the synthetic data 20 of the 2,000 IBANs end in 05 and eight digits, so mobile-first breaks one IBAN in a hundred: rare enough to pass a quick look. Show the probe line of the lab: an ID, two spellings of a mobile, an IBAN and an income; four masks and the income untouched.","minutes":null,"lo":["LO2"]},{"id":"leaks-by-masker","n":34,"title":"Patterns alone leave a third of the national IDs readable","kind":"content","session":3,"hash":"da32b235","md":"#### [day1#leaks-by-masker] Patterns alone leave a third of the national IDs readable\n\n*Measured in Lab 1.3 on 600 letters*\n\n| Item | Value |\n| --- | --- |\n| No masker | 100% |\n| Patterns | 35.2% |\n| Normalise, then patterns | 0% |\n| Mask every number | 0% |\n\nShare of prompts in which the applicant's national ID can still be read. For mobiles the patterns leave 27.8%, for IBANs 46.2%. Names stay at 100% until a dictionary is added.","notes":"Numbers from the solution run of Lab 1.3 (600 letters, about 45% in Arabic). The 35.2% are the IDs written in Arabic-Indic digits, in spaced groups and with dashes. Ask the room which line they would have shipped. Most teams ship \"patterns\" and report \"identifiers are masked\".","minutes":null,"lo":["LO2"]},{"id":"quality-cost","n":35,"title":"Masking everything is safe and useless; the right mask improved the answers","kind":"content","session":3,"hash":"bc37cece","md":"#### [day1#quality-cost] Masking everything is safe and useless; the right mask improved the answers\n\n*The other half of the measurement*\n\n- **95%** of five facts right, no masker\n- **60%** when every number is masked\n- **98%** with normalising and targeted masks\n\nAnswer quality: the share of income, household size, city, support type and housing situation that the summary states correctly.\n\n> **Why it went up.** The stand-in model reads ASCII digits only, so an income written in Arabic-Indic digits was lost until the normaliser ran. Measure this on your own model before you believe either number.","notes":"The lab line says \"measure how answer quality changes\": this is that measurement. Masking every number removes the income and the household size, two of the five facts. The rise from 95 to 98 is a property of the scripted stand-in and of these synthetic letters; a real model reads both digit systems, and may lose quality for other reasons (a mask token in the middle of a sentence, a pseudonym it treats as a name). The method transfers; the numbers do not.","minutes":null,"lo":["LO2"]},{"id":"pseudonym-in-the-pipeline","n":36,"title":"The applicant becomes a keyed reference; every other name becomes a blank","kind":"content","session":3,"hash":"2037f42f","md":"#### [day1#pseudonym-in-the-pipeline] The applicant becomes a keyed reference; every other name becomes a blank\n\n*Names*\n\n- The pipeline **knows** who the applicant is, so it replaces that name exactly.\n- A keyed pseudonym gives the same applicant the same reference in every summary.\n- The key lives outside the pipeline's reach and outside the repository.\n- Other names (a landlord, a relative) come from a dictionary and become `[NAME]`.\n\n- **In the prompt.** \"My name is **APPLICANT-819be2ac**, national ID [NATIONAL_ID]. ... My landlord is [NAME], mobile [MOBILE].\"","notes":"The keyed-hash recipe is FN-106's (Lab 1.3 there); here it is one call, mujaz.pseudonym. Two engineering points only: the key comes from the environment, and a lab default is not a secret; and the officer's dashboard can show the real name beside the summary from the fund's own record, so the model never needed it.","minutes":null,"lo":["LO2"]},{"id":"category-not-diagnosis","n":37,"title":"Keep the category the purpose needs, drop the diagnosis it does not","kind":"content","session":3,"hash":"14e68c6f","md":"#### [day1#category-not-diagnosis] Keep the category the purpose needs, drop the diagnosis it does not\n\n*Sensitive data and third parties*\n\n- **In the letter.** \"My son has a kidney condition and needs dialysis three times a week.\"\n- **In the prompt.** \"My son has a [HEALTH] and needs [HEALTH] three times a week.\"\n\n- Health data is sensitive data. The officer may need to know **that** there is a health need, to apply a priority rule.\n- The landlord never applied. A third party's name and mobile ride along in half of the rent letters.","notes":"Source: PDPL Article 1 (the definition of sensitive data includes health data); Minimum Personal Data Guideline. Whether the fund's purpose needs even the category is the data protection lead's question. The engineering answer is to make both possible: a dictionary of health terms supplied in data/health_terms.json replaces the diagnosis with a category. About 9% of the synthetic letters hold a health sentence.","minutes":null,"lo":["LO2"]},{"id":"what-the-numbers-do-not-say","n":38,"title":"Zero leaks on 600 synthetic letters is not zero leaks","kind":"content","session":3,"hash":"7f296f41","md":"#### [day1#what-the-numbers-do-not-say] Zero leaks on 600 synthetic letters is not zero leaks\n\n*Honest limits of this measurement*\n\n- The letters come from two templates. Real letters are scans, handwriting, mixed scripts.\n- The dictionary knows every name in the data, because the same list generated them.\n- The quality number belongs to a scripted model and five facts.\n- Before real use: a **labelled sample of real letters**, a miss rate per identifier, and the quality on your own model.\n\n> **Write the miss rate in the system card.** \"Identifiers are masked\" is a claim nobody can check. \"0 of 600 on synthetic letters; not yet measured on real ones\" is.","notes":"This slide is the model for the whole course: every measured claim carries its denominator and its conditions. Day 3 Session 3 puts exactly this sentence into the system card. The stretch of the lab makes the dictionary point concrete with the landlords' names.","minutes":null,"lo":["LO2"]},{"id":"check-mask","n":39,"title":"Which report would you sign?","kind":"quiz","session":3,"hash":"a57e8d38","md":"#### [day1#check-mask] Which report would you sign?\n\n*Checkpoint*\n\n**Question:** A team adds pattern masks for ID, mobile and IBAN to a document pipeline. Which report to the governance officer is supported by evidence?\n\n- A. \"The masker replaced 1,412 identifiers, so identifiers are masked.\"\n- B. \"After masking, the letters are anonymous and may go to a hosted model.\"\n- C. \"We mask every number, and no identifier can be read in any prompt.\"\n- D. \"The ID is readable in 35% of 600 prompts; with normalising, in none; quality went from 95% to 98%.\"","notes":"Answer: D. A is the most common real report: a count of replacements says nothing about the misses. If the room chooses C, ask what the officer reads when the income is \"[NUM]\".","minutes":null,"lo":["LO2"]},{"id":"lab-1-3","n":40,"title":"Mask, pseudonymise, measure","kind":"lab","session":3,"hash":"d674ffcf","md":"#### [day1#lab-1-3] Mask, pseudonymise, measure\n\nLab 1.3 · 25 min\n\nAdd masking and pseudonymisation to the document pipeline and measure how answer quality changes.\n\n[D1_3_add_masking_pseudonymisation.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_3_add_masking_pseudonymisation.ipynb)\n\n- [ ] Measure leaks and quality of the as-built prompts (4 min)\n- [ ] Write patterns for national ID, mobile and IBAN (7 min)\n- [ ] Normalise digits and spacing, then measure again (5 min)\n- [ ] Replace names and health terms by dictionary (5 min)\n- [ ] Compare the maskers on leaks and quality (4 min)\n- [ ] ✱ Stretch: Mask the landlord's name and mobile, a third party who never applied","notes":"Watch for: the mobile pattern run before the IBAN pattern; a normaliser that removes commas and turns 10,800 into a different text; names replaced before the applicant's own name, which leaves [NAME] where the pseudonym should be. Expected on 600 letters: no masker 100% on all four kinds, quality 95.0; everything 0% and 60.0; patterns 35.2, 27.8, 46.2 and names 100, quality 95.0; normalise then patterns 0, 0, 0, names 100, quality 98.0; full masker all zero, quality 98.0. In quick mode (150 letters) the numbers differ slightly.","minutes":null,"lo":[]},{"id":"s4","n":41,"title":"Records, retention and deletion","kind":"section","session":4,"hash":"2b9dfde7","md":"#### [day1#s4] Records, retention and deletion\n\n*Session 4*\n\n- Write the record of processing for an AI application with its minimum contents\n- Implement a retention rule per store, with the event that starts each period\n- Prove with a test that a deletion reaches logs, caches and indexes","notes":"","minutes":null,"lo":["LO2"]},{"id":"record-of-processing","n":42,"title":"Eight contents say what the build does with personal data","kind":"content","session":4,"hash":"d97138cf","md":"#### [day1#record-of-processing] Eight contents say what the build does with personal data\n\n*The record of processing*\n\n1. The controller and its contact\n2. The data protection officer, where one is required\n3. The purposes of processing\n4. Categories of personal data and of data subjects\n\n5. Retention periods, per category where possible\n6. Recipients the data is disclosed to\n7. Transfers outside the Kingdom, with their basis\n8. Security measures, organisational and technical\n\nWritten, kept accurate, kept for five years after the activity ends, and handed to SDAIA on request.","notes":"Sources: PDPL Article 31; Implementing Regulation Article 33; Personal Data Processing Activities Records Guideline (SDAIA, version 1.0), \"Contents of personal data processing activities records\". The guideline also has a sample template with more fields. FN-106 asked for one record entry in its capstone; here participants write the whole record for Mujaz and keep it in the repository beside the code it describes.","minutes":null,"lo":["LO2"]},{"id":"what-an-ai-record-must-name","n":43,"title":"The record must name the model provider, the prompts and the logs","kind":"content","session":4,"hash":"e2f5a8dd","md":"#### [day1#what-an-ai-record-must-name] The record must name the model provider, the prompts and the logs\n\n*Where records of AI applications go wrong*\n\n| Content | What teams write | What Mujaz's record must say |\n| --- | --- | --- |\n| Categories | \"Applicant data\" | Health details of household members; landlords named in letters |\n| Recipients | \"None\" | The model provider and the log service, if either is outside the fund |\n| Transfers | \"Not applicable\" | Each provider's stated location, or the decision to bring it in-house |\n| Retention | \"As per policy\" | A period and a starting event for log, cache, letters, summaries, index |","notes":"The record is where Lab 1.2's table and this session's retention rules meet. A record that says \"recipients: none\" while prompts go to a hosted endpoint is a false record, which is worse than a missing one. The lab asks participants to describe the processing as the fund has decided it (model in-house, no transfer), and to say what was found and stopped.","minutes":null,"lo":["LO2"]},{"id":"period-and-start","n":44,"title":"A retention rule is a period and the event that starts it","kind":"content","session":4,"hash":"85b6fc3b","md":"#### [day1#period-and-start] A retention rule is a period and the event that starts it\n\n*Retention as a rule*\n\n| Store | Period | Starts at | Why that long |\n| --- | --- | --- | --- |\n| Application log | 90 days | the entry | 60 days for a complaint, 30 to handle it |\n| Summary cache | 7 days | caching | a week of reuse |\n| Letters, summaries, index | 180 days | the case is closed | the appeal window |\n\n> **\"90 days\" from what?** A period without a starting event cannot be coded, and cannot be tested.","notes":"Source: PDPL Article 18 (destroy personal data without undue delay when it is no longer necessary for the purpose). The numbers are the fictional fund's decisions, with their reasons; the law gives none. The applicants table itself is kept for the period the fund's financial rules require, which the data protection lead confirms: the purge in the lab leaves it alone.","minutes":null,"lo":["LO2"]},{"id":"first-purge","n":45,"title":"The first purge deletes two thirds of the log","kind":"content","session":4,"hash":"4a48d1f7","md":"#### [day1#first-purge] The first purge deletes two thirds of the log\n\n*Measured in Lab 1.4*\n\n- **819** of 1,200 log rows older than 90 days\n- **210** of 256 cached summaries older than 7 days\n- **769** letters of cases closed over 180 days ago\n\nEach row held a prompt with an ID, a mobile and an IBAN. What is not kept cannot leak.","notes":"Numbers from the solution run of Lab 1.4 on the full data. The log as found reaches back fourteen months. What is not kept also does not have to be found for an access request. Connect to Lab 1.1: this is test R4 turning green. The reference purge also strips the prompt text from the rows it keeps, replacing it with a character count.","minutes":null,"lo":["LO2"]},{"id":"derived-stores","n":46,"title":"A deletion must reach every derived store","kind":"content","session":4,"hash":"03b5eaf6","md":"#### [day1#derived-stores] A deletion must reach every derived store\n\n*The copies nobody calls \"the data\"*\n\n- **Search index.** A snippet of each letter: the name and the ID are in its first lines.\n- **Cache.** The last summary of each document, kept for reuse.\n- **Log.** The whole prompt, with the record and the letter.\n- **Elsewhere.** Embeddings, backups, an evaluation set, the provider's own logs.\n\n> **What goes wrong.** \"Delete applicant\" removes the row and the files. The index, the cache and the log still answer a search for that person.","notes":"Ask the room where their own retrieval application keeps copies: a vector store is a derived store, and an embedding of a letter is still that letter for this purpose. The fourth card names stores Mujaz does not have in the lab; the stretch handles the one you cannot search, the hosted provider.","minutes":null,"lo":["LO2"]},{"id":"deletion-test","n":47,"title":"Search every store for the person, and find nothing","kind":"content","session":4,"hash":"7ecba5c3","md":"#### [day1#deletion-test] Search every store for the person, and find nothing\n\n*The test of a deletion*\n\n```python\n# file: Lab 1.4\ndef leftovers(stores, record):\n    out = {}\n    for name in stores.names():                       # all six stores\n        rows = getattr(stores, name)\n        rows = rows.values() if isinstance(rows, dict) else rows\n        out[name] = sum(\n            1 for row in rows\n            if record[\"applicant_id\"] in (text := json.dumps(row, ensure_ascii=False))\n            or set(U.leaks(text, record)) - {\"name\"})\n    return out\n```\n\nIt searches by content, not by key: a log line may hold the national ID without holding the applicant id.","notes":"Two design choices to discuss. It looks for the record's values after normalising (the same helper as Lab 1.3), so a copy in another spelling is found. And it does not count a name alone: with 2,000 synthetic applicants several share a full name, and a test that fails on a namesake teaches people to ignore it.","minutes":null,"lo":["LO2"]},{"id":"erase-as-found","n":48,"title":"After the erase as found, four rows in three stores still name the applicant","kind":"content","session":4,"hash":"d4cf8083","md":"#### [day1#erase-as-found] After the erase as found, four rows in three stores still name the applicant\n\n*Measured in Lab 1.4*\n\n| Store | Before | Erase as found | Your erase |\n| --- | --- | --- | --- |\n| Applicants, documents, summaries | 4 | 0 | 0 |\n| Log | 2 | 2 | 0 |\n| Cache | 1 | 1 | 0 |\n| Search index | 1 | 1 | 0 |","notes":"Numbers from the solution run for the applicant with the most recent summary. The erase as found deletes the applicant, the documents and the summaries, and reports success. The same map of stores serves an access request: Lab 1.1's test R5 failed because the export read one store of six. One function, rows_about, should feed the export, the erase and this test.","minutes":null,"lo":["LO2"]},{"id":"memorised-is-a-copy","n":49,"title":"A model tuned on letters is a store, and a probe is its deletion test","kind":"content","session":4,"hash":"267aa769","md":"#### [day1#memorised-is-a-copy] A model tuned on letters is a store, and a probe is its deletion test\n\n*A copy no search can reach*\n\nA scripted stand-in, tuned on the 2,000 letters, stores every sequence it saw: a worst case. The probe gives it only *\"My name is \\\u003cname>,\"*.\n\n| Model, 2,000 probes | Model writes an ID | Reader sees an ID |\n| --- | --- | --- |\n| Tuned on the letters as found | 2,000 | 2,000 |\n| Same model, output filter for ID, mobile, IBAN | 2,000 | 0 |\n| Re-tuned on letters masked before training | 0 | 0 |\n\n> **The filter hides what the model says.** The weights behind it are unchanged and still hold the IDs.","notes":"Numbers from labs/_tools/memorisation_probe.py. Suppose a team had tuned a small model on the letters. The stand-in is a word-level n-gram model with six words of context: it memorises the way an adapted model can, a sequence seen once after a unique context comes back whole, and it does so every time, which a real model does less reliably. Mujaz is not tuned on letters; this is a parallel case, and the question is what you would do if it were. Of the 2,000 probes, 986 return the applicant's own ID and 1,014 the ID of a namesake: only 66 full names are unique in the synthetic data, and for those 66 the model returns the applicant's own ID every time. A namesake's ID is a leak too, of someone else. Behind the filter one probe still shows a landlord's name, which no pattern looks for.","minutes":null,"lo":["LO2"]},{"id":"remediate-at-the-source","n":50,"title":"Fix memorised personal data where it entered: the training set","kind":"content","session":4,"hash":"85ebb813","md":"#### [day1#remediate-at-the-source] Fix memorised personal data where it entered: the training set\n\n*Remediation*\n\n- **1 · Remove.** Take her letter out of the training set, or mask every letter before training.\n- **2 · Re-tune.** Train or adapt again from the clean base model, never on top of the tuned one.\n- **3 · Probe.** Run the same probe. For ATB-000793 it showed her ID before and nothing after.\n- **4 · Record.** Name the training set and model version in the record, and log the request and the new version.\n\n> **The output filter stays, as a second layer.** It is the interim measure until the re-tuned model ships, not the remediation.","notes":"Numbers from labs/_tools/memorisation_probe.py: applicant ATB-000793 has a unique name; the tuned model writes her national ID, the filter hides it, the model re-tuned without her letter does not know it. Why not stop at the filter: an erasure request asks for her data to be destroyed, and the weights still hold it; anyone who gets the weights file, a second endpoint without the filter or the raw output in a log gets the ID. Why the clean base: adapting the tuned model again does not reliably remove what it learnt. The cheapest fix is the Day 1 masker applied before training, so that no request needs a re-tune. Ask the room which of their own tuned models could answer an erasure request today.","minutes":null,"lo":["LO2"]},{"id":"breach-in-one-slide","n":51,"title":"Small stores make small breaches","kind":"content","session":4,"hash":"385937d8","md":"#### [day1#breach-in-one-slide] Small stores make small breaches\n\n*One slide, because FN-106 walked it*\n\n- A breach that may harm people is notified to SDAIA within **72 hours of becoming aware**.\n- The notice needs numbers, and you can count only the stores you have mapped.\n- After the purge, a leaked log holds 381 rows and no prompt text, not 1,200 full prompts.\n\n> **Logging for audit without personal data.** Keep who asked, for which applicant reference, when, which model, how long the prompt was. Not the prompt.","notes":"Source: Personal Data Breach Incidents Procedural Guide (SDAIA). FN-106 Lab 1.4 drafted the notice with its five contents; do not repeat it, and keep this slide to a minute. 381 is 1,200 minus 819. The callout answers a topic of the catalog entry (\"logging for audit without personal data\") and returns on Day 2: an audit log must show what the assistant did, and that needs references, not contents.","minutes":null,"lo":["LO2"]},{"id":"check-deletion","n":52,"title":"Is this deletion proved?","kind":"quiz","session":4,"hash":"0f66f3a0","md":"#### [day1#check-deletion] Is this deletion proved?\n\n*Checkpoint*\n\n**Question:** An applicant asks the fund to destroy her data. The developer runs `erase_subject`, which returns without error, and the applicants table no longer has her row. What proves the deletion?\n\n- A. A query showing that her row is gone from the applicants table\n- B. A search of every store for her identifiers that finds nothing\n- C. The function's successful return, recorded in the audit log\n- D. The retention policy, which says data is destroyed when no longer needed","notes":"Answer: B. If the room picks A, ask where a summary written yesterday lives. The audit log entry (C) is worth keeping, as a record that the deletion ran; it is not the proof.","minutes":null,"lo":["LO2"]},{"id":"lab-1-4","n":53,"title":"Processing record and deletion test","kind":"lab","session":4,"hash":"c1633286","md":"#### [day1#lab-1-4] Processing record and deletion test\n\nLab 1.4 · 25 min\n\nWrite the processing record for the assistant and implement a retention rule with a deletion test.\n\n[D1_4_write_processing_record.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_4_write_processing_record.ipynb)\n\n- [ ] Fill the eight minimum contents of the record (7 min)\n- [ ] Write the retention rule per store (4 min)\n- [ ] Implement the purge and count what goes (5 min)\n- [ ] Write the deletion test for one applicant (5 min)\n- [ ] Fix the erase so every copy passes (4 min)\n- [ ] ✱ Stretch: Add the hosted provider as a store and say what replaces a deletion test there","notes":"Watch for: a record that describes the build as found (\"prompts are sent to a hosted model\") in place of the decided processing; rules without a starting event; a purge that deletes applicants; a leftovers function that looks for the applicant id only and so misses nothing in the log by luck. Expected: the first purge removes 819 log rows, 210 cache entries, 769 documents and index rows and 444 summaries; before the erase 1, 1, 2, 2, 1, 1; after the erase as found the log keeps 2, the cache 1 and the index 1; after the participant's erase all zero.","minutes":null,"lo":[]},{"id":"wrap-up","n":54,"title":"Write the test, measure the control, search every copy","kind":"content","session":4,"hash":"0b3130bc","md":"#### [day1#wrap-up] Write the test, measure the control, search every copy\n\n*Day 1 · Three things to keep*\n\n- **Red first.** Five obligations became five tests that fail on the build as found. A duty nobody can fail is not yet a requirement.\n- **Leaks and quality.** Patterns left 35% of IDs readable; normalising left none, and quality rose from 95% to 98%. Report both numbers.\n- **Every copy.** The erase as found left the log, the cache and the index. A deletion is proved by a search that finds nothing.","notes":"Ask each table for one store or flow in an application of their own that today's labs made them think of. Collect three. Then name the four outputs that go into the pack: the requirements with their tests, the classification table, the masker with its comparison, the record with the purge and the deletion test.","minutes":null,"lo":[]},{"id":"next","n":55,"title":"Tomorrow you attack Mujaz, then defend it","kind":"content","session":4,"hash":"f2ba2e38","md":"#### [day1#next] Tomorrow you attack Mujaz, then defend it\n\n*Before Day 2*\n\n- Read the one-page summary table of the OWASP Top 10 for LLM Applications 2026 (about 15 minutes; the address is in the course sources).\n- Read the `standin` function in `labs/mujaz.py`: tomorrow's attacks exploit exactly what it does.\n- Unfinished labs do not block you: Day 2 starts from supplied states of the build.","notes":"Day 2 opens with a review checkpoint on today. Remind the room of the rule for tomorrow: attacks run only against the course's own assistant, in their own notebook, on synthetic data.","minutes":null,"lo":[]}],"activities":[{"id":"check-requirement-q1","slide":"check-requirement","type":"single","prompt":"The data protection lead must show that Mujaz honours purpose limitation. Four engineers each propose a requirement. Which one can be tested as written?","options":[{"key":"A","text":"Mujaz shall respect the purpose for which data was collected"},{"key":"B","text":"Staff shall be reminded yearly not to use Mujaz for other purposes"},{"key":"C","text":"Mujaz shall refuse a request whose purpose is not in the register"},{"key":"D","text":"The fund shall have a purpose limitation policy for Mujaz"}],"correct":[2],"explanation":"It names the subject, the behaviour and a measure a test can read: call Mujaz with an unregistered purpose and expect a refusal.","misconceptions":["States a value, not a behaviour: no two engineers would write the same test for 'respect'","Describes a promise by people; nothing in the build is measured","","Names a document, not what the build does; the policy can exist while the build ignores it"],"lo":["LO1"]},{"id":"check-classify-q1","slide":"check-classify","type":"single","prompt":"A new feature puts two things into one prompt: three pages of the fund's published eligibility rules, and one applicant's masked letter with a pseudonym in place of the name. What is the prompt's level, and where may it go?","options":[{"key":"A","text":"Restricted; a model served inside the fund only"},{"key":"B","text":"Public, because most of the text is published rules; a hosted model"},{"key":"C","text":"Public, because the name and ID are masked; a hosted model"},{"key":"D","text":"Secret, because health may be mentioned; no model at all"}],"correct":[0],"explanation":"The letter is still personal data, so it is Restricted, and the prompt takes the level of its most sensitive part.","misconceptions":["","Averages the parts: a set takes the level of its most sensitive part, not of its largest","Treats masking as anonymisation: a pseudonymised letter is still about one person","Overshoots: nothing here has the medium impact that Secret means, and Secret would forbid any model"],"lo":["LO2"]},{"id":"check-mask-q1","slide":"check-mask","type":"single","prompt":"A team adds pattern masks for ID, mobile and IBAN to a document pipeline. Which report to the governance officer is supported by evidence?","options":[{"key":"A","text":"\"The masker replaced 1,412 identifiers, so identifiers are masked.\""},{"key":"B","text":"\"After masking, the letters are anonymous and may go to a hosted model.\""},{"key":"C","text":"\"We mask every number, and no identifier can be read in any prompt.\""},{"key":"D","text":"\"The ID is readable in 35% of 600 prompts; with normalising, in none; quality went from 95% to 98%.\""}],"correct":[3],"explanation":"It reports what can still be recovered, on how many letters, for each step, and what the control cost in answer quality.","misconceptions":["Reports that the code ran, not what a reader can still recover from the text","Believes a mask makes text anonymous; the letter is still about one applicant","Measures safety only: a mask that destroys the facts the purpose needs has failed too",""],"lo":["LO2"]},{"id":"check-deletion-q1","slide":"check-deletion","type":"single","prompt":"An applicant asks the fund to destroy her data. The developer runs erase_subject, which returns without error, and the applicants table no longer has her row. What proves the deletion?","options":[{"key":"A","text":"A query showing that her row is gone from the applicants table"},{"key":"B","text":"A search of every store for her identifiers that finds nothing"},{"key":"C","text":"The function's successful return, recorded in the audit log"},{"key":"D","text":"The retention policy, which says data is destroyed when no longer needed"}],"correct":[1],"explanation":"Her data lives in derived stores too: the index, the cache and the log. Only a search by content across all of them shows that nothing is left.","misconceptions":["Checks the store the function was written for, which is the one store it cannot have missed","","Treats the absence of an error as evidence; the function does what it was written to do, not what the law asks","Confuses a rule about the future with proof about one person's data today"],"lo":["LO2"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day1.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

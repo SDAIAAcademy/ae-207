@@ -1,0 +1,41 @@
+# Responsible and Secure AI Engineering Practice
+
+> Turn data protection, security and responsible-AI duties into tests, controls and records on one language model application, and defend its release conditions. SDAIA Academy course AE-207, version 2027.2.0, in English.
+
+Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
+
+## Course
+
+- [Course page](https://sdaiaacademy.github.io/ae-207/index.md): overview, outcomes, schedule and labs; the page itself is https://sdaiaacademy.github.io/ae-207/index.html
+- [The whole course](https://sdaiaacademy.github.io/ae-207/llms-full.txt): every unit, session and slide in one file, about 24,744 tokens
+- [Practice questions](https://sdaiaacademy.github.io/ae-207/practice.html): questions to check yourself, with feedback after each answer
+
+## Slides
+
+- [Day 1: Data duties in a build](https://sdaiaacademy.github.io/ae-207/slides/day1.md): Requirements with tests, classified flows, masking with a measured cost, and deletion that reaches every copy; sessions: From law to engineering requirements, Classify before you build, Minimise, mask and pseudonymise, Records, retention and deletion; page: https://sdaiaacademy.github.io/ae-207/slides/day1.html; about 7,879 tokens
+- [Day 2: Risks of language model applications](https://sdaiaacademy.github.io/ae-207/slides/day2.md): A risk list, twenty prepared attacks, four basic controls, and a register whose scores come from the test log; sessions: A risk list for language model applications, Prompt injection and data leakage, Basic controls, Risk assessment with the national framework; page: https://sdaiaacademy.github.io/ae-207/slides/day2.html; about 7,462 tokens
+- [Day 3: Fairness, documentation and stakeholders](https://sdaiaacademy.github.io/ae-207/slides/day3.md): Subgroup errors with intervals, third-party terms, a system card with evidence, and limits in plain Arabic and English; sessions: Fairness checks on the screening model, Third-party models and licences, System cards, Communicating limits to stakeholders; page: https://sdaiaacademy.github.io/ae-207/slides/day3.html; about 7,566 tokens
+- [Capstone: Capstone: the responsible-use and security pack](https://sdaiaacademy.github.io/ae-207/slides/capstone.md): A five-minute stakeholder briefing and five minutes of questions on your pack; page: https://sdaiaacademy.github.io/ae-207/slides/capstone.html; about 1,127 tokens
+
+## Labs
+
+- [Lab 1.1: Five obligations, five tests](https://sdaiaacademy.github.io/ae-207/labs/D1_1_turn_five_pdpl.ipynb): Day 1, Session 1, 25 min
+- [Lab 1.2: Classify ten data flows](https://sdaiaacademy.github.io/ae-207/labs/D1_2_classify_each_data.ipynb): Day 1, Session 2, 25 min
+- [Lab 1.3: Mask, pseudonymise, measure](https://sdaiaacademy.github.io/ae-207/labs/D1_3_add_masking_pseudonymisation.ipynb): Day 1, Session 3, 25 min
+- [Lab 1.4: Processing record and deletion test](https://sdaiaacademy.github.io/ae-207/labs/D1_4_write_processing_record.ipynb): Day 1, Session 4, 25 min
+- [Lab 2.1: Map components, rank five risks](https://sdaiaacademy.github.io/ae-207/labs/D2_1_map_owasp_risks.ipynb): Day 2, Session 1, 25 min
+- [Lab 2.2: Ten injection attempts](https://sdaiaacademy.github.io/ae-207/labs/D2_2_run_ten_prepared.ipynb): Day 2, Session 2, 25 min
+- [Lab 2.3: Four controls, then re-run](https://sdaiaacademy.github.io/ae-207/labs/D2_3_add_content_separation.ipynb): Day 2, Session 3, 25 min
+- [Lab 2.4: Score, treat, own](https://sdaiaacademy.github.io/ae-207/labs/D2_4_score_likelihood_impact.ipynb): Day 2, Session 4, 25 min
+- [Lab 3.1: Errors by region and group](https://sdaiaacademy.github.io/ae-207/labs/D3_1_measure_error_rates.ipynb): Day 3, Session 1, 25 min
+- [Lab 3.2: Two candidates, one note](https://sdaiaacademy.github.io/ae-207/labs/D3_2_check_licence_data.ipynb): Day 3, Session 2, 25 min
+- [Lab 3.3: The system card of Mujaz](https://sdaiaacademy.github.io/ae-207/labs/D3_3_write_system_card.ipynb): Day 3, Session 3, 25 min
+- [Lab 3.4: Limits in plain words](https://sdaiaacademy.github.io/ae-207/labs/D3_4_rewrite_limits_section.ipynb): Day 3, Session 4, 25 min
+
+## Context files
+
+- [context/course.md](https://sdaiaacademy.github.io/ae-207/context/course.md): the whole course, for an assistant that takes a file, about 24,744 tokens
+- [context/day1.md](https://sdaiaacademy.github.io/ae-207/context/day1.md): Day 1, about 7,879 tokens
+- [context/day2.md](https://sdaiaacademy.github.io/ae-207/context/day2.md): Day 2, about 7,462 tokens
+- [context/day3.md](https://sdaiaacademy.github.io/ae-207/context/day3.md): Day 3, about 7,566 tokens
+- [context/capstone.md](https://sdaiaacademy.github.io/ae-207/context/capstone.md): Capstone, about 1,127 tokens

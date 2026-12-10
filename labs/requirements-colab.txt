@@ -1,0 +1,1 @@
+# Colab already ships pandas, numpy and pydantic. Nothing else is needed: the labs use the standard library for the hosted model.

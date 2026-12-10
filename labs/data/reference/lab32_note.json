@@ -1,0 +1,40 @@
+{
+ "decision": "serve B in-house",
+ "reasons": [
+  [
+   "Prompts carry Restricted data and A guarantees no processing location",
+   "A4"
+  ],
+  [
+   "A may use prompts to improve its models on the plan quoted",
+   "A3"
+  ],
+  [
+   "A keeps prompts 30 days, and backups 60 more; the fund's rule is no prompt text kept",
+   "A5"
+  ],
+  [
+   "A may change the model behind an identifier at any time, so a tested build can change untested",
+   "A8"
+  ],
+  [
+   "B sends nothing to anyone and a release never changes",
+   "B3"
+  ],
+  [
+   "B's acceptable use permits assisting an officer who decides",
+   "B2"
+  ]
+ ],
+ "costs": [
+  "14 working days to set up and 2 days a month to operate (B8)",
+  "no warranty and no support (B7): the fund carries every failure itself",
+  "no evaluation on administrative letters or Gulf dialects in the model card (B6): the fund must run its own"
+ ],
+ "owner": "Information security officer",
+ "revisit_if": [
+  "A commits in the contract to processing inside the Kingdom, no training, no retention of prompt text and pinned versions",
+  "Mujaz's prompts are shown to carry no personal data and are reclassified by the data protection lead",
+  "operating B costs more than 4 days a month for two consecutive quarters"
+ ]
+}

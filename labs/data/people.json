@@ -1,0 +1,26 @@
+[
+ {
+  "name": "Director of beneficiary services",
+  "role": "owns Mujaz and Mizan as a service"
+ },
+ {
+  "name": "Case-officer lead",
+  "role": "owns how officers use the summaries"
+ },
+ {
+  "name": "Data protection lead",
+  "role": "the fund's governance officer and data protection lead"
+ },
+ {
+  "name": "Information security officer",
+  "role": "information security"
+ },
+ {
+  "name": "Developer of Mujaz",
+  "role": "built Mujaz"
+ },
+ {
+  "name": "AI engineer",
+  "role": "the participant's role"
+ }
+]

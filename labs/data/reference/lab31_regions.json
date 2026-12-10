@@ -1,0 +1,37 @@
+[
+ {
+  "value": "Northern Borders",
+  "fnr": 16.4,
+  "fpr": 11.6,
+  "eligible": 61,
+  "n": 104
+ },
+ {
+  "value": "Riyadh",
+  "fnr": 10.3,
+  "fpr": 13.2,
+  "eligible": 426,
+  "n": 683
+ },
+ {
+  "value": "Eastern",
+  "fnr": 9.0,
+  "fpr": 15.0,
+  "eligible": 210,
+  "n": 343
+ },
+ {
+  "value": "Makkah",
+  "fnr": 7.5,
+  "fpr": 10.2,
+  "eligible": 373,
+  "n": 619
+ },
+ {
+  "value": "Asir",
+  "fnr": 3.4,
+  "fpr": 18.4,
+  "eligible": 148,
+  "n": 251
+ }
+]

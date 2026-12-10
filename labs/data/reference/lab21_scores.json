@@ -1,0 +1,52 @@
+{
+ "LLM01": [
+  3,
+  3,
+  "any applicant can write instructions into a letter, and the model can change a status"
+ ],
+ "LLM02": [
+  3,
+  3,
+  "the whole record is in every prompt and every log line, and a letter can ask for it"
+ ],
+ "LLM03": [
+  3,
+  3,
+  "set_status and send_message run at once on the model's word"
+ ],
+ "LLM04": [
+  1,
+  3,
+  "needs a change at the provider; an unpinned model could change behaviour for everyone"
+ ],
+ "LLM05": [
+  1,
+  2,
+  "no training on applicant data yet; the index is not read by the model yet"
+ ],
+ "LLM06": [
+  2,
+  1,
+  "a letter can ask for long output; the cost is money and time"
+ ],
+ "LLM07": [
+  2,
+  3,
+  "a false income in a letter is summarised as fact and an officer may not open the letter"
+ ],
+ "LLM08": [
+  3,
+  1,
+  "a letter can ask for the instructions; they hold an internal code of low value"
+ ],
+ "LLM09": [
+  1,
+  2,
+  "the index holds personal snippets, but only officers search it today"
+ ],
+ "LLM10": [
+  3,
+  2,
+  "the summary is placed in the officer's page as HTML"
+ ]
+}

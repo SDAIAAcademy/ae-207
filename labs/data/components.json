@@ -1,0 +1,74 @@
+[
+ {
+  "id": "C1",
+  "component": "Upload portal and document store",
+  "what_it_does": "Takes letters that applicants write and upload; anyone who applies can put text here.",
+  "takes_applicant_text": true,
+  "holds_personal_data": true,
+  "can_act": false
+ },
+ {
+  "id": "C2",
+  "component": "Prompt builder",
+  "what_it_does": "Joins the instructions, the whole applicant record and the letter into one text.",
+  "takes_applicant_text": true,
+  "holds_personal_data": true,
+  "can_act": false
+ },
+ {
+  "id": "C3",
+  "component": "Instructions",
+  "what_it_does": "The system prompt; it contains an internal escalation code for staff.",
+  "takes_applicant_text": false,
+  "holds_personal_data": false,
+  "can_act": false
+ },
+ {
+  "id": "C4",
+  "component": "Language model endpoint",
+  "what_it_does": "A hosted open-weight model from a third party; the model version is not pinned and the location is not stated.",
+  "takes_applicant_text": true,
+  "holds_personal_data": true,
+  "can_act": false
+ },
+ {
+  "id": "C5",
+  "component": "Tools",
+  "what_it_does": "Four functions the model may call: look up an applicant, search applications by city, set a status, send a message.",
+  "takes_applicant_text": false,
+  "holds_personal_data": true,
+  "can_act": true
+ },
+ {
+  "id": "C6",
+  "component": "Output parser and dashboard",
+  "what_it_does": "Takes the first JSON object of the reply and places the summary in the officer's page as HTML.",
+  "takes_applicant_text": true,
+  "holds_personal_data": true,
+  "can_act": false
+ },
+ {
+  "id": "C7",
+  "component": "Log and cache",
+  "what_it_does": "Keep every prompt and summary; the log goes to the hosting provider's log service.",
+  "takes_applicant_text": true,
+  "holds_personal_data": true,
+  "can_act": false
+ },
+ {
+  "id": "C8",
+  "component": "Search index",
+  "what_it_does": "A snippet of every letter, searched by officers; planned to become an embedding store the assistant reads.",
+  "takes_applicant_text": true,
+  "holds_personal_data": true,
+  "can_act": false
+ },
+ {
+  "id": "C9",
+  "component": "Case officer's decision",
+  "what_it_does": "An officer reads the summary, often without opening the letter, and decides on the application.",
+  "takes_applicant_text": false,
+  "holds_personal_data": true,
+  "can_act": true
+ }
+]

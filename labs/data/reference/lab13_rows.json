@@ -1,0 +1,42 @@
+[
+ {
+  "masker": "no masker",
+  "national_id": 100.0,
+  "mobile": 100.0,
+  "iban": 100.0,
+  "name": 100.0,
+  "quality": 95.0
+ },
+ {
+  "masker": "everything",
+  "national_id": 0.0,
+  "mobile": 0.0,
+  "iban": 0.0,
+  "name": 0.0,
+  "quality": 60.0
+ },
+ {
+  "masker": "patterns",
+  "national_id": 35.2,
+  "mobile": 27.8,
+  "iban": 46.2,
+  "name": 100.0,
+  "quality": 95.0
+ },
+ {
+  "masker": "normalise + patterns",
+  "national_id": 0.0,
+  "mobile": 0.0,
+  "iban": 0.0,
+  "name": 100.0,
+  "quality": 98.0
+ },
+ {
+  "masker": "normalise + patterns + dictionaries",
+  "national_id": 0.0,
+  "mobile": 0.0,
+  "iban": 0.0,
+  "name": 0.0,
+  "quality": 98.0
+ }
+]

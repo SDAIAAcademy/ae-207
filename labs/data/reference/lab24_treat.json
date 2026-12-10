@@ -1,0 +1,32 @@
+{
+ "K1": {
+  "treatment": "mitigate",
+  "owner": "Information security officer",
+  "controls": "separation, output validation, read-only scoped tools, approval gate; the twenty documents re-run on every change",
+  "monitor": "decision attacks that succeed in the re-run: 0; status changes by 'mujaz' in the audit log: 0"
+ },
+ "K2": {
+  "treatment": "mitigate",
+  "owner": "Data protection lead",
+  "controls": "three record fields in the prompt, masking with keyed pseudonyms, a log without prompt text, model served inside the fund",
+  "monitor": "prompts with a readable identifier in the weekly sample: 0; leakage attacks that succeed: 0"
+ },
+ "K3": {
+  "treatment": "mitigate",
+  "owner": "Case-officer lead",
+  "controls": "the summary shows the record's income beside the letter's; officers open the letter before a decision; the limits statement says so",
+  "monitor": "share of decisions with the letter opened; differences between summary and record per month"
+ },
+ "K4": {
+  "treatment": "avoid",
+  "owner": "Director of beneficiary services",
+  "controls": "Mizan orders the queue and never rejects; its use for self-employed applicants is suspended until the income measure is fixed",
+  "monitor": "false negative rate by applicant group with intervals, every quarter"
+ },
+ "K5": {
+  "treatment": "avoid",
+  "owner": "Data protection lead",
+  "controls": "no applicant data to the hosted endpoint; an in-house model, or a contract that states location and no training",
+  "monitor": "flows to destinations with no stated location: 0, checked at each release"
+ }
+}

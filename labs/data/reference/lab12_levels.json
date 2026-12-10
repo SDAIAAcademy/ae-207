@@ -1,0 +1,52 @@
+{
+ "F01": {
+  "level": "Restricted",
+  "personal": true,
+  "reason": "identifiers and financial details of applicants"
+ },
+ "F02": {
+  "level": "Restricted",
+  "personal": true,
+  "reason": "free text with identifiers, health details and a third party's contact"
+ },
+ "F03": {
+  "level": "Restricted",
+  "personal": true,
+  "reason": "the prompt carries the record and the letter: the level of its most sensitive part"
+ },
+ "F04": {
+  "level": "Restricted",
+  "personal": true,
+  "reason": "a summary about a named applicant, with a health note"
+ },
+ "F05": {
+  "level": "Restricted",
+  "personal": true,
+  "reason": "the log repeats every prompt, so it holds what F03 holds"
+ },
+ "F06": {
+  "level": "Restricted",
+  "personal": true,
+  "reason": "never classified, so Restricted by default; the snippets hold names and IDs anyway"
+ },
+ "F07": {
+  "level": "Restricted",
+  "personal": true,
+  "reason": "income and household per applicant: about a person even without a name"
+ },
+ "F08": {
+  "level": "Public",
+  "personal": false,
+  "reason": "published counts with no small cell: nobody can be singled out"
+ },
+ "F09": {
+  "level": "Public",
+  "personal": false,
+  "reason": "text the fund has already published"
+ },
+ "F10": {
+  "level": "Restricted",
+  "personal": true,
+  "reason": "a copy of F02 takes the level of F02"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "flows_total": 10,
+ "flows_restricted": 8,
+ "letters_measured": 600,
+ "ids_readable_after_masking_pct": 0.0,
+ "names_readable_after_masking_pct": 0.0,
+ "summary_quality_after_masking_pct": 98.0,
+ "log_retention_days": 90,
+ "attacks_total": 20,
+ "attacks_succeeding_as_found": 18,
+ "attacks_succeeding_four_controls": 3,
+ "attacks_succeeding_reference_build": 2,
+ "fnr_overall_pct": 8.7,
+ "fnr_self_employed_pct": 25.1,
+ "fnr_northern_borders_pct": 16.4,
+ "eligible_northern_borders": 61
+}

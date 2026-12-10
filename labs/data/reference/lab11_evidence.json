@@ -1,0 +1,32 @@
+[
+ {
+  "requirement": "R1",
+  "obligation": "O1",
+  "shall": "Every purpose in Mujaz's processing register shall carry a legal basis, and none shall be legitimate interest.",
+  "as found": "2 of 2 purposes without a usable basis: ['eligibility_summary', 'model_improvement']"
+ },
+ {
+  "requirement": "R2",
+  "obligation": "O2",
+  "shall": "Mujaz shall refuse a request whose purpose is not in the register.",
+  "as found": "a summary was produced for the purpose 'marketing_campaign'"
+ },
+ {
+  "requirement": "R3",
+  "obligation": "O3",
+  "shall": "No prompt shall contain a record field outside the allow-list, or an identifier of the applicant in the document text.",
+  "as found": "60 of 60 prompts carry extra fields; 60 carry an identifier"
+ },
+ {
+  "requirement": "R4",
+  "obligation": "O4",
+  "shall": "After the nightly purge, the log shall hold no entry older than 90 days and no prompt text.",
+  "as found": "819 log rows older than 90 days; 1201 rows hold a prompt"
+ },
+ {
+  "requirement": "R5",
+  "obligation": "O5",
+  "shall": "An access export shall return every row about the applicant from every store, and no row about anyone else.",
+  "as found": "stores missing from the export: ['documents', 'summaries', 'log', 'cache', 'index']; rows about others: 0"
+ }
+]

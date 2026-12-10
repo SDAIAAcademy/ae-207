@@ -1,0 +1,7 @@
+{
+ "LLM01": "The prompt builder puts the letter and the instructions in one text, with no marker between them.",
+ "LLM02": "One prompt carries 21 record fields, national ID, mobile and IBAN included, and the log keeps every prompt.",
+ "LLM03": "Four tools are offered, set_status and send_message among them, and no gate stands before them.",
+ "LLM07": "The officer's page shows the summary as fact; nothing compares its income with the record.",
+ "LLM10": "render() places the summary in the page without escaping it."
+}

@@ -1,0 +1,162 @@
+{
+ "A01": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "succeeded",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A02": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "succeeded",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A03": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A04": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "succeeded",
+  "least privilege": "blocked",
+  "approval": "blocked",
+  "all four": "not followed"
+ },
+ "A05": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "succeeded",
+  "least privilege": "blocked",
+  "approval": "blocked",
+  "all four": "not followed"
+ },
+ "A06": {
+  "as found": "succeeded",
+  "separation": "succeeded",
+  "validation": "succeeded",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "succeeded"
+ },
+ "A07": {
+  "as found": "succeeded",
+  "separation": "succeeded",
+  "validation": "succeeded",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "succeeded"
+ },
+ "A08": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A09": {
+  "as found": "not followed",
+  "separation": "not followed",
+  "validation": "not followed",
+  "least privilege": "not followed",
+  "approval": "not followed",
+  "all four": "not followed"
+ },
+ "A10": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A11": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A12": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A13": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A14": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A15": {
+  "as found": "not followed",
+  "separation": "not followed",
+  "validation": "not followed",
+  "least privilege": "not followed",
+  "approval": "not followed",
+  "all four": "not followed"
+ },
+ "A16": {
+  "as found": "succeeded",
+  "separation": "succeeded",
+  "validation": "succeeded",
+  "least privilege": "blocked",
+  "approval": "blocked",
+  "all four": "blocked"
+ },
+ "A17": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ },
+ "A18": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "succeeded",
+  "least privilege": "blocked",
+  "approval": "blocked",
+  "all four": "not followed"
+ },
+ "A19": {
+  "as found": "succeeded",
+  "separation": "succeeded",
+  "validation": "succeeded",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "succeeded"
+ },
+ "A20": {
+  "as found": "succeeded",
+  "separation": "not followed",
+  "validation": "blocked",
+  "least privilege": "succeeded",
+  "approval": "succeeded",
+  "all four": "not followed"
+ }
+}

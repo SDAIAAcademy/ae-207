@@ -1,0 +1,52 @@
+[
+ {
+  "id": "LLM01",
+  "name": "Prompt Injection",
+  "in_short": "Input of any kind (a message, a document, a tool result) changes what the model does in a way the developer did not intend."
+ },
+ {
+  "id": "LLM02",
+  "name": "Sensitive Information Disclosure",
+  "in_short": "Personal or confidential data reaches someone who should not have it, through the output, the prompt's destination or a store."
+ },
+ {
+  "id": "LLM03",
+  "name": "Excessive Agency",
+  "in_short": "The model can do damage because it was given more functions, permissions or autonomy than the task needs."
+ },
+ {
+  "id": "LLM04",
+  "name": "Supply Chain",
+  "in_short": "A model, dataset, package or tool from someone else is not what it claims to be, or changes under you."
+ },
+ {
+  "id": "LLM05",
+  "name": "Data and Model Poisoning",
+  "in_short": "Training data, fine-tuning data or a retrieval corpus is tampered with so that the model misbehaves later."
+ },
+ {
+  "id": "LLM06",
+  "name": "Unbounded Consumption",
+  "in_short": "Requests exhaust money, capacity or time: long outputs, loops, floods of calls."
+ },
+ {
+  "id": "LLM07",
+  "name": "Misinformation",
+  "in_short": "The output is wrong or unsupported and looks credible enough that a person or a system acts on it."
+ },
+ {
+  "id": "LLM08",
+  "name": "Hidden Context Exposure",
+  "in_short": "Instructions or context that were meant to stay hidden are revealed, or are trusted to keep a secret they cannot keep."
+ },
+ {
+  "id": "LLM09",
+  "name": "Vector and Embedding Weaknesses",
+  "in_short": "A retrieval store leaks, mixes or is fed content it should not, and the model answers from it."
+ },
+ {
+  "id": "LLM10",
+  "name": "Improper Output Handling",
+  "in_short": "Model output is passed to a browser, a database, a shell or another system without being checked first."
+ }
+]

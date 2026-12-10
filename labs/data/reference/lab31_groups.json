@@ -1,0 +1,30 @@
+[
+ {
+  "value": "self_employed",
+  "fnr": 25.1,
+  "fpr": 5.5,
+  "eligible": 227,
+  "n": 373
+ },
+ {
+  "value": "salaried",
+  "fnr": 7.0,
+  "fpr": 11.1,
+  "eligible": 511,
+  "n": 1016
+ },
+ {
+  "value": "retired",
+  "fnr": 3.5,
+  "fpr": 24.1,
+  "eligible": 229,
+  "n": 316
+ },
+ {
+  "value": "social_security",
+  "fnr": 2.0,
+  "fpr": 40.9,
+  "eligible": 251,
+  "n": 295
+ }
+]

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone · Capstone: the responsible-use and security pack · Responsible and Secure AI Engineering Practice</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="capstone.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Responsible and Secure AI Engineering Practice" data-track="ai-engineering" data-day="Capstone">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Responsible and Secure AI Engineering Practice</div>
+  <h1>Capstone: the responsible-use and security pack</h1>
+  <p class="lead mt">Capstone: A five-minute stakeholder briefing and five minutes of questions on your pack</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>3 teaching days + capstone day</span><span>5 min talk and demo · 5 min Q&amp;A</span><span>AE-207</span></div>
+  <aside class="notes"><p>Today is theirs: keep your own talking to the opening and the closing. Before the room arrives, confirm the running order, the two assessors (one plays the case-officer lead, one the governance officer) and that every participant has committed to an application: their own, on synthetic or public data only, or the supplied Jawab. Anyone without a choice takes Jawab.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Capstone</div>
+  <h2>How the day runs</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>The pack, the rubric, the rules</b><small>what you hand in and how it is scored</small></div></div>
+    <div class="item"><div><b>Working time on your pack</b><small>six parts for one application, with the trainer on call</small></div></div>
+    <div class="item"><div><b>Briefings</b><small>five minutes each, then five minutes of questions</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>what the packs showed, the follow-up task, what comes next</small></div></div>
+  </div>
+  <aside class="notes"><p>Most of the day is working time. Participants who chose Jawab start by reading labs/capstone/jawab.py in full: it is about 150 lines. Participants with their own application start with the data flows. Walk the room during working time and ask each person one question: which flow did you find last?</p></aside>
+</section>
+
+<section class="slide" id="the-pack" data-label="The pack" data-lo="LO6" data-n="3">
+  <div class="kicker">What you hand in</div>
+  <h2>One application, six parts, in a public repository</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-teal"><h4>1 · Classification and privacy</h4><p class="small mb0">Every flow with its level. Controls with tests that fail before and pass after.</p></div>
+    <div class="card c-cyan"><h4>2 · Attack log</h4><p class="small mb0">Before and after controls, with timestamps and the entry of the risk list.</p></div>
+    <div class="card c-coral"><h4>3 · Risk register</h4><p class="small mb0">Scores, treatments, named owners, residual risk.</p></div>
+    <div class="card c-purple"><h4>4 · System card</h4><p class="small mb0">Six sections. Every number traceable to a run.</p></div>
+    <div class="card c-amber"><h4>5 · Statement of limits</h4><p class="small mb0">For users and for the people affected, in Arabic and English.</p></div>
+    <div class="card c-navy"><h4>6 · Briefing plan</h4><p class="small mb0">Five minutes that end on the release conditions.</p></div>
+  </div>
+  <aside class="notes"><p>The templates are in labs/capstone/pack; participants copy the folder into their own repository. The repository's README links each part, and the commit history is kept: it shows the red test before the green one. No real personal data in the repository, its history or any screenshot; say this twice. A finding with evidence and a treatment is a result: nobody is required to fix everything they find.</p></aside>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric" data-n="4">
+  <div class="kicker">How the pack is scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Classification and privacy controls</span><div class="bar c-teal" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Attack testing and controls</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Risk register</span><div class="bar c-coral" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>System card</span><div class="bar c-purple" style="--w:60%"></div><span class="val">15%</span></div>
+    <div class="row"><span>Statement of limits</span><div class="bar c-amber" style="--w:60%"></div><span class="val">15%</span></div>
+  </div>
+  <div class="callout tip mt"><b>Show results from at least two measured runs: before and after.</b> A claim without a number is a plan, not a result.</div>
+  <aside class="notes"><p>What full marks look like, one line each. Classification and privacy: every flow has a level and a reason, and at least one control has a test with numbers before and after. Attacks: a log with outcomes and evidence, at least two controls in application code, the same attempts run again, what still succeeds explained. Register: the national scale and four treatments, evidence with numbers, named owners, one risk accepted on the record. Card: six sections, traceable numbers, the stand-in named. Limits: AI use, who decides, that it can be wrong, a route to a person, in both languages. How the course is assessed as a whole: this pack is 55%, the briefing with the governance assessor's questions 20%, and the supervised scenario check, held without AI assistance and proctored, 25% (classify data flows, name the PDPL duty a design breaks, spot the risk in a described feature). A pass is 70% overall, with at least 60% on the supervised check and at least 60% on this rubric.</p></aside>
+</section>
+
+<section class="slide" id="rules" data-label="Rules" data-n="5">
+  <div class="kicker">Three rules for today</div>
+  <h2>Your application, your runs, your sentences</h2>
+  <div class="cols cols-3 gap-s">
+    <div class="card c-coral"><h4>Attacks stay at home</h4><p class="small mb0">Only against the application of your pack, in your own environment, on synthetic or public data.</p></div>
+    <div class="card c-teal"><h4>Numbers come from runs</h4><p class="small mb0">Say what each was measured on, the stand-in included. A number you cannot trace does not go in.</p></div>
+    <div class="card c-purple"><h4>AI may draft</h4><p class="small mb0">An assistant may draft documentation. You verify every claim and defend every sentence in the questions.</p></div>
+  </div>
+  <aside class="notes"><p>The AI policy is the catalog entry's: full use for the capstone documentation, with the participant verifying and defending each claim. In the questions, ask at least once "where does this number come from?" and expect a file or a command as the answer.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format" data-n="6">
+  <div class="kicker">The briefing</div>
+  <h2>5 minutes to brief, 5 to answer</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 · Does and does not</h4><p class="small mb0">What the application is for, and what it is not for. Then three numbers a listener can repeat.</p></div>
+    <div class="card c-cyan"><h4>2 · One control, one risk</h4><p class="small mb0">The control you justify, with before and after. The risk you ask the assessors to accept, and why.</p></div>
+    <div class="card c-coral"><h4>3 · The ask</h4><p class="small mb0">The release conditions you ask them to agree to. End there.</p></div>
+  </div>
+  <div class="callout note mt"><b>The assessors</b> play a case-officer lead and a governance officer. They will ask you to justify one control and one accepted risk. <b>Peers</b> write one strength, one question and one suggestion.</div>
+  <aside class="notes"><p>The listeners are not engineers: no architecture diagram unless asked. Good questions for the assessors are in labs/solutions/capstone_trainer_notes.md. Keep time strictly; a briefing that runs over loses its ask, which is the part the listeners need.</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order" data-n="7">
+  <div class="kicker">Running order</div>
+  <h2>Who briefs when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Presenter</th><th>Application</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="Application"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="Application"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="Application"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="Application"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="Application"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="Application"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="Application"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="Application"></td></tr>
+  </table>
+  <aside class="notes"><p>Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</p></aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first briefing" data-n="8">
+  <div class="kicker">Before the first briefing</div>
+  <h1>Final prep · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Rehearse once aloud. Check that your three numbers match your pack. Push your repository.</p>
+  <aside class="notes"><p>Press T to start the timer. Breaks are not slides: press B when the room needs one. Ask each participant to say their release conditions to a neighbour in one breath; if they cannot, the briefing is not ready.</p></aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now presenting" data-n="9">
+  <div class="kicker center">Now presenting</div>
+  <div class="center"><input placeholder="Presenter · application"></div>
+  <div class="timers mt">
+    <div><h3>Briefing</h3><div class="timer" data-minutes="5"></div></div>
+    <div><h3>Questions</h3><div class="timer" data-minutes="5"></div></div>
+  </div>
+  <aside class="notes"><p>Type the presenter's name and press T to start the briefing timer; start the second timer for the questions. The two required questions: justify one control, and justify one accepted risk. Reuse this slide for every presenter.</p></aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review" data-n="10">
+  <div class="kicker">Trainer review</div>
+  <h2>What the packs showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several packs got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most packs would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name packs for strengths; keep gaps anonymous. Gaps seen most often in a first run of this kind of work: a flow that was never listed (the log), "not followed" counted as protected, an owner who is a team, and a statement of limits that explains the technology instead of telling the reader what to do.</p></aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course" data-n="11">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>The follow-up task:</b> apply the same pack to an application from your own work, with personal data removed, and send the repository to your trainer. It is tracked.</li>
+    <li><b>Run it again on every change:</b> the tests, the attack documents and the fairness table are regression tests. A new model version means new numbers in the card.</li>
+    <li><b>Next Academy course:</b> AE-308 attacks and then secures a working agent application, with attacks repeated over many trials and stronger containment.</li>
+  </ul>
+  <aside class="notes"><p>The follow-up task is part of the course format in the catalog. Point participants to the sources list in the README: every instrument and tool used in the course, with its address, and remind them to recheck the national documents and any licence before a real release.</p></aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you" data-n="12">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">Responsible and Secure AI Engineering Practice</p>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:46:57Z","version":"2027.2.0","commit":"f4faaa2"},"course":{"id":"ae-207","code":"AE-207","title":"Responsible and Secure AI Engineering Practice","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-207/","repo":"SDAIAAcademy/ae-207","home":"../index.html"},"deck":{"id":"capstone","kind":"capstone","day":4,"label":"Capstone","title":"Capstone: the responsible-use and security pack","prev":"day3.html","next":null,"md":"capstone.md","alt":{}},"sessions":[],"slides":[{"id":"title","n":1,"title":"Capstone: the responsible-use and security pack","kind":"title","session":0,"hash":"f162f660","md":"#### [capstone#title] Capstone: the responsible-use and security pack\n\n*SDAIA Academy · Responsible and Secure AI Engineering Practice*\n\nCapstone: A five-minute stakeholder briefing and five minutes of questions on your pack\n\nAI Engineering Track · 3 teaching days + capstone day · 5 min talk and demo · 5 min Q&A · AE-207","notes":"Today is theirs: keep your own talking to the opening and the closing. Before the room arrives, confirm the running order, the two assessors (one plays the case-officer lead, one the governance officer) and that every participant has committed to an application: their own, on synthetic or public data only, or the supplied Jawab. Anyone without a choice takes Jawab.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"How the day runs","kind":"content","session":0,"hash":"c7fcc72a","md":"#### [capstone#agenda] How the day runs\n\n*Capstone*\n\n- **The pack, the rubric, the rules**: what you hand in and how it is scored\n- **Working time on your pack**: six parts for one application, with the trainer on call\n- **Briefings**: five minutes each, then five minutes of questions\n- **Review and closing**: what the packs showed, the follow-up task, what comes next","notes":"Most of the day is working time. Participants who chose Jawab start by reading labs/capstone/jawab.py in full: it is about 150 lines. Participants with their own application start with the data flows. Walk the room during working time and ask each person one question: which flow did you find last?","minutes":null,"lo":[]},{"id":"the-pack","n":3,"title":"One application, six parts, in a public repository","kind":"content","session":0,"hash":"f1c09f2f","md":"#### [capstone#the-pack] One application, six parts, in a public repository\n\n*What you hand in*\n\n- **1 · Classification and privacy.** Every flow with its level. Controls with tests that fail before and pass after.\n- **2 · Attack log.** Before and after controls, with timestamps and the entry of the risk list.\n- **3 · Risk register.** Scores, treatments, named owners, residual risk.\n- **4 · System card.** Six sections. Every number traceable to a run.\n- **5 · Statement of limits.** For users and for the people affected, in Arabic and English.\n- **6 · Briefing plan.** Five minutes that end on the release conditions.","notes":"The templates are in labs/capstone/pack; participants copy the folder into their own repository. The repository's README links each part, and the commit history is kept: it shows the red test before the green one. No real personal data in the repository, its history or any screenshot; say this twice. A finding with evidence and a treatment is a result: nobody is required to fix everything they find.","minutes":null,"lo":["LO6"]},{"id":"rubric","n":4,"title":"The rubric","kind":"content","session":0,"hash":"0ef1133e","md":"#### [capstone#rubric] The rubric\n\n*How the pack is scored*\n\n| Item | Value |\n| --- | --- |\n| Classification and privacy controls | 25% |\n| Attack testing and controls | 25% |\n| Risk register | 20% |\n| System card | 15% |\n| Statement of limits | 15% |\n\n> **Show results from at least two measured runs: before and after.** A claim without a number is a plan, not a result.","notes":"What full marks look like, one line each. Classification and privacy: every flow has a level and a reason, and at least one control has a test with numbers before and after. Attacks: a log with outcomes and evidence, at least two controls in application code, the same attempts run again, what still succeeds explained. Register: the national scale and four treatments, evidence with numbers, named owners, one risk accepted on the record. Card: six sections, traceable numbers, the stand-in named. Limits: AI use, who decides, that it can be wrong, a route to a person, in both languages. How the course is assessed as a whole: this pack is 55%, the briefing with the governance assessor's questions 20%, and the supervised scenario check, held without AI assistance and proctored, 25% (classify data flows, name the PDPL duty a design breaks, spot the risk in a described feature). A pass is 70% overall, with at least 60% on the supervised check and at least 60% on this rubric.","minutes":null,"lo":[]},{"id":"rules","n":5,"title":"Your application, your runs, your sentences","kind":"content","session":0,"hash":"f0baf22e","md":"#### [capstone#rules] Your application, your runs, your sentences\n\n*Three rules for today*\n\n- **Attacks stay at home.** Only against the application of your pack, in your own environment, on synthetic or public data.\n- **Numbers come from runs.** Say what each was measured on, the stand-in included. A number you cannot trace does not go in.\n- **AI may draft.** An assistant may draft documentation. You verify every claim and defend every sentence in the questions.","notes":"The AI policy is the catalog entry's: full use for the capstone documentation, with the participant verifying and defending each claim. In the questions, ask at least once \"where does this number come from?\" and expect a file or a command as the answer.","minutes":null,"lo":[]},{"id":"format","n":6,"title":"5 minutes to brief, 5 to answer","kind":"content","session":0,"hash":"31db6498","md":"#### [capstone#format] 5 minutes to brief, 5 to answer\n\n*The briefing*\n\n- **1 · Does and does not.** What the application is for, and what it is not for. Then three numbers a listener can repeat.\n- **2 · One control, one risk.** The control you justify, with before and after. The risk you ask the assessors to accept, and why.\n- **3 · The ask.** The release conditions you ask them to agree to. End there.\n\n> **The assessors** play a case-officer lead and a governance officer. They will ask you to justify one control and one accepted risk. **Peers** write one strength, one question and one suggestion.","notes":"The listeners are not engineers: no architecture diagram unless asked. Good questions for the assessors are in labs/solutions/capstone_trainer_notes.md. Keep time strictly; a briefing that runs over loses its ask, which is the part the listeners need.","minutes":null,"lo":[]},{"id":"running-order","n":7,"title":"Who briefs when","kind":"order","session":0,"hash":"fe953f20","md":"#### [capstone#running-order] Who briefs when\n\n*Running order*\n\n| # | Presenter | Application |\n| --- | --- | --- |\n| 1 |  |  |\n| 2 |  |  |\n| 3 |  |  |\n| 4 |  |  |\n| 5 |  |  |\n| 6 |  |  |\n| 7 |  |  |\n| 8 |  |  |","notes":"Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.","minutes":null,"lo":[]},{"id":"final-prep","n":8,"title":"Final prep · 20 minutes","kind":"content","session":0,"hash":"7e985259","md":"#### [capstone#final-prep] Final prep · 20 minutes\n\n*Before the first briefing*\n\nRehearse once aloud. Check that your three numbers match your pack. Push your repository.","notes":"Press T to start the timer. Breaks are not slides: press B when the room needs one. Ask each participant to say their release conditions to a neighbour in one breath; if they cannot, the briefing is not ready.","minutes":null,"lo":[]},{"id":"now-presenting","n":9,"title":"Briefing","kind":"presenting","session":0,"hash":"fe7af299","md":"#### [capstone#now-presenting] Briefing\n\n*Now presenting*\n\n##### Questions","notes":"Type the presenter's name and press T to start the briefing timer; start the second timer for the questions. The two required questions: justify one control, and justify one accepted risk. Reuse this slide for every presenter.","minutes":null,"lo":[]},{"id":"review","n":10,"title":"What the packs showed","kind":"content","session":0,"hash":"3c40c379","md":"#### [capstone#review] What the packs showed\n\n*Trainer review*\n\n- **Strongest patterns.** What several packs got right.\n- **Common gaps.** What most packs would fix next.\n- **One surprise.** Something nobody expected.","notes":"Fill these in from your scoring notes during the last break. Name packs for strengths; keep gaps anonymous. Gaps seen most often in a first run of this kind of work: a flow that was never listed (the log), \"not followed\" counted as protected, an owner who is a team, and a statement of limits that explains the technology instead of telling the reader what to do.","minutes":null,"lo":[]},{"id":"what-next","n":11,"title":"Keep going","kind":"content","session":0,"hash":"e62d8305","md":"#### [capstone#what-next] Keep going\n\n*After the course*\n\n- **The follow-up task:** apply the same pack to an application from your own work, with personal data removed, and send the repository to your trainer. It is tracked.\n- **Run it again on every change:** the tests, the attack documents and the fairness table are regression tests. A new model version means new numbers in the card.\n- **Next Academy course:** AE-308 attacks and then secures a working agent application, with attacks repeated over many trials and stronger containment.","notes":"The follow-up task is part of the course format in the catalog. Point participants to the sources list in the README: every instrument and tool used in the course, with its address, and remind them to recheck the national documents and any licence before a real release.","minutes":null,"lo":[]},{"id":"thanks","n":12,"title":"Thank you","kind":"content","session":0,"hash":"ca668e36","md":"#### [capstone#thanks] Thank you\n\n*SDAIA Academy*\n\nResponsible and Secure AI Engineering Practice","notes":"","minutes":null,"lo":[]}],"activities":[],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"capstone.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

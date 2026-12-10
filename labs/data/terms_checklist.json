@@ -1,0 +1,47 @@
+[
+ {
+  "n": 1,
+  "point": "Right to use",
+  "question": "May the fund use it for a government service, in production?"
+ },
+ {
+  "n": 2,
+  "point": "Acceptable use",
+  "question": "Do the usage restrictions allow summarising for an officer who decides?"
+ },
+ {
+  "n": 3,
+  "point": "Training on our data",
+  "question": "Is the fund's content kept out of model training and improvement?"
+ },
+ {
+  "n": 4,
+  "point": "Processing location",
+  "question": "Is the place where prompts are processed stated and inside the Kingdom?"
+ },
+ {
+  "n": 5,
+  "point": "Retention at the provider",
+  "question": "Does the provider keep prompts no longer than the fund's own rule allows (0 days of prompt text)?"
+ },
+ {
+  "n": 6,
+  "point": "Subprocessors",
+  "question": "Are the parties that touch the data fixed, or changed only with notice and consent?"
+ },
+ {
+  "n": 7,
+  "point": "Breach notification",
+  "question": "Do the terms commit the provider to tell the fund of a breach within a stated time?"
+ },
+ {
+  "n": 8,
+  "point": "Model versions",
+  "question": "Can the fund pin a version so that behaviour does not change without a re-test?"
+ },
+ {
+  "n": 9,
+  "point": "Support and liability",
+  "question": "Is there someone who answers and is answerable when it fails?"
+ }
+]

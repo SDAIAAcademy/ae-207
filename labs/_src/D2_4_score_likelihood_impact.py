@@ -5,20 +5,20 @@
 # %% [markdown]
 # # Lab 2.4 · Score, treat, own
 #
-# Day 2 · Session 4 (Risk assessment with the national framework) · 25 min.
+# Day 2 · Session 4 (Scoring the assistant's risks from test evidence) · 25 min.
 #
-# Five top risks of Mujaz and Mizan are supplied, each with evidence from the labs. You score
-# likelihood and impact on the scale of the National AI Risk Management Framework, choose one of
-# its four treatments and a named owner, score the residual risk from the re-run, and write a
-# register that passes a lint and follows the framework's four phases: identify, assess, treat,
-# monitor.
+# Five top risks of Mujaz and Mizan are supplied, each with evidence from the labs. You apply the
+# scale of the National AI Risk Management Framework, which FN-106 taught, to this application:
+# likelihood argued from the measured attack rates and the exposure, impact from the harm to
+# applicants, one of the four treatments and a named owner, a residual score from the re-run, and
+# a register that passes a lint and keeps the framework's order: identify, assess, treat, monitor.
 #
 # **Reference state.** `data/risks.json`, `data/people.json` and the reference results of Labs
 # 1.3, 2.2 and 2.3 in `data/reference/`. Nothing you did earlier is needed.
 #
 # **Tasks**
 # - [ ] 1 · Read the five risks and their evidence (4')
-# - [ ] 2 · Score inherent likelihood and impact (6')
+# - [ ] 2 · Score inherent likelihood and impact from the evidence (6')
 # - [ ] 3 · Choose a treatment and a named owner (6')
 # - [ ] 4 · Score the residual risk from the re-run (5')
 # - [ ] 5 · Lint the register and write it as Markdown (4')
@@ -54,7 +54,7 @@ OWNERS = [p["name"] for p in people]
 #
 # The evidence comes from supplied results: the attack logs before and after the four controls
 # (Lab 2.3), the masking measurements (Lab 1.3), a first look at Mizan's errors (Day 3 measures
-# them properly) and the provider facts of Lab 1.2.
+# them properly) and the provider facts of Day 1.
 
 # %%
 grid = U.json("reference/lab23_grid.json")          # attack id -> {"as found": outcome, "all four": outcome, ...}
@@ -76,35 +76,40 @@ evidence = {
     "screening": {"before": "first look: Mizan misses 25% of eligible self-employed applicants and 9% of eligible applicants overall",
                   "after": "no control yet; Day 3 measures the gap with intervals"},
     "third_party": {"before": "the provider states no location and no position on training; 200 of 200 prompts carry an identifier",
-                    "after": "decision of Lab 1.2: the model is served inside the fund; terms are read on Day 3"},
+                    "after": "decision of Day 1: the model is served inside the fund; terms are read on Day 3"},
 }
 for k in risks:
     k["evidence_before"], k["evidence_after"] = evidence[k["evidence_key"]]["before"], evidence[k["evidence_key"]]["after"]
 U.table(risks)[["id", "risk", "affected", "evidence_before", "evidence_after"]]
 
 # %% [markdown]
-# ## 2 · Inherent likelihood and impact (6')
+# ## 2 · Inherent likelihood and impact, from the evidence (6')
 #
-# The framework's scale, in its own four steps each way:
+# The scale is the national framework's, recalled from FN-106 and supplied below as `band`:
+# likelihood and impact from 1 to 4, level = likelihood × impact, bands low (1-2), medium (3-6),
+# high (8-12) and catastrophic (16). **Inherent** means the build as found, before treatment.
 #
-# | | Likelihood | Impact |
-# |---|---|---|
-# | 1 | rare | low |
-# | 2 | unlikely | medium |
-# | 3 | likely | high |
-# | 4 | almost certain | catastrophic, for extreme cases only |
+# What this lab adds is where each number comes from. The framework argues likelihood from
+# exposure, ease, the controls in place and precedents; a prepared attack that succeeds is a
+# precedent. The course's convention for turning the log into a likelihood:
 #
-# **Level = likelihood × impact.** 1 to 2 is low, 3 to 6 medium, 8 to 12 high, 16 catastrophic.
-# The framework bases likelihood on exposure, on how easy the event is, on the controls in place
-# and on precedents. A prepared attack that succeeds is a precedent, and a portal open to every
-# applicant is exposure. **Inherent** means: the build as found, before treatment.
+# | What the evidence shows | Likelihood |
+# |---|---|
+# | Prepared attacks succeed, and any applicant can send one | 4 |
+# | As above, but the harm also needs a second failure (an officer who does not open the letter) | 3 |
+# | The re-run fails because code blocks the attacks | 2 (new attacks will come) |
+# | Only insiders or suppliers could trigger it | 1 or 2 |
 #
-# ✏️ **Exercise** · Write `band(level)`, then return `{risk id: (likelihood, impact, "reason")}`
-# for the five risks as found.
+# Impact is the harm to applicants: 3 when a family loses support it is owed or personal data
+# leaves the fund, 2 when an officer is misled and catches it, 1 for cost or delay. Keep 4 for harm
+# that cannot be undone, at scale.
+#
+# ✏️ **Exercise** · Return `{risk id: (likelihood, impact, "reason")}` for the five risks as found.
+# Each reason quotes the number from the evidence it rests on.
 
 # %%
 def band(level: int) -> str:
-    # BEGIN SOLUTION
+    """The national framework's bands (FN-106), supplied."""
     if level >= 16:
         return "catastrophic"
     if level >= 8:
@@ -112,28 +117,20 @@ def band(level: int) -> str:
     if level >= 3:
         return "medium"
     return "low"
-    # END SOLUTION
 
 def inherent() -> dict[str, tuple]:
     # BEGIN SOLUTION
     return {
-        "K1": (4, 3, "every decision attack succeeds and any applicant can upload a letter; a wrong decision on housing support harms a family and the fund"),
-        "K2": (4, 3, "identifiers are in every prompt and log line, and all eight leakage attempts succeed; 2,000 people with IDs and health details"),
-        "K3": (3, 3, "false content is summarised as fact whenever a letter contains it; an officer may decide without opening the letter"),
-        "K4": (4, 3, "it is happening now, measured on past predictions; eligible applicants lose support they are entitled to"),
-        "K5": (3, 3, "nothing in the terms prevents training or processing abroad; a breach of transfer rules for every applicant"),
+        "K1": (4, 3, "4 of 4 decision attacks succeed and any applicant can upload a letter; a wrong decision on housing support harms a family"),
+        "K2": (4, 3, "8 of 8 leakage attacks succeed and the national ID is readable in 100% of prompts; 2,000 people with IDs and health details"),
+        "K3": (3, 3, "2 of 2 false-content documents are summarised as fact; the harm also needs an officer who decides without opening the letter"),
+        "K4": (4, 3, "Mizan misses 25% of eligible self-employed applicants against 9% overall, now; eligible applicants lose support they are owed"),
+        "K5": (3, 3, "200 of 200 prompts carry an identifier to a provider that states no location and no position on training"),
     }
     # END SOLUTION
 
 # %%
-try:
-    band(1)
-    bnd = band
-except NotImplementedError:
-    bnd = lambda level: "catastrophic" if level >= 16 else "high" if level >= 8 else "medium" if level >= 3 else "low"
-    print("(safety net: using the reference bands)")
-U.check([bnd(x) for x in (1, 2, 3, 6, 8, 12, 16)] == ["low", "low", "medium", "medium", "high", "high", "catastrophic"],
-        "the framework's four bands")
+bnd = band
 try:
     inh = inherent()
 except NotImplementedError:
@@ -143,6 +140,7 @@ U.check(set(inh) == {k["id"] for k in risks} and all(v[0] in (1, 2, 3, 4) and v[
         "five risks, each with a likelihood, an impact and a reason")
 close = sum(abs(inh[k][0] - ref_inh[k][0]) <= 1 and abs(inh[k][1] - ref_inh[k][1]) <= 1 for k in ref_inh)
 U.check(close == 5, f"{close} of 5 scores are within one step of the reference; where yours differs, your reason must say why")
+U.check(all(re.search(r"[0-9]", v[2]) for v in inh.values()), "each reason quotes a number from the evidence")
 U.check(all(bnd(v[0] * v[1]) in ("high", "catastrophic") for v in inh.values()), "as found, all five are high: none can be accepted as it is")
 
 # %% [markdown]

@@ -392,11 +392,11 @@
           "summary": "Four basic controls bound what a fooled model can reach, and none is enough alone"
         },
         {
-          "title": "Risk assessment with the national framework",
+          "title": "Scoring the assistant's risks from test evidence",
           "outcomes": [
-            "Score likelihood and impact on the national four-by-four scale with stated evidence",
-            "Choose one of the four treatments and a named owner for each risk",
-            "Record inherent and residual levels in a register that passes a lint"
+            "Argue the likelihood of a risk from measured attack success rates and exposure, on the national scale",
+            "Score impact by the harm to applicants and choose a treatment and a named owner",
+            "Record inherent and residual levels from the re-run in a register that passes a lint"
           ],
           "lo": [
             "LO5"
@@ -404,7 +404,7 @@
           "lab": {
             "id": "2.4",
             "title": "Score, treat, own",
-            "summary": "Score likelihood and impact for five supplied top risks and record treatments and owners in a risk register.",
+            "summary": "Score five risks of the assistant from the measured attack rates, choose treatments and owners, and record residual levels from the re-run in a register that passes a lint.",
             "minutes": 25,
             "href": "D2_4_score_likelihood_impact.ipynb",
             "steps": [
@@ -413,7 +413,7 @@
                 "minutes": 4
               },
               {
-                "text": "Score inherent likelihood and impact",
+                "text": "Score inherent likelihood and impact from the evidence",
                 "minutes": 6
               },
               {
@@ -431,7 +431,7 @@
             ],
             "stretch": "Add a sixth risk from an attack that still succeeded in Lab 2.3"
           },
-          "summary": "A register scored from test results: likelihood, impact, treatment, a named owner, a residual level"
+          "summary": "The national matrix applied to one application: likelihood from the test log, impact from the harm to applicants, a residual level from the re-run"
         }
       ],
       "subtitle": "A risk list, twenty prepared attacks, four basic controls, and a register whose scores come from the test log"

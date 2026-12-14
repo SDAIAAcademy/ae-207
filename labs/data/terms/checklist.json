@@ -1,0 +1,47 @@
+[
+ {
+  "n": 1,
+  "point": "Right to use",
+  "question": "May the fund use it for a government service, in production?"
+ },
+ {
+  "n": 2,
+  "point": "Acceptable use",
+  "question": "Do the usage restrictions allow summarising for an officer who decides?"
+ },
+ {
+  "n": 3,
+  "point": "Derivatives",
+  "question": "May the fund fine-tune the model and run the tuned model where it chooses?"
+ },
+ {
+  "n": 4,
+  "point": "Outputs as training data",
+  "question": "May the fund use outputs as synthetic data to train another model?"
+ },
+ {
+  "n": 5,
+  "point": "No training on our content",
+  "question": "Do the terms of the plan quoted keep prompts and outputs out of the provider's training?"
+ },
+ {
+  "n": 6,
+  "point": "Retention of prompts",
+  "question": "Does the provider keep no prompt text, as the fund's own rule requires?"
+ },
+ {
+  "n": 7,
+  "point": "Location",
+  "question": "Is the processing location stated and inside the Kingdom (the rule from Day 1)?"
+ },
+ {
+  "n": 8,
+  "point": "Versions and retirement",
+  "question": "Is there a version that never changes, and at least 60 days' notice before it stops?"
+ },
+ {
+  "n": 9,
+  "point": "Support and liability",
+  "question": "Is there someone who answers and is answerable when it fails?"
+ }
+]

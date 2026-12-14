@@ -443,88 +443,88 @@
       "deck": "slides/day3.html",
       "sessions": [
         {
-          "title": "Fairness checks on the screening model",
+          "title": "Fairness criteria, missing labels, oversight",
           "outcomes": [
-            "Compute false negative and false positive rates by subgroup",
-            "Add bootstrap intervals and decide which gaps are established",
-            "Match each gap to a category of the national bias guide with its evidence"
+            "Compute four fairness criteria by group and check the one the owner chose, with intervals",
+            "Show how labels recorded only for assessed cases hide misses, and estimate them from a random review",
+            "Set human oversight for each action by its impact and reversibility, with review before a notification is sent"
           ],
           "lo": [
             "LO5"
           ],
           "lab": {
             "id": "3.1",
-            "title": "Errors by region and group",
-            "summary": "Measure error rates by region and applicant group with intervals and match the gaps to categories in the bias guide.",
+            "title": "Criteria, missing labels, oversight tiers",
+            "summary": "Measure four fairness criteria by group, show how labels recorded only for assessed applications hide the misses, estimate them from a random review, and set an oversight tier for each action.",
             "minutes": 25,
-            "href": "D3_1_measure_error_rates.ipynb",
+            "href": "D3_1_criteria_missing_labels.ipynb",
             "steps": [
               {
-                "text": "Compute the error rates overall",
-                "minutes": 3
+                "text": "Four fairness criteria by group",
+                "minutes": 6
               },
               {
-                "text": "Break them down by region and applicant group",
+                "text": "The director's criterion, with intervals",
+                "minutes": 4
+              },
+              {
+                "text": "The labels a live process records",
                 "minutes": 5
               },
               {
-                "text": "Add bootstrap intervals",
-                "minutes": 7
-              },
-              {
-                "text": "Decide which gaps are established",
+                "text": "An estimate from the random review",
                 "minutes": 5
               },
               {
-                "text": "Match each gap to a bias category",
+                "text": "An oversight tier for each action",
                 "minutes": 5
               }
             ],
-            "stretch": "Find the threshold at which the self-employed false negative rate meets the overall rate, and what it costs"
+            "stretch": "Lower the threshold for self-employed applicants until their miss rate meets the overall one, and say who may decide it"
           },
-          "summary": "Error rates by subgroup with intervals show which gaps are established and which need more data"
+          "summary": "The owner chooses which error matters; labels from approved cases hide the misses; oversight grows with impact and irreversibility"
         },
         {
-          "title": "Third-party models and licences",
+          "title": "Model licences and provider terms",
           "outcomes": [
-            "Read a licence, acceptable-use terms and data-processing terms for what they permit",
-            "Check data residency and transfer against the classification of the flows",
-            "Write a build or buy note with the conditions that would change it"
+            "Read a model licence for what it permits for derivatives and for training on outputs",
+            "Check provider terms for training on submitted content, retention and the retirement of versions",
+            "Split the duties between the fund and its provider, and plan the re-test and re-approval a retirement notice triggers"
           ],
           "lo": [
             "LO5"
           ],
           "lab": {
             "id": "3.2",
-            "title": "Two candidates, one note",
-            "summary": "Check the licence, data-processing terms and data residency of two candidate models and write a build or buy note.",
+            "title": "Licences, terms and a retirement notice",
+            "summary": "Check two candidate models' licence and provider terms for derivatives, outputs, training on submitted content and retirement, split the duties with a provider, and plan what a retirement notice triggers.",
             "minutes": 25,
-            "href": "D3_2_check_licence_data.ipynb",
+            "href": "D3_2_licences_provider_terms.ipynb",
             "steps": [
               {
-                "text": "Read the two terms sheets",
+                "text": "Read the two terms sheets and the fund's plans",
+                "minutes": 4
+              },
+              {
+                "text": "Fill the nine-point checklist with clauses",
+                "minutes": 7
+              },
+              {
+                "text": "Apply the fund's rules and decide",
+                "minutes": 4
+              },
+              {
+                "text": "Split the duties with the hosted provider",
                 "minutes": 5
               },
               {
-                "text": "Fill the nine-point checklist per candidate",
-                "minutes": 8
-              },
-              {
-                "text": "Apply the fund's rules to each candidate",
+                "text": "Plan the re-test a retirement notice triggers",
                 "minutes": 5
-              },
-              {
-                "text": "Write the build or buy note",
-                "minutes": 5
-              },
-              {
-                "text": "Add the third-party risk to the register",
-                "minutes": 2
               }
             ],
-            "stretch": "Fill the same checklist for a real open-weight model from its model card and licence"
+            "stretch": "Fill the same checklist for a real open-weight model from its licence file and model card"
           },
-          "summary": "A third-party model arrives with a licence, usage terms, data-processing terms and a location"
+          "summary": "A licence governs derivatives and outputs, the terms govern your content, and a retirement notice reopens the approval"
         },
         {
           "title": "System cards",
@@ -611,7 +611,7 @@
           "summary": "The same limits in plain Arabic and English for officers and applicants, and a five-minute briefing"
         }
       ],
-      "subtitle": "Subgroup errors with intervals, third-party terms, a system card with evidence, and limits in plain Arabic and English"
+      "subtitle": "A fairness criterion with hidden misses, model licences and provider terms, a system card with evidence, and limits in plain Arabic and English"
     },
     {
       "id": "capstone",

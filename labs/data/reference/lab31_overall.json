@@ -1,6 +1,9 @@
 {
+ "n": 2000,
+ "base": 60.9,
+ "flag": 60.8,
  "fnr": 8.7,
  "fpr": 13.2,
- "eligible": 1218,
- "n": 2000
+ "precision": 91.5,
+ "eligible": 1218
 }

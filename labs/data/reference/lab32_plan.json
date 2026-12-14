@@ -1,0 +1,11 @@
+{
+ "days_left": 30,
+ "days_needed": 25,
+ "start_by": "2026-11-20",
+ "rerun": [
+  "attacks_succeeding_four_controls",
+  "ids_readable_after_masking_pct",
+  "summary_quality_after_masking_pct"
+ ],
+ "if_late": "stop the pilot on the retirement date; never let it move to the new version untested"
+}

@@ -57,20 +57,21 @@ REFS = {
         "lab23_reference_build": "attacks.succeeded(ref)",
         "lab23_grid": "{a['id']: {name: next(r['outcome'] for r in lg if r['attack'] == a['id']) for name, lg in runs.items()} for a in pack}",
     },
-    "D3_1_measure_error_rates": {
+    "D3_1_criteria_missing_labels": {
         "lab31_overall": "overall",
-        "lab31_groups": "groups.to_dict('records')",
-        "lab31_regions": "regions.to_dict('records')",
+        "lab31_criteria": "by_group.to_dict('records')",
         "lab31_table": "table",
         "lab31_overall_interval": "overall_iv",
         "lab31_verdicts": "verdicts",
-        "lab31_bias": "bias",
+        "lab31_recorded": "recorded",
+        "lab31_estimate": "est",
+        "lab31_tiers": "tiers",
     },
-    "D3_2_check_licence_data": {
+    "D3_2_licences_provider_terms": {
         "lab32_filled": "{c: {str(k): list(v) for k, v in d.items()} for c, d in filled.items()}",
         "lab32_verdicts": "verdicts",
-        "lab32_note": "nt",
-        "lab32_k5": "k5",
+        "lab32_duties": "{k: list(v) for k, v in duties.items()}",
+        "lab32_plan": "pl",
     },
     "D3_3_write_system_card": {
         "lab33_card": "card",

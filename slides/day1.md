@@ -212,7 +212,7 @@ Lab 1.1 · 25 min
 
 Turn five PDPL obligations into testable requirements for the assistant: lawful basis, purpose, minimisation, retention and access requests.
 
-[D1_1_turn_five_pdpl.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_1_turn_five_pdpl.ipynb)
+[D1_1_turn_five_pdpl.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_turn_five_pdpl.ipynb)
 
 - [ ] Read the pipeline and the five obligations (4 min)
 - [ ] Write five requirements, each with a measure (6 min)
@@ -348,7 +348,7 @@ Lab 1.2 · 25 min
 
 Classify each data flow of the assistant with the national levels and decide which may reach a hosted model.
 
-[D1_2_classify_each_data.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_2_classify_each_data.ipynb)
+[D1_2_classify_each_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_classify_each_data.ipynb)
 
 - [ ] Read the ten flows and the level rules (4 min)
 - [ ] Assign a level and a reason to each flow (8 min)
@@ -490,7 +490,7 @@ Lab 1.3 · 25 min
 
 Add masking and pseudonymisation to the document pipeline and measure how answer quality changes.
 
-[D1_3_add_masking_pseudonymisation.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_3_add_masking_pseudonymisation.ipynb)
+[D1_3_add_masking_pseudonymisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb)
 
 - [ ] Measure leaks and quality of the as-built prompts (4 min)
 - [ ] Write patterns for national ID, mobile and IBAN (7 min)
@@ -652,7 +652,7 @@ Lab 1.4 · 25 min
 
 Write the processing record for the assistant and implement a retention rule with a deletion test.
 
-[D1_4_write_processing_record.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_4_write_processing_record.ipynb)
+[D1_4_write_processing_record.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_write_processing_record.ipynb)
 
 - [ ] Fill the eight minimum contents of the record (7 min)
 - [ ] Write the retention rule per store (4 min)

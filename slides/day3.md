@@ -178,7 +178,7 @@ Lab 3.1 · 25 min
 
 Measure error rates by region and applicant group with intervals and match the gaps to categories in the bias guide.
 
-[D3_1_measure_error_rates.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D3_1_measure_error_rates.ipynb)
+[D3_1_measure_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_measure_error_rates.ipynb)
 
 - [ ] Compute the error rates overall (3 min)
 - [ ] Break them down by region and applicant group (5 min)
@@ -340,7 +340,7 @@ Lab 3.2 · 25 min
 
 Check the licence, data-processing terms and data residency of two candidate models and write a build or buy note.
 
-[D3_2_check_licence_data.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D3_2_check_licence_data.ipynb)
+[D3_2_check_licence_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_check_licence_data.ipynb)
 
 - [ ] Read the two terms sheets (5 min)
 - [ ] Fill the nine-point checklist per candidate (8 min)
@@ -474,7 +474,7 @@ Lab 3.3 · 25 min
 
 Write a system card for the assistant: purpose, data, evaluation, limits, controls and owner.
 
-[D3_3_write_system_card.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D3_3_write_system_card.ipynb)
+[D3_3_write_system_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
 
 - [ ] Write purpose, users and out-of-scope uses (5 min)
 - [ ] Fill data and classification from the Day 1 results (4 min)
@@ -601,7 +601,7 @@ Lab 3.4 · 25 min
 
 Rewrite the limits section of a supplied system card for case officers and for applicants in plain Arabic and English and rehearse the briefing.
 
-[D3_4_rewrite_limits_section.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D3_4_rewrite_limits_section.ipynb)
+[D3_4_rewrite_limits_section.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb)
 
 - [ ] Read the technical limits and what each audience needs (3 min)
 - [ ] Rewrite them for case officers in English and Arabic (7 min)

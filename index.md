@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-207/slides/day1.md
   - Locate where the PDPL, the classification levels and the ethics principles apply in an assistant's architecture
   - Write a requirement with a measure for each of five PDPL obligations
   - Run tests that fail on the build as found and pass on a reference build
-  - [Lab 1.1: Five obligations, five tests (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D1_1_turn_five_pdpl.ipynb)
+  - [Lab 1.1: Five obligations, five tests (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_turn_five_pdpl.ipynb)
 - **Session 2: Classify before you build**
   - Classify each data flow of an application with the four national levels and a reason
   - Write the rule that decides which flows may reach a hosted model
   - Find the flows in a build that break the rule
-  - [Lab 1.2: Classify ten data flows (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D1_2_classify_each_data.ipynb)
+  - [Lab 1.2: Classify ten data flows (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_classify_each_data.ipynb)
 - **Session 3: Minimise, mask and pseudonymise**
   - Detect identifiers by pattern and by dictionary after normalising digits and spacing
   - Replace names with keyed pseudonyms inside a document pipeline
   - Measure leaks and answer quality before and after each masker
-  - [Lab 1.3: Mask, pseudonymise, measure (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D1_3_add_masking_pseudonymisation.ipynb)
+  - [Lab 1.3: Mask, pseudonymise, measure (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb)
 - **Session 4: Records, retention and deletion**
   - Write the record of processing for an AI application with its minimum contents
   - Implement a retention rule per store, with the event that starts each period
   - Prove with a test that a deletion reaches logs, caches and indexes
-  - [Lab 1.4: Processing record and deletion test (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D1_4_write_processing_record.ipynb)
+  - [Lab 1.4: Processing record and deletion test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_write_processing_record.ipynb)
 
 ### Day 2: Risks of language model applications
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-207/slides/day2.md
   - Explain each entry of the OWASP Top 10 for LLM Applications in one sentence
   - Map the components of an application to the entries that apply to them
   - Rank the most relevant risks with a stated exposure and impact
-  - [Lab 2.1: Map components, rank five risks (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D2_1_map_owasp_risks.ipynb)
+  - [Lab 2.1: Map components, rank five risks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_1_map_owasp_risks.ipynb)
 - **Session 2: Prompt injection and data leakage**
   - Explain why a model cannot tell an instruction from data in its context
   - Run prepared injection attempts and detect a changed output or a leak by code
   - Record every outcome in a test log mapped to the risk list
-  - [Lab 2.2: Ten injection attempts (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D2_2_run_ten_prepared.ipynb)
+  - [Lab 2.2: Ten injection attempts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_2_run_ten_prepared.ipynb)
 - **Session 3: Basic controls**
   - Separate untrusted content from instructions and state what that does not stop
   - Validate model output against a schema before anything acts on it
   - Restrict tools to least privilege and put decisions about people behind an approval
-  - [Lab 2.3: Four controls, then re-run (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D2_3_add_content_separation.ipynb)
+  - [Lab 2.3: Four controls, then re-run (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb)
 - **Session 4: Risk assessment with the national framework**
   - Score likelihood and impact on the national four-by-four scale with stated evidence
   - Choose one of the four treatments and a named owner for each risk
   - Record inherent and residual levels in a register that passes a lint
-  - [Lab 2.4: Score, treat, own (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D2_4_score_likelihood_impact.ipynb)
+  - [Lab 2.4: Score, treat, own (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb)
 
 ### Day 3: Fairness, documentation and stakeholders
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-207/slides/day3.md
   - Compute false negative and false positive rates by subgroup
   - Add bootstrap intervals and decide which gaps are established
   - Match each gap to a category of the national bias guide with its evidence
-  - [Lab 3.1: Errors by region and group (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D3_1_measure_error_rates.ipynb)
+  - [Lab 3.1: Errors by region and group (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_measure_error_rates.ipynb)
 - **Session 2: Third-party models and licences**
   - Read a licence, acceptable-use terms and data-processing terms for what they permit
   - Check data residency and transfer against the classification of the flows
   - Write a build or buy note with the conditions that would change it
-  - [Lab 3.2: Two candidates, one note (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D3_2_check_licence_data.ipynb)
+  - [Lab 3.2: Two candidates, one note (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_check_licence_data.ipynb)
 - **Session 3: System cards**
   - Distinguish a system card from a model card and name its six sections
   - Write claims that carry a measured result and its source
   - Check a card against the evidence with a lint
-  - [Lab 3.3: The system card of Mujaz (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D3_3_write_system_card.ipynb)
+  - [Lab 3.3: The system card of Mujaz (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
 - **Session 4: Communicating limits to stakeholders**
   - Rewrite technical limits for two audiences in plain Arabic and English
   - Check a statement for disclosure of AI use, a human route and jargon
   - Brief non-technical stakeholders on release conditions in five minutes
-  - [Lab 3.4: Limits in plain words (25 min)](https://sdaiaacademy.github.io/ae-207/labs/D3_4_rewrite_limits_section.ipynb)
+  - [Lab 3.4: Limits in plain words (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb)
 
 ### Capstone: Capstone: the responsible-use and security pack
 
@@ -196,4 +196,4 @@ A responsible-use and security pack for an application the participant built, fo
 
 SDAIA Academy · AI Engineering Track · Responsible and Secure AI Engineering Practice
 
-Course version 2027.2.0 · engine 1.0.0 · built 2026-12-09 · commit f4faaa2
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 37b1a9e

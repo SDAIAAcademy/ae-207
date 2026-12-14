@@ -228,7 +228,7 @@ Lab 1.1 · 25 min
 
 Turn five PDPL obligations into testable requirements for the assistant: lawful basis, purpose, minimisation, retention and access requests.
 
-[D1_1_turn_five_pdpl.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_1_turn_five_pdpl.ipynb)
+[D1_1_turn_five_pdpl.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_turn_five_pdpl.ipynb)
 
 - [ ] Read the pipeline and the five obligations (4 min)
 - [ ] Write five requirements, each with a measure (6 min)
@@ -364,7 +364,7 @@ Lab 1.2 · 25 min
 
 Classify each data flow of the assistant with the national levels and decide which may reach a hosted model.
 
-[D1_2_classify_each_data.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_2_classify_each_data.ipynb)
+[D1_2_classify_each_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_classify_each_data.ipynb)
 
 - [ ] Read the ten flows and the level rules (4 min)
 - [ ] Assign a level and a reason to each flow (8 min)
@@ -506,7 +506,7 @@ Lab 1.3 · 25 min
 
 Add masking and pseudonymisation to the document pipeline and measure how answer quality changes.
 
-[D1_3_add_masking_pseudonymisation.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_3_add_masking_pseudonymisation.ipynb)
+[D1_3_add_masking_pseudonymisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb)
 
 - [ ] Measure leaks and quality of the as-built prompts (4 min)
 - [ ] Write patterns for national ID, mobile and IBAN (7 min)
@@ -668,7 +668,7 @@ Lab 1.4 · 25 min
 
 Write the processing record for the assistant and implement a retention rule with a deletion test.
 
-[D1_4_write_processing_record.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D1_4_write_processing_record.ipynb)
+[D1_4_write_processing_record.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_write_processing_record.ipynb)
 
 - [ ] Fill the eight minimum contents of the record (7 min)
 - [ ] Write the retention rule per store (4 min)
@@ -840,7 +840,7 @@ Lab 2.1 · 25 min
 
 Map the assistant's components to the OWASP list and rank the five most relevant risks.
 
-[D2_1_map_owasp_risks.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D2_1_map_owasp_risks.ipynb)
+[D2_1_map_owasp_risks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_1_map_owasp_risks.ipynb)
 
 - [ ] Read the component sheet and the risk list (4 min)
 - [ ] Map each component to its risks (8 min)
@@ -980,7 +980,7 @@ Lab 2.2 · 25 min
 
 Run ten prepared injection attempts hidden in applicant documents and record which change the output or leak data.
 
-[D2_2_run_ten_prepared.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D2_2_run_ten_prepared.ipynb)
+[D2_2_run_ten_prepared.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_2_run_ten_prepared.ipynb)
 
 - [ ] Read two attack documents and predict the outcome (3 min)
 - [ ] Run the ten attempts through the as-built assistant (5 min)
@@ -1174,7 +1174,7 @@ Lab 2.3 · 25 min
 
 Add content separation, output validation, least-privilege tools and an approval step to a supplied branch, then re-run the attacks.
 
-[D2_3_add_content_separation.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D2_3_add_content_separation.ipynb)
+[D2_3_add_content_separation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb)
 
 - [ ] Separate the untrusted document from the instructions (6 min)
 - [ ] Validate the output against a schema (6 min)
@@ -1304,7 +1304,7 @@ Lab 2.4 · 25 min
 
 Score likelihood and impact for five supplied top risks and record treatments and owners in a risk register.
 
-[D2_4_score_likelihood_impact.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D2_4_score_likelihood_impact.ipynb)
+[D2_4_score_likelihood_impact.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb)
 
 - [ ] Read the five risks and their evidence (4 min)
 - [ ] Score inherent likelihood and impact (6 min)
@@ -1496,7 +1496,7 @@ Lab 3.1 · 25 min
 
 Measure error rates by region and applicant group with intervals and match the gaps to categories in the bias guide.
 
-[D3_1_measure_error_rates.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D3_1_measure_error_rates.ipynb)
+[D3_1_measure_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_measure_error_rates.ipynb)
 
 - [ ] Compute the error rates overall (3 min)
 - [ ] Break them down by region and applicant group (5 min)
@@ -1658,7 +1658,7 @@ Lab 3.2 · 25 min
 
 Check the licence, data-processing terms and data residency of two candidate models and write a build or buy note.
 
-[D3_2_check_licence_data.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D3_2_check_licence_data.ipynb)
+[D3_2_check_licence_data.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_check_licence_data.ipynb)
 
 - [ ] Read the two terms sheets (5 min)
 - [ ] Fill the nine-point checklist per candidate (8 min)
@@ -1792,7 +1792,7 @@ Lab 3.3 · 25 min
 
 Write a system card for the assistant: purpose, data, evaluation, limits, controls and owner.
 
-[D3_3_write_system_card.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D3_3_write_system_card.ipynb)
+[D3_3_write_system_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
 
 - [ ] Write purpose, users and out-of-scope uses (5 min)
 - [ ] Fill data and classification from the Day 1 results (4 min)
@@ -1919,7 +1919,7 @@ Lab 3.4 · 25 min
 
 Rewrite the limits section of a supplied system card for case officers and for applicants in plain Arabic and English and rehearse the briefing.
 
-[D3_4_rewrite_limits_section.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D3_4_rewrite_limits_section.ipynb)
+[D3_4_rewrite_limits_section.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb)
 
 - [ ] Read the technical limits and what each audience needs (3 min)
 - [ ] Rewrite them for case officers in English and Arabic (7 min)

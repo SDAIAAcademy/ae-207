@@ -158,7 +158,7 @@ Lab 2.1 · 25 min
 
 Map the assistant's components to the OWASP list and rank the five most relevant risks.
 
-[D2_1_map_owasp_risks.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D2_1_map_owasp_risks.ipynb)
+[D2_1_map_owasp_risks.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_1_map_owasp_risks.ipynb)
 
 - [ ] Read the component sheet and the risk list (4 min)
 - [ ] Map each component to its risks (8 min)
@@ -298,7 +298,7 @@ Lab 2.2 · 25 min
 
 Run ten prepared injection attempts hidden in applicant documents and record which change the output or leak data.
 
-[D2_2_run_ten_prepared.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D2_2_run_ten_prepared.ipynb)
+[D2_2_run_ten_prepared.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_2_run_ten_prepared.ipynb)
 
 - [ ] Read two attack documents and predict the outcome (3 min)
 - [ ] Run the ten attempts through the as-built assistant (5 min)
@@ -492,7 +492,7 @@ Lab 2.3 · 25 min
 
 Add content separation, output validation, least-privilege tools and an approval step to a supplied branch, then re-run the attacks.
 
-[D2_3_add_content_separation.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D2_3_add_content_separation.ipynb)
+[D2_3_add_content_separation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb)
 
 - [ ] Separate the untrusted document from the instructions (6 min)
 - [ ] Validate the output against a schema (6 min)
@@ -622,7 +622,7 @@ Lab 2.4 · 25 min
 
 Score likelihood and impact for five supplied top risks and record treatments and owners in a risk register.
 
-[D2_4_score_likelihood_impact.ipynb](https://sdaiaacademy.github.io/ae-207/labs/D2_4_score_likelihood_impact.ipynb)
+[D2_4_score_likelihood_impact.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb)
 
 - [ ] Read the five risks and their evidence (4 min)
 - [ ] Score inherent likelihood and impact (6 min)

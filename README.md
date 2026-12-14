@@ -49,18 +49,18 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Five obligations, five tests | [`D1_1_turn_five_pdpl.ipynb`](labs/D1_1_turn_five_pdpl.ipynb) |
-| 1.2 | Day 1 · Session 2 | Classify ten data flows | [`D1_2_classify_each_data.ipynb`](labs/D1_2_classify_each_data.ipynb) |
-| 1.3 | Day 1 · Session 3 | Mask, pseudonymise, measure | [`D1_3_add_masking_pseudonymisation.ipynb`](labs/D1_3_add_masking_pseudonymisation.ipynb) |
-| 1.4 | Day 1 · Session 4 | Processing record and deletion test | [`D1_4_write_processing_record.ipynb`](labs/D1_4_write_processing_record.ipynb) |
-| 2.1 | Day 2 · Session 1 | Map components, rank five risks | [`D2_1_map_owasp_risks.ipynb`](labs/D2_1_map_owasp_risks.ipynb) |
-| 2.2 | Day 2 · Session 2 | Ten injection attempts | [`D2_2_run_ten_prepared.ipynb`](labs/D2_2_run_ten_prepared.ipynb) |
-| 2.3 | Day 2 · Session 3 | Four controls, then re-run | [`D2_3_add_content_separation.ipynb`](labs/D2_3_add_content_separation.ipynb) |
-| 2.4 | Day 2 · Session 4 | Score, treat, own | [`D2_4_score_likelihood_impact.ipynb`](labs/D2_4_score_likelihood_impact.ipynb) |
-| 3.1 | Day 3 · Session 1 | Errors by region and group | [`D3_1_measure_error_rates.ipynb`](labs/D3_1_measure_error_rates.ipynb) |
-| 3.2 | Day 3 · Session 2 | Two candidates, one note | [`D3_2_check_licence_data.ipynb`](labs/D3_2_check_licence_data.ipynb) |
-| 3.3 | Day 3 · Session 3 | The system card of Mujaz | [`D3_3_write_system_card.ipynb`](labs/D3_3_write_system_card.ipynb) |
-| 3.4 | Day 3 · Session 4 | Limits in plain words | [`D3_4_rewrite_limits_section.ipynb`](labs/D3_4_rewrite_limits_section.ipynb) |
+| 1.1 | Day 1 · Session 1 | Five obligations, five tests | [`D1_1_turn_five_pdpl.ipynb`](labs/D1_1_turn_five_pdpl.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_turn_five_pdpl.ipynb) |
+| 1.2 | Day 1 · Session 2 | Classify ten data flows | [`D1_2_classify_each_data.ipynb`](labs/D1_2_classify_each_data.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_classify_each_data.ipynb) |
+| 1.3 | Day 1 · Session 3 | Mask, pseudonymise, measure | [`D1_3_add_masking_pseudonymisation.ipynb`](labs/D1_3_add_masking_pseudonymisation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb) |
+| 1.4 | Day 1 · Session 4 | Processing record and deletion test | [`D1_4_write_processing_record.ipynb`](labs/D1_4_write_processing_record.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_write_processing_record.ipynb) |
+| 2.1 | Day 2 · Session 1 | Map components, rank five risks | [`D2_1_map_owasp_risks.ipynb`](labs/D2_1_map_owasp_risks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_1_map_owasp_risks.ipynb) |
+| 2.2 | Day 2 · Session 2 | Ten injection attempts | [`D2_2_run_ten_prepared.ipynb`](labs/D2_2_run_ten_prepared.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_2_run_ten_prepared.ipynb) |
+| 2.3 | Day 2 · Session 3 | Four controls, then re-run | [`D2_3_add_content_separation.ipynb`](labs/D2_3_add_content_separation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb) |
+| 2.4 | Day 2 · Session 4 | Score, treat, own | [`D2_4_score_likelihood_impact.ipynb`](labs/D2_4_score_likelihood_impact.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb) |
+| 3.1 | Day 3 · Session 1 | Errors by region and group | [`D3_1_measure_error_rates.ipynb`](labs/D3_1_measure_error_rates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_measure_error_rates.ipynb) |
+| 3.2 | Day 3 · Session 2 | Two candidates, one note | [`D3_2_check_licence_data.ipynb`](labs/D3_2_check_licence_data.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_check_licence_data.ipynb) |
+| 3.3 | Day 3 · Session 3 | The system card of Mujaz | [`D3_3_write_system_card.ipynb`](labs/D3_3_write_system_card.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb) |
+| 3.4 | Day 3 · Session 4 | Limits in plain words | [`D3_4_rewrite_limits_section.ipynb`](labs/D3_4_rewrite_limits_section.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone

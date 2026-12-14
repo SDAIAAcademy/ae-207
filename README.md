@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-207 · Level 200
 
 Turn data protection, security and responsible-AI duties into tests, controls and records on one language model application, and defend its release conditions
 
-Participants turn data protection, security and responsible-AI duties into engineering work on one application. For a fictional housing support fund that uses a language model to summarise applicant documents and an eligibility screening model, they convert Personal Data Protection Law (PDPL) obligations into testable requirements, classify every data flow, add masking, pseudonymisation and retention controls, test the assistant against prepared injection and leakage attacks, add basic controls, check the screening model for subgroup errors, record risks in a register using the national framework, and write a system card and a plain-language statement of limits for case officers and applicants. Full attack and hardening work is left to AE-308.
+Participants turn data protection, security and responsible-AI duties into engineering work on one application. For a fictional housing support fund that uses a language model to summarise applicant documents and an eligibility screening model, they turn the duties of an approved impact assessment into failing tests and a re-approval gate, pin every exit of personal data in the Kingdom, keep logs without personal data, mask identifiers before a hosted model, answer access and correction requests and prove deletions across every store, test the assistant against prepared injection and leakage attacks, add basic controls, score the risks with the national framework from test evidence, choose a fairness criterion for the screening model and correct for labels that exist only for approved cases, read model licences and provider terms, and write a system card and a plain-language statement of limits for case officers and applicants. Full attack and hardening work is left to AE-308.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -30,9 +30,9 @@ Participants turn data protection, security and responsible-AI duties into engin
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Data duties in a build | From law to engineering requirements; Classify before you build; Minimise, mask and pseudonymise; Records, retention and deletion | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Risks of language model applications | A risk list for language model applications; Prompt injection and data leakage; Basic controls; Risk assessment with the national framework | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Fairness, documentation and stakeholders | Fairness checks on the screening model; Third-party models and licences; System cards; Communicating limits to stakeholders | [`slides/day3.html`](slides/day3.html) |
+| Day 1 | Data duties in code | Duties as tests, and when to re-approve; Exits: hosting, transfer and logs; Minimise, mask and pseudonymise; Rights requests, retention and deletion | [`slides/day1.html`](slides/day1.html) |
+| Day 2 | Risks of language model applications | A risk list for language model applications; Prompt injection and data leakage; Basic controls; Scoring the assistant's risks from test evidence | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Fairness, documentation and stakeholders | Fairness criteria, missing labels, oversight; Model licences and provider terms; System cards; Communicating limits to stakeholders | [`slides/day3.html`](slides/day3.html) |
 | Capstone | Capstone: the responsible-use and security pack |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -49,16 +49,16 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Five obligations, five tests | [`D1_1_turn_five_pdpl.ipynb`](labs/D1_1_turn_five_pdpl.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_turn_five_pdpl.ipynb) |
-| 1.2 | Day 1 · Session 2 | Classify ten data flows | [`D1_2_classify_each_data.ipynb`](labs/D1_2_classify_each_data.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_classify_each_data.ipynb) |
+| 1.1 | Day 1 · Session 1 | Duties as tests, and a re-approval gate | [`D1_1_duties_and_reapproval.ipynb`](labs/D1_1_duties_and_reapproval.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_duties_and_reapproval.ipynb) |
+| 1.2 | Day 1 · Session 2 | Every exit pinned, every log clean | [`D1_2_exits_and_logs.ipynb`](labs/D1_2_exits_and_logs.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_exits_and_logs.ipynb) |
 | 1.3 | Day 1 · Session 3 | Mask, pseudonymise, measure | [`D1_3_add_masking_pseudonymisation.ipynb`](labs/D1_3_add_masking_pseudonymisation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb) |
-| 1.4 | Day 1 · Session 4 | Processing record and deletion test | [`D1_4_write_processing_record.ipynb`](labs/D1_4_write_processing_record.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_write_processing_record.ipynb) |
+| 1.4 | Day 1 · Session 4 | Rights requests, retention and deletion | [`D1_4_rights_retention_deletion.ipynb`](labs/D1_4_rights_retention_deletion.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_rights_retention_deletion.ipynb) |
 | 2.1 | Day 2 · Session 1 | Map components, rank five risks | [`D2_1_map_owasp_risks.ipynb`](labs/D2_1_map_owasp_risks.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_1_map_owasp_risks.ipynb) |
 | 2.2 | Day 2 · Session 2 | Ten injection attempts | [`D2_2_run_ten_prepared.ipynb`](labs/D2_2_run_ten_prepared.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_2_run_ten_prepared.ipynb) |
 | 2.3 | Day 2 · Session 3 | Four controls, then re-run | [`D2_3_add_content_separation.ipynb`](labs/D2_3_add_content_separation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb) |
 | 2.4 | Day 2 · Session 4 | Score, treat, own | [`D2_4_score_likelihood_impact.ipynb`](labs/D2_4_score_likelihood_impact.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb) |
-| 3.1 | Day 3 · Session 1 | Errors by region and group | [`D3_1_measure_error_rates.ipynb`](labs/D3_1_measure_error_rates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_measure_error_rates.ipynb) |
-| 3.2 | Day 3 · Session 2 | Two candidates, one note | [`D3_2_check_licence_data.ipynb`](labs/D3_2_check_licence_data.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_check_licence_data.ipynb) |
+| 3.1 | Day 3 · Session 1 | Criteria, missing labels, oversight tiers | [`D3_1_criteria_missing_labels.ipynb`](labs/D3_1_criteria_missing_labels.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_criteria_missing_labels.ipynb) |
+| 3.2 | Day 3 · Session 2 | Licences, terms and a retirement notice | [`D3_2_licences_provider_terms.ipynb`](labs/D3_2_licences_provider_terms.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_licences_provider_terms.ipynb) |
 | 3.3 | Day 3 · Session 3 | The system card of Mujaz | [`D3_3_write_system_card.ipynb`](labs/D3_3_write_system_card.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb) |
 | 3.4 | Day 3 · Session 4 | Limits in plain words | [`D3_4_rewrite_limits_section.ipynb`](labs/D3_4_rewrite_limits_section.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb) |
 <!-- /academy:labs -->
@@ -133,6 +133,12 @@ Each line is a capability; the examples are interchangeable.
 - [Pydantic: validators](https://docs.pydantic.dev/latest/concepts/validators/)
 - [Fairlearn](https://fairlearn.org/)
 - [OpenRouter models list](https://openrouter.ai/models)
+
+### Fairness criteria
+
+- [Equality of Opportunity in Supervised Learning (Hardt, Price and Srebro, 2016)](https://arxiv.org/abs/1610.02413)
+- [Inherent Trade-Offs in the Fair Determination of Risk Scores (Kleinberg, Mullainathan and Raghavan, 2016)](https://arxiv.org/abs/1609.05807)
+- [Fair prediction with disparate impact: a study of bias in recidivism prediction instruments (Chouldechova, 2017)](https://arxiv.org/abs/1703.00056)
 
 ### Documentation of models and systems
 

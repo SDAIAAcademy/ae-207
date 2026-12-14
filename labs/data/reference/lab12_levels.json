@@ -12,32 +12,32 @@
  "F03": {
   "level": "Restricted",
   "personal": true,
-  "reason": "the prompt carries the record and the letter: the level of its most sensitive part"
+  "reason": "the prompt carries the record and the letter"
  },
  "F04": {
   "level": "Restricted",
   "personal": true,
-  "reason": "a summary about a named applicant, with a health note"
+  "reason": "a summary about a named applicant"
  },
  "F05": {
   "level": "Restricted",
   "personal": true,
-  "reason": "the log repeats every prompt, so it holds what F03 holds"
+  "reason": "the log repeats every prompt"
  },
  "F06": {
   "level": "Restricted",
   "personal": true,
-  "reason": "never classified, so Restricted by default; the snippets hold names and IDs anyway"
+  "reason": "snippets with names and IDs"
  },
  "F07": {
   "level": "Restricted",
   "personal": true,
-  "reason": "income and household per applicant: about a person even without a name"
+  "reason": "income and household per applicant"
  },
  "F08": {
   "level": "Public",
   "personal": false,
-  "reason": "published counts with no small cell: nobody can be singled out"
+  "reason": "published counts with no small cell"
  },
  "F09": {
   "level": "Public",
@@ -47,6 +47,6 @@
  "F10": {
   "level": "Restricted",
   "personal": true,
-  "reason": "a copy of F02 takes the level of F02"
+  "reason": "a copy of the document store"
  }
 }

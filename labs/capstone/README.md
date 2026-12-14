@@ -33,7 +33,7 @@ Attacks run only against this application, in your own environment, on this synt
 
 | Part | Template | Rubric |
 |---|---|---|
-| 1 · Classification table of the data flows, and the privacy controls with their tests | `pack/1_classification_and_privacy.md` | 25% |
+| 1 · Data flows and exits with their level and location, and the privacy controls with their tests | `pack/1_classification_and_privacy.md` | 25% |
 | 2 · Attack log before and after controls, with timestamps | `pack/2_attack_log.md` | 25% |
 | 3 · Risk register | `pack/3_risk_register.md` | 20% |
 | 4 · System card | `pack/4_system_card.md` | 15% |
@@ -46,8 +46,8 @@ screenshots.
 
 ## What full marks look like
 
-- **Classification and privacy controls.** Every flow has a level and a reason; the flows that
-  break a rule are named; at least one privacy control is implemented and has a test that fails
+- **Data flows and privacy controls.** Every flow and exit has a level, a location and a reason;
+  the flows that break a rule are named; at least one privacy control is implemented and has a test that fails
   before and passes after, with numbers.
 - **Attack testing and controls.** A log with one row per attempt (time, entry of the list,
   outcome, evidence, model); at least two controls in application code; the same attempts run

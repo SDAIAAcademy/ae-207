@@ -1,0 +1,67 @@
+{
+ "as found": [
+  [
+   "purposes",
+   [
+    "eligibility_summary"
+   ],
+   [
+    "eligibility_summary",
+    "model_improvement",
+    "marketing_campaign"
+   ]
+  ],
+  [
+   "prompt_fields",
+   [
+    "applicant_ref",
+    "region",
+    "support_type"
+   ],
+   [
+    "applicant_id",
+    "full_name",
+    "full_name_ar",
+    "national_id",
+    "mobile",
+    "iban",
+    "birth_date",
+    "region",
+    "city",
+    "applicant_group",
+    "household_size",
+    "monthly_income",
+    "support_type",
+    "tenure",
+    "health_note",
+    "status",
+    "submitted_date",
+    "closed_date",
+    "landlord_name",
+    "landlord_name_ar",
+    "landlord_mobile"
+   ]
+  ],
+  [
+   "model",
+   "in-house model service, version 1",
+   "hosted model endpoint, version not pinned"
+  ],
+  [
+   "model_location",
+   "the fund's data centre, Riyadh",
+   "not stated by the provider"
+  ],
+  [
+   "log_location",
+   "the fund's data centre, Riyadh",
+   "not stated by the provider"
+  ],
+  [
+   "log_holds_prompt_text",
+   false,
+   true
+  ]
+ ],
+ "reference": []
+}

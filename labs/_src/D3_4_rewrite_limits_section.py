@@ -265,5 +265,5 @@ for m, t in plan:
 # 3. A translated sentence keeps the English order and its abstractions. Most applicants read the Arabic one, so it is the original and deserves its own check by an Arabic reader.
 # </details>
 #
-# **Carry forward.** The two statements and the briefing plan complete the pack: classification
+# **Carry forward.** The two statements and the briefing plan complete the pack: exit
 # table, tests, attack log, register, system card, statement of limits.

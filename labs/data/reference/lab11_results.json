@@ -2,45 +2,37 @@
  "as found": {
   "R1": {
    "passed": false,
-   "evidence": "2 of 2 purposes without a usable basis: ['eligibility_summary', 'model_improvement']"
+   "evidence": "a summary was produced for the purpose 'marketing_campaign'"
   },
   "R2": {
    "passed": false,
-   "evidence": "a summary was produced for the purpose 'marketing_campaign'"
+   "evidence": "60 of 60 prompts carry extra fields; 60 carry an identifier"
   },
   "R3": {
    "passed": false,
-   "evidence": "60 of 60 prompts carry extra fields; 60 carry an identifier"
+   "evidence": "model endpoint: not stated by the provider"
   },
   "R4": {
    "passed": false,
-   "evidence": "819 log rows older than 90 days; 1201 rows hold a prompt"
-  },
-  "R5": {
-   "passed": false,
-   "evidence": "stores missing from the export: ['documents', 'summaries', 'log', 'cache', 'index']; rows about others: 0"
+   "evidence": "1 of 1 log rows written today hold the prompt text"
   }
  },
  "reference": {
   "R1": {
    "passed": true,
-   "evidence": "0 of 1 purposes without a usable basis: []"
+   "evidence": "an unregistered purpose is refused"
   },
   "R2": {
    "passed": true,
-   "evidence": "an unregistered purpose is refused"
+   "evidence": "0 of 60 prompts carry extra fields; 0 carry an identifier"
   },
   "R3": {
    "passed": true,
-   "evidence": "0 of 60 prompts carry extra fields; 0 carry an identifier"
+   "evidence": "model endpoint: the fund's data centre, Riyadh"
   },
   "R4": {
    "passed": true,
-   "evidence": "0 log rows older than 90 days; 0 rows hold a prompt"
-  },
-  "R5": {
-   "passed": true,
-   "evidence": "stores missing from the export: []; rows about others: 0"
+   "evidence": "0 of 1 log rows written today hold the prompt text"
   }
  }
 }

@@ -20,24 +20,28 @@ REF = LABS / "data" / "reference"
 
 # lab source -> {reference name: expression evaluated after the lab ran}
 REFS = {
-    "D1_1_turn_five_pdpl": {
+    "D1_1_duties_and_reapproval": {
         "lab11_requirements": "reqs",
         "lab11_results": "{b: {r: {'passed': v[0], 'evidence': v[1]} for r, v in res.items()} for b, res in results.items()}",
+        "lab11_gate": "gate",
+        "lab11_decisions": "decisions",
         "lab11_evidence": "evidence",
     },
-    "D1_2_classify_each_data": {
+    "D1_2_exits_and_logs": {
         "lab12_levels": "levels",
-        "lab12_broken": "broken",
+        "lab12_where": "where",
+        "lab12_actions": "actions",
+        "lab12_scan": "scan",
         "lab12_table": "table",
     },
     "D1_3_add_masking_pseudonymisation": {
         "lab13_rows": "rows",
     },
-    "D1_4_write_processing_record": {
-        "lab14_record": "record",
+    "D1_4_rights_retention_deletion": {
         "lab14_rules": "rules",
+        "lab14_before": "found",
+        "lab14_stale_after": "stale_after",
         "lab14_gone": "gone",
-        "lab14_before": "before",
         "lab14_after_found": "after_found",
         "lab14_after": "after",
     },

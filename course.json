@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "ae-207",
   "code": "AE-207",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Responsible and Secure AI Engineering Practice",
     "ar": "الممارسة المسؤولة والآمنة في هندسة الذكاء الاصطناعي"
   },
   "tagline": "Turn data protection, security and responsible-AI duties into tests, controls and records on one language model application, and defend its release conditions",
-  "description": "Participants turn data protection, security and responsible-AI duties into engineering work on one application. For a fictional housing support fund that uses a language model to summarise applicant documents and an eligibility screening model, they convert Personal Data Protection Law (PDPL) obligations into testable requirements, classify every data flow, add masking, pseudonymisation and retention controls, test the assistant against prepared injection and leakage attacks, add basic controls, check the screening model for subgroup errors, record risks in a register using the national framework, and write a system card and a plain-language statement of limits for case officers and applicants. Full attack and hardening work is left to AE-308.",
+  "description": "Participants turn data protection, security and responsible-AI duties into engineering work on one application. For a fictional housing support fund that uses a language model to summarise applicant documents and an eligibility screening model, they turn the duties of an approved impact assessment into failing tests and a re-approval gate, pin every exit of personal data in the Kingdom, keep logs without personal data, mask identifiers before a hosted model, answer access and correction requests and prove deletions across every store, test the assistant against prepared injection and leakage attacks, add basic controls, score the risks with the national framework from test evidence, choose a fairness criterion for the screening model and correct for labels that exist only for approved cases, read model licences and provider terms, and write a system card and a plain-language statement of limits for case officers and applicants. Full attack and hardening work is left to AE-308.",
   "track": "ai-engineering",
   "level": 200,
   "badge": {
@@ -20,10 +20,10 @@
   "audience": "Practitioners. Graduates and early-career developers who have completed the FN courses or passed the placement test, and software engineers moving into AI work.",
   "prerequisites": [
     "FN-106 Responsible Data and AI Practice in the Kingdom",
+    "AE-201 Machine Learning Foundations and Model Evaluation",
     "AE-203 Building Applications on Language Models",
     "Has built, or can read, a small language model application with retrieval",
-    "Can name the four national data classification levels",
-    "Computes error rates from a confusion matrix, as taught in FN-105 or AE-201"
+    "Can name the four national data classification levels"
   ],
   "site": {
     "url": "https://sdaiaacademy.github.io/ae-207/",
@@ -32,15 +32,15 @@
   "outcomes": [
     {
       "id": "LO1",
-      "text": "Explain how PDPL principles, data classification levels and the AI Ethics Principles apply at each stage of a language model application, given the architecture diagram of the case assistant",
+      "text": "Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant",
       "level": "Awareness",
-      "evidence": "an annotated diagram scored against a rubric in the supervised check"
+      "evidence": "an annotated diagram and a re-approval decision for a proposed change, scored against a rubric in the supervised check"
     },
     {
       "id": "LO2",
-      "text": "Classify the data flows of an AI application and implement the minimisation, masking and retention controls that follow from the classification, given the assistant's document pipeline and synthetic applicant records",
+      "text": "Implement and test the personal data controls of an AI application: masking before a hosted model, endpoints pinned in the Kingdom, logs without personal data, access and correction requests, and retention and deletion that reach every store, given the assistant's pipeline and synthetic applicant records",
       "level": "Applied",
-      "evidence": "a classification table, code changes and tests showing that personal fields never reach the model or the logs"
+      "evidence": "an exit table, code changes and tests showing that identifiers never reach the model or the logs and that a request reaches every store"
     },
     {
       "id": "LO3",
@@ -56,7 +56,7 @@
     },
     {
       "id": "LO5",
-      "text": "Analyse risks including subgroup errors of the screening model and third-party model terms, and record each in a risk register with likelihood, impact, treatment and owner, given screening predictions with region and applicant-group fields and the published terms of two candidate models",
+      "text": "Analyse the risks of an AI application, including a fairness criterion for the screening model, selection bias from labels that exist only for approved cases, and the licence and provider terms of candidate models, and record each in a risk register with likelihood, impact, treatment and owner, given screening predictions with group fields and the terms of two candidate models",
       "level": "Applied",
       "evidence": "a risk register that follows the phases of the national risk framework"
     },
@@ -85,92 +85,96 @@
     {
       "id": "day1",
       "kind": "day",
-      "title": "Data duties in a build",
+      "title": "Data duties in code",
       "deck": "slides/day1.html",
       "sessions": [
         {
-          "title": "From law to engineering requirements",
+          "title": "Duties as tests, and when to re-approve",
           "outcomes": [
-            "Locate where the PDPL, the classification levels and the ethics principles apply in an assistant's architecture",
-            "Write a requirement with a measure for each of five PDPL obligations",
-            "Run tests that fail on the build as found and pass on a reference build"
+            "Turn duties from an approved impact assessment into requirements with a measure and tests that fail on the build as found",
+            "Compare a build with its approved scope in code and list every difference",
+            "Decide which changes of purpose, data, location or model need re-approval before they ship"
           ],
           "lo": [
             "LO1"
           ],
           "lab": {
             "id": "1.1",
-            "title": "Five obligations, five tests",
-            "summary": "Turn five PDPL obligations into testable requirements for the assistant: lawful basis, purpose, minimisation, retention and access requests.",
+            "title": "Duties as tests, and a re-approval gate",
+            "summary": "Turn four duties of the approved impact assessment into tests, write the gate that compares the build with the approved scope, and decide which of five changes need re-approval.",
             "minutes": 25,
-            "href": "D1_1_turn_five_pdpl.ipynb",
+            "href": "D1_1_duties_and_reapproval.ipynb",
             "steps": [
               {
-                "text": "Read the pipeline and the five obligations",
+                "text": "Read the approved scope and run one summary",
                 "minutes": 4
               },
               {
-                "text": "Write five requirements, each with a measure",
-                "minutes": 6
+                "text": "Write four requirements, each with a measure",
+                "minutes": 5
               },
               {
-                "text": "Implement the five tests",
-                "minutes": 9
+                "text": "Implement the four tests",
+                "minutes": 8
               },
               {
-                "text": "Run them on the as-built and the reference build",
-                "minutes": 3
+                "text": "Write the gate that lists what changed since approval",
+                "minutes": 5
               },
               {
-                "text": "Record the failing evidence per requirement",
+                "text": "Decide which of five changes need re-approval",
                 "minutes": 3
               }
             ],
-            "stretch": "Add a sixth requirement and test: an applicant is told that a language model drafted the summary"
+            "stretch": "Add a fifth test: the applicant notice says that a language model drafts the summary"
           },
-          "summary": "An obligation becomes work when it is a requirement with a measure and a failing test"
+          "summary": "A duty becomes a requirement with a failing test; some changes reopen the assessment"
         },
         {
-          "title": "Classify before you build",
+          "title": "Exits: hosting, transfer and logs",
           "outcomes": [
-            "Classify each data flow of an application with the four national levels and a reason",
-            "Write the rule that decides which flows may reach a hosted model",
-            "Find the flows in a build that break the rule"
+            "List every exit that carries personal data, the error tracker and the backup included",
+            "Pin endpoints to approved locations in the Kingdom and treat an unstated location as a transfer",
+            "Write a log that keeps references and not contents, and prove it with a scan"
           ],
           "lo": [
             "LO2"
           ],
           "lab": {
             "id": "1.2",
-            "title": "Classify ten data flows",
-            "summary": "Classify each data flow of the assistant with the national levels and decide which may reach a hosted model.",
+            "title": "Every exit pinned, every log clean",
+            "summary": "List the exits of the assistant, check where each one is, decide the action for each, and make the log keep references instead of prompts.",
             "minutes": 25,
-            "href": "D1_2_classify_each_data.ipynb",
+            "href": "D1_2_exits_and_logs.ipynb",
             "steps": [
               {
-                "text": "Read the ten flows and the level rules",
+                "text": "Read the exits and the fund's location rule",
+                "minutes": 3
+              },
+              {
+                "text": "Give each exit a location status",
+                "minutes": 5
+              },
+              {
+                "text": "Decide an action for each exit that carries personal data",
+                "minutes": 5
+              },
+              {
+                "text": "Write the log row that keeps references, not contents",
+                "minutes": 5
+              },
+              {
+                "text": "Scan the log for identifiers, before and after",
                 "minutes": 4
               },
               {
-                "text": "Assign a level and a reason to each flow",
-                "minutes": 8
-              },
-              {
-                "text": "Write the hosted-model rule as a function",
-                "minutes": 6
-              },
-              {
-                "text": "Apply it and find the flows that break it",
-                "minutes": 4
-              },
-              {
-                "text": "Record the decisions in the classification table",
+                "text": "Record the exit table for the pack",
                 "minutes": 3
               }
             ],
-            "stretch": "Classify the flow that joins two Public tables into one table about named households"
+            "stretch": "Make the error tracker drop the request body, and prove it with a forced exception"
           },
-          "summary": "Classify each data flow, and write the hosted-model rule as code a test can enforce"
+          "summary": "Every exit of personal data is pinned in the Kingdom, and the log keeps references"
         },
         {
           "title": "Minimise, mask and pseudonymise",
@@ -212,52 +216,52 @@
             ],
             "stretch": "Mask the landlord's name and mobile, a third party who never applied"
           },
-          "summary": "Mask inside the pipeline, and measure both the leaks stopped and the answer quality lost"
+          "summary": "Mask before any external API, and measure the leaks stopped and the quality lost"
         },
         {
-          "title": "Records, retention and deletion",
+          "title": "Rights requests, retention and deletion",
           "outcomes": [
-            "Write the record of processing for an AI application with its minimum contents",
-            "Implement a retention rule per store, with the event that starts each period",
-            "Prove with a test that a deletion reaches logs, caches and indexes"
+            "Find every row about a person in every store, by content",
+            "Answer an access request and apply a correction to every copy built from the wrong value",
+            "Implement a retention rule per store and prove a deletion with a search that finds nothing"
           ],
           "lo": [
             "LO2"
           ],
           "lab": {
             "id": "1.4",
-            "title": "Processing record and deletion test",
-            "summary": "Write the processing record for the assistant and implement a retention rule with a deletion test.",
+            "title": "Rights requests, retention and deletion",
+            "summary": "Answer an access request from every store, correct a value in every derived copy, purge by retention rule, and prove a deletion.",
             "minutes": 25,
-            "href": "D1_4_write_processing_record.ipynb",
+            "href": "D1_4_rights_retention_deletion.ipynb",
             "steps": [
               {
-                "text": "Fill the eight minimum contents of the record",
-                "minutes": 7
-              },
-              {
-                "text": "Write the retention rule per store",
-                "minutes": 4
-              },
-              {
-                "text": "Implement the purge and count what goes",
+                "text": "Find every row about one applicant, by content",
                 "minutes": 5
               },
               {
-                "text": "Write the deletion test for one applicant",
+                "text": "Answer an access request from every store",
+                "minutes": 4
+              },
+              {
+                "text": "Correct a value and every copy built from it",
                 "minutes": 5
               },
               {
-                "text": "Fix the erase so every copy passes",
-                "minutes": 4
+                "text": "Purge each store by its retention rule",
+                "minutes": 5
+              },
+              {
+                "text": "Erase, then prove that nothing is left",
+                "minutes": 6
               }
             ],
             "stretch": "Add the hosted provider as a store and say what replaces a deletion test there"
           },
-          "summary": "A record says what the build does with personal data; a deletion test proves it in every copy"
+          "summary": "One search serves access, correction and erasure, and proves a deletion"
         }
       ],
-      "subtitle": "Requirements with tests, classified flows, masking with a measured cost, and deletion that reaches every copy"
+      "subtitle": "Duties as failing tests, a re-approval gate, every exit pinned, masking with a measured cost, and rights requests that reach every store"
     },
     {
       "id": "day2",
@@ -622,13 +626,13 @@
     }
   ],
   "capstone": {
-    "summary": "A responsible-use and security pack for an application the participant built, for example in AE-203, or a supplied one: a classification table, privacy controls with tests, an attack log before and after controls, a risk register and a system card, submitted as a public repository and followed by a five-minute stakeholder briefing and five minutes of questions",
-    "submission": "A public GitHub repository holding the pack for an application the participant built or for the supplied one: a classification table of its data flows, privacy controls with their tests, an attack log before and after controls with timestamps, a risk register and a system card with a plain-language statement of limits, with a README that links each part and the commit history kept. Then a five-minute stakeholder briefing and five minutes of questions, in which the assessor asks the participant to justify one control and one accepted risk.",
+    "summary": "A responsible-use and security pack for an application the participant built, for example in AE-203, or a supplied one: a table of data flows and exits, privacy controls with tests, an attack log before and after controls, a risk register and a system card, submitted as a public repository and followed by a five-minute stakeholder briefing and five minutes of questions",
+    "submission": "A public GitHub repository holding the pack for an application the participant built or for the supplied one: a table of its data flows and exits with their level and location, privacy controls with their tests, an attack log before and after controls with timestamps, a risk register and a system card with a plain-language statement of limits, with a README that links each part and the commit history kept. Then a five-minute stakeholder briefing and five minutes of questions, in which the assessor asks the participant to justify one control and one accepted risk.",
     "talk_minutes": 5,
     "qa_minutes": 5,
     "rubric": [
       {
-        "criterion": "Classification and privacy controls",
+        "criterion": "Data flows and privacy controls",
         "weight": 25
       },
       {
@@ -818,6 +822,23 @@
         {
           "title": "OpenRouter models list",
           "url": "https://openrouter.ai/models"
+        }
+      ]
+    },
+    {
+      "group": "Fairness criteria",
+      "items": [
+        {
+          "title": "Equality of Opportunity in Supervised Learning (Hardt, Price and Srebro, 2016)",
+          "url": "https://arxiv.org/abs/1610.02413"
+        },
+        {
+          "title": "Inherent Trade-Offs in the Fair Determination of Risk Scores (Kleinberg, Mullainathan and Raghavan, 2016)",
+          "url": "https://arxiv.org/abs/1609.05807"
+        },
+        {
+          "title": "Fair prediction with disparate impact: a study of bias in recidivism prediction instruments (Chouldechova, 2017)",
+          "url": "https://arxiv.org/abs/1703.00056"
         }
       ]
     },

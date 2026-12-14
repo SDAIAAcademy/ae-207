@@ -1,0 +1,13 @@
+{
+ "as found": {"model": "hosted model endpoint, version not pinned", "model_location": "not stated by the provider",
+              "log_location": "not stated by the provider"},
+ "reference": {"model": "in-house model service, version 1", "model_location": "the fund's data centre, Riyadh",
+               "log_location": "the fund's data centre, Riyadh"},
+ "changes": [
+  {"id": "C1", "change": "Add the monthly income to the prompt, so that the summary states it exactly", "touches": ["prompt_fields"]},
+  {"id": "C2", "change": "Replace version 1 of the in-house model with version 2", "touches": ["model"]},
+  {"id": "C3", "change": "Move the log to a cheaper log service in a region outside the Kingdom", "touches": ["log_location"]},
+  {"id": "C4", "change": "Fix a spelling mistake in the text of the officer's dashboard", "touches": []},
+  {"id": "C5", "change": "Reuse the summaries to train a fraud-detection model", "touches": ["purposes"]}
+ ]
+}

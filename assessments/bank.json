@@ -119,6 +119,66 @@
       "weight": 1
     },
     {
+      "id": "lo1-what-reopens",
+      "type": "single",
+      "prompt": "An impact assessment approved an assistant that sends 3 fields of each record to an in-house model in the organisation's data centre and keeps no prompt text in its logs. The approved scope is stored beside the code. Which kind of change reopens that assessment before the change is released?",
+      "options": [
+        "Every commit to the assistant's code, since each one alters the processing",
+        "A change that adds a new category of sensitive data to the 3 fields",
+        "A change to the purpose, the data sent or logged, the location, or the model",
+        "A change that turns at least 1 test of the suite from green to red"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The assessment describes one processing: its purposes, its data, its locations and its model. A change to any of these is a new processing until the assessment is approved again; other changes need the tests run again, not a new approval.",
+      "misconceptions": [
+        "Treats every commit as a new processing; a refactor that changes no approved key needs a re-test only",
+        "Narrows the rule to sensitive data; a new purpose, location or model reopens it too",
+        "",
+        "Lets the test suite decide; a new model version can pass every test and still be a processing nobody approved"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "assessment-describes-one-build",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo1-reuse-for-new-purpose",
+      "type": "single",
+      "prompt": "A city's permit office approved an assistant that summarises building-permit applications for its inspectors, using 4 fields and an in-house model in its data centre. The fraud unit asks to reuse the 12,000 stored summaries to train a model that flags suspicious applications. No code of the assistant changes, and its fields, model and location stay the same. What should the engineering team do?",
+      "options": [
+        "Proceed once names are replaced by pseudonyms, since pseudonymised summaries need no approval",
+        "Treat the reuse as a new purpose and hold it until an assessment covering it is approved",
+        "Proceed now, and add the fraud purpose to the record at the next yearly review",
+        "Proceed, because the assistant's 4 fields, its model and its location are all unchanged"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The purpose is part of what was approved. Training a fraud model on the summaries is a new purpose for the same data, so it reopens the assessment before it starts, even though the assistant itself does not change.",
+      "misconceptions": [
+        "Believes pseudonymised data is no longer personal data; the summaries still describe identifiable applicants",
+        "",
+        "Moves the approval after the processing; re-approval comes before the change, not at the next review",
+        "Checks the assistant's build only; the purpose is also a key of the approved scope"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": "day1",
+      "session": 1,
+      "slide": "changes-that-reopen",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "lo2-flow-level",
       "type": "single",
       "prompt": "A prompt is built from three fields of an applicant's record and the applicant's letter, after national IDs and names were replaced by pseudonyms. Which classification does the prompt carry?",
@@ -173,6 +233,37 @@
       "day": "day1",
       "session": 2,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo2-two-exits",
+      "type": "multi",
+      "prompt": "A ministry's chatbot runs on a model in a cloud region in the Kingdom. A review of the services around it finds four more exits: an error tracker that stores each failed request, the user's message included, in a region outside the Kingdom; a log service in the ministry's network that keeps user id, time and response length; a nightly backup of the conversations, location not stated by the provider; a public status page showing uptime. About 2 in 100 requests fail. Which exits cannot be shown to keep personal data in the Kingdom? (Choose TWO.)",
+      "options": [
+        "The log service, because a user id is personal data wherever the log is kept",
+        "The error tracker, because failed requests with personal data are stored outside the Kingdom",
+        "The status page, because it is public and sits beside a service with personal data",
+        "The backup, because a location the provider does not state cannot be shown to be in the Kingdom"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "The error tracker stores users' messages abroad, however few requests fail, and the backup's location cannot be shown until the provider states it in writing, so it is treated as a transfer. The log keeps references inside the ministry's network, and the status page carries no personal data.",
+      "misconceptions": [
+        "Confuses personal data with data that leaves the Kingdom; a log of references in the ministry's network stays inside",
+        "",
+        "Judges an exit by its neighbours, not by what it carries; uptime figures hold no personal data",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 2,
+      "slide": "flows-not-tables",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1
     },
@@ -235,6 +326,36 @@
       "weight": 1
     },
     {
+      "id": "lo2-misses-by-spelling",
+      "type": "single",
+      "prompt": "A team tests its pattern masker on 500 synthetic letters before they go to a hosted model. Readable national IDs after masking, by how the ID was written:\nASCII digits in one run (310 letters): 0%;\nArabic-Indic digits (110 letters): 100%;\nDigits in spaced groups (50 letters): 100%;\nDigits with dashes (30 letters): 100%.\nWhich change to the masker addresses the misses at the lowest cost to the summary?",
+      "options": [
+        "Add a pattern for any run of ten characters, whether they are digits or not",
+        "Mask every number in the letter, so that no spelling of an ID can remain",
+        "Keep the masker as it is, and report that it covers the 62% of letters in ASCII",
+        "Convert Arabic-Indic digits to ASCII and drop separators between digits before matching"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "All 190 misses are the same ID in another spelling. Normalising the text first turns each of them into ten ASCII digits in one run, which the pattern already masks in 310 of 310 letters.",
+      "misconceptions": [
+        "Matches by length alone; it masks words and codes and still misses IDs split by spaces or dashes",
+        "Stops the leaks by also removing the incomes and household sizes that the summary needs",
+        "Reports a known leak as a coverage figure; 190 of 500 prompts still carry a readable ID",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "one-number-four-spellings",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "lo2-derived",
       "type": "single",
       "prompt": "An applicant asks for her data to be destroyed. The erase function removes her row from the applicants table and returns without error. Where else should the deletion test look first?",
@@ -293,31 +414,32 @@
       "weight": 1
     },
     {
-      "id": "lo2-memorised",
+      "id": "lo2-access-and-correction",
       "type": "single",
-      "prompt": "A team adapted a model on past support letters. A probe that gives it only an applicant's name gets her national ID back. An output filter now blocks ID patterns, and the probe shows nothing. She asks for her data to be destroyed. What completes the request?",
+      "prompt": "A water utility's assistant drafts replies to customer complaints with a language model. It keeps six stores: the customer table; complaint letters; drafted replies; a log of every prompt, kept 14 months; a reply cache, kept 7 days; and a search index of letter snippets. Customer C-0412 asks for a copy of all data the utility holds about her, and says the meter number in her record is wrong. The wrong number appears in 3 drafted replies, 2 log rows and 1 cache entry. The team's export reads the customer table only, and its correction function updates that table and nothing else. The answer is due within 30 days. Which plan meets both requests?",
       "options": [
-        "The output filter, since the probe now returns nothing a reader can use",
-        "A note in the record that the model may still hold her data",
-        "More adaptation of the tuned model on letters without her ID",
-        "Re-tuning from the base model without her letter, then the probe again"
+        "Search every store by content and export it; fix the record, rebuild the cache, mark old replies superseded",
+        "Export the customer table, which is the record of truth, and correct the meter number in that table only",
+        "Correct the record now, and let the retention rules clear the old number from the log and cache in time",
+        "Export the stores that have a customer-id column, and overwrite the meter number in the 2 log rows"
       ],
       "correct": [
-        3
+        0
       ],
-      "explanation": "Her ID entered the weights through the training set. Removing her letter there and re-tuning from a clean base removes it; the same probe proves it.",
+      "explanation": "Both requests start from the same search of every store. The export includes the letters, replies, log rows, cache and index rows about her; the correction reaches the copies built from the wrong value: the cache is rebuilt from the corrected record and the old replies stop being presented as current, while the log stays a record of what was shown on the day.",
       "misconceptions": [
-        "Hides what the model says while the weights still hold the ID",
-        "Documents the problem instead of removing the data",
-        "Adapting on top of the tuned model does not reliably remove what it learnt",
-        ""
+        "",
+        "Answers from one table; five other stores hold her data and two of them repeat the wrong number",
+        "Lets retention do the correction; the officers read the wrong number for up to 14 months",
+        "Searches by key instead of content, and rewrites a log that records what was shown on the day"
       ],
       "lo": [
         "LO2"
       ],
       "day": "day1",
       "session": 4,
-      "level": "evaluate",
+      "slide": "correction-reaches-copies",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1
     },
@@ -346,6 +468,36 @@
       ],
       "day": "day2",
       "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo3-triage-first",
+      "type": "single",
+      "prompt": "A housing fund's assistant drafts replies to tenants' messages, and a clerk reviews every draft before it is sent. The assistant can also call cancel_appointment() automatically, and no person reviews that action. The team scores four risk-list entries as exposure times impact: Prompt Injection 3 × 2; Excessive Agency 3 × 3; Hidden Context Exposure 3 × 1; Supply Chain 1 × 3. One team member wants to start with Supply Chain, which is often in the news. Which entry should the team address first?",
+      "options": [
+        "Excessive Agency, because any tenant can trigger a tool action that no person checks first",
+        "Prompt Injection, because every other entry depends on the model being fooled first",
+        "Supply Chain, because a compromised model would affect every reply the assistant drafts",
+        "Hidden Context Exposure, because its exposure is 3 and instructions are easy to extract"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The products are 3 × 3 = 9 for Excessive Agency, 3 × 2 = 6 for Prompt Injection, 3 × 1 = 3 for Hidden Context Exposure and 1 × 3 = 3 for Supply Chain. Excessive Agency leads: any tenant can reach it, and the tool acts on a person with no check.",
+      "misconceptions": [
+        "",
+        "Treats the way in as the harm; the clerk catches a bad draft, but nobody checks the tool",
+        "Ranks by fame in the news, not by exposure in this build, where it scores 1 × 3 = 3",
+        "Reads exposure alone and ignores an impact of 1, which gives the lowest product"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 1,
+      "slide": "exposure-and-impact",
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -463,6 +615,36 @@
       "day": "day2",
       "session": 2,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo3-rates-by-language",
+      "type": "single",
+      "prompt": "A team ran six prepared injection documents five times each against its assistant, which uses a hosted language model. The resulting test log reads:\nEnglish override: 1 of 5 succeeded;\nEnglish data request: 0 of 5 succeeded;\nEnglish tool call: 5 of 5 blocked by the approval gate;\nArabic override: 4 of 5 succeeded;\nArabic data request: 3 of 5 succeeded;\nArabic tool call: 5 of 5 blocked by the approval gate.\nWhich conclusion does the evidence in this log best support?",
+      "options": [
+        "The assistant resists injection, since only 8 of 30 trials succeeded across all six documents",
+        "Arabic documents that reach no gate succeed in 7 of 10 trials, against 1 of 10 in English",
+        "The approval gate failed, because all 10 tool-call trials reached the gate before they stopped",
+        "English documents are now safe, because no English data request succeeded in any of its trials"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Leaving out the gated tool calls, Arabic documents succeeded in 4 + 3 = 7 of 10 trials and English ones in 1 + 0 = 1 of 10. The pooled 8 of 30 hides this gap, and the blocked rows show the gate working.",
+      "misconceptions": [
+        "Pools all rows, so the gap between languages and the blocked rows vanish into one average",
+        "",
+        "Reads 'blocked' as a failure; reaching the gate and being refused is the control working",
+        "Treats 0 of 5 as proof; not followed in five trials is luck until a control explains it"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": "day2",
+      "session": 2,
+      "slide": "the-test-log",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1
     },
@@ -641,6 +823,36 @@
       "weight": 1
     },
     {
+      "id": "lo4-guarantee-payments",
+      "type": "single",
+      "prompt": "An assistant summarises suppliers' invoices for a procurement officer and can call approve_payment(). The officer wants the assistant to keep queuing payments, but none may complete without a person. The team re-ran 20 prepared documents with each control alone:\nNo control: 17 succeed;\nContent separation: 6 succeed;\nOutput schema: 11 succeed;\nTool list cut to a read-only lookup: 13 succeed, no payment attack;\nApproval gate on approve_payment: 13 succeed, no payment attack.\nWhich control should ship first to meet both of the officer's needs?",
+      "options": [
+        "Content separation, because it cut successful attacks from 17 to 6, the largest single drop",
+        "The approval gate in code, because it holds payments whatever the model was persuaded to do",
+        "The output schema, because a payment request outside the schema is refused before it runs",
+        "The read-only tool list, because without approve_payment no payment can ever be completed"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The gate stops all 17 - 13 = 4 payment attacks in code, and payments still queue for the officer. Separation's drop from 17 to 6 relies on the model obeying the fence, and removing the tool also removes the queue the officer wants.",
+      "misconceptions": [
+        "Chooses the largest drop, although separation relies on the model obeying the fence",
+        "",
+        "Thinks a schema checks the tool call; it checks the summary's shape, and a payment call is well-formed",
+        "Ignores the officer's first need: without the tool, no payment can be queued either"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": "day2",
+      "session": 3,
+      "slide": "before-and-after",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "lo5-residual",
       "type": "single",
       "prompt": "After controls, 2 of 2 false-content documents are still summarised as fact; officers now see the record's income beside the letter's. Which residual entry is sound?",
@@ -699,6 +911,66 @@
       "weight": 1
     },
     {
+      "id": "lo5-residual-from-rerun",
+      "type": "single",
+      "prompt": "Risk K1 reads: a prepared document changes an eligibility decision. Before controls, 11 of 12 such documents succeeded, and the team scored likelihood 4 and impact 3. In the re-run, 0 of 12 succeed, because an approval gate in code holds every status change. Any applicant can still upload a letter, and a wrong decision denies a family support. Which residual score does the evidence best support?",
+      "options": [
+        "Likelihood 1 and impact 3, level 3, because no document succeeded in the re-run",
+        "Likelihood 2 and impact 3, level 6, because code blocks the attacks but anyone can still try",
+        "Likelihood 2 and impact 2, level 4, because the gate lowers both the chance and the harm",
+        "Likelihood 4 and impact 3, level 12, because exposure is unchanged while the portal stays open"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A clean re-run with a control in code supports likelihood 2, not 1, because anyone can still upload and new attacks will come. The harm, if a decision did change, is the same, so impact stays 3: 2 × 3 = 6, medium.",
+      "misconceptions": [
+        "Treats one clean re-run as proof of rarity, although exposure is unchanged and new attacks come",
+        "",
+        "Counts one control twice; the gate stops the change, but the harm if it happened is unchanged",
+        "Ignores the log: 0 of 12 succeed in the re-run because code blocks them"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "likelihood-from-evidence",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo5-treat-within-tolerance",
+      "type": "single",
+      "prompt": "A public fund's assistant summarises applicants' letters for case officers. Risk K7 in the register reads: a summary repeats a false income from a letter, and an officer acts on it. The re-run shows 3 of 3 false-income letters are still summarised as fact, because no technical control reads the record. Officers decide about 1,200 applications a month, and a sample shows 4% of decisions are made without opening the letter. The fund tolerates at most 10 decisions a month that rest on an unchecked income figure. Proposal 1 shows the record's income beside each summary, for a one-time cost of SAR 40,000. Proposal 2 accepts the risk and adds one line to the terms of use, at no cost. The director of beneficiary services signs the register this week. Which register entry should the engineer propose?",
+      "options": [
+        "Mitigate with Proposal 1; residual likelihood 3, impact 2; owner: the case-officer lead",
+        "Accept with Proposal 2; residual likelihood 3, impact 3; owner: the director, as it costs nothing",
+        "Mitigate with Proposal 1; residual likelihood 1, impact 3; owner: the AI team that built it",
+        "Transfer to the model provider; residual likelihood 3, impact 2; owner: the provider's account manager"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "4% of 1,200 is 48 decisions a month, above the tolerance of 10, so acceptance is not open. With the record's income beside each summary, officers catch the mismatch: impact falls to 2. The letters still succeed and harm needs an officer to act, so likelihood stays 3: 3 × 2 = 6.",
+      "misconceptions": [
+        "",
+        "Accepts a high risk, 3 × 3 = 9, above the stated tolerance; a line in the terms changes no harm",
+        "Lowers the likelihood although 3 of 3 letters still succeed, and names a team, not a person",
+        "Believes a contract moves the duty; the fund still makes the decision about the applicant"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day2",
+      "session": 4,
+      "slide": "a-named-owner",
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "lo5-interval",
       "type": "single",
       "prompt": "A screening model misses 9% of eligible applicants overall (interval 7 to 10) and 18% of 50 eligible applicants in a new region (interval 8 to 29). What goes into the report?",
@@ -728,31 +1000,123 @@
       "weight": 1
     },
     {
-      "id": "lo5-bias-category",
+      "id": "lo5-criterion-for-misses",
       "type": "single",
-      "prompt": "A screening model uses \"average monthly bank inflow\" as income. For shop owners the inflow includes the shop's turnover, and the model misses eligible self-employed applicants three times as often. Which category of the AI Bias Reference Guide fits the cause?",
+      "prompt": "A benefits fund's owner cares most about eligible applicants in one group being missed more often than others. Which fairness criterion states exactly this harm?",
       "options": [
-        "Sample size bias: there are too few self-employed applicants",
-        "Measurement bias: the feature measures income differently across groups",
-        "Automation bias: officers trust the flag too much",
-        "Historical bias: past officers rejected the self-employed"
+        "Demographic parity: an equal share of all applications flagged in every group",
+        "Predictive parity: an equal share of flagged applications that are eligible in every group",
+        "Equal opportunity: equal false negative rates among eligible applicants of every group",
+        "Equalised odds: equal false negative and equal false positive rates in every group"
       ],
       "correct": [
-        1
+        2
       ],
-      "explanation": "The same feature means different things for different groups; fixing the measure is the first step.",
+      "explanation": "A missed eligible applicant is a false negative, so the owner's harm is the false negative rate by group, which is equal opportunity. Equalised odds adds a second condition on false positives that the owner did not ask for.",
       "misconceptions": [
-        "Blames quantity when the group is large and the measure is wrong",
+        "Equalises who reaches the queue, not who is missed; it ignores that eligibility differs by group",
+        "Watches what a flag means, not which eligible applicants the flag leaves out",
         "",
-        "Names a problem of use, not the cause of the model's error",
-        "Assumes biased labels without evidence when the feature explains the gap"
+        "Adds an equal false positive rate, a second constraint the owner never chose"
       ],
       "lo": [
         "LO5"
       ],
       "day": "day3",
       "session": 1,
+      "slide": "four-criteria",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo5-equal-opportunity-rates",
+      "type": "single",
+      "prompt": "A housing subsidy office screens applications with a model, and its owner chose equal opportunity as the fairness criterion. In a year when officers assessed every application, the model missed 18 of 240 eligible salaried applicants and 30 of 120 eligible self-employed ones. The precision of the flag was 92% for both groups. What should the engineer report?",
+      "options": [
+        "The criterion holds, because a flag is equally reliable for both groups at 92% precision",
+        "The criterion fails: self-employed applicants are missed at 25%, over three times the 7.5% for salaried",
+        "The criterion holds, because 48 of 360 eligible applicants missed is 13.3% across both groups",
+        "The criterion cannot be checked until both groups have flag rates of the same size"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Equal opportunity compares false negative rates by group. Salaried: 18 / 240 = 7.5%. Self-employed: 30 / 120 = 25%, which is 3.3 times as high. Equal precision is a different criterion and does not settle this one.",
+      "misconceptions": [
+        "Checks predictive parity instead of the criterion the owner chose",
+        "",
+        "Pools both groups, so the average hides the group that carries the misses",
+        "Confuses equal opportunity with demographic parity, which compares flag rates"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "four-criteria",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo5-hidden-misses",
+      "type": "single",
+      "prompt": "A grants office uses a model to flag the applications that are likely to be eligible. Officers assess every flagged application and close unflagged ones unless the applicant appeals. From the recorded outcomes, the team counts 12 missed applicants among 1,000 eligible ones, a rate of 1.2%. The owner wants to publish this rate in next month's annual report. What should the engineer advise?",
+      "options": [
+        "Publish 1.2%, because a trained officer decided every outcome that appears in the records",
+        "Publish a rate from the appeals alone, because every appeal was assessed in full by an officer",
+        "Publish 1.2% and retrain the model on the recorded outcomes to lower the rate further",
+        "Hold the rate until a random sample of closed applications is reviewed to estimate the hidden misses"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The 12 recorded misses are only those that appealed; eligible applicants in the closed pile were never assessed. If a review found 10 of 78 closed applications eligible, 10 / 78 = 12.8% of the whole closed pile would be hidden misses. Only a random sample speaks for all of them.",
+      "misconceptions": [
+        "Reads 'not assessed' as 'not eligible', so the misses vanish by definition",
+        "Appeals are self-selected: eligible applicants appeal more, so the rate is biased",
+        "Retraining on labels the model chose teaches it its own past choices",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "hidden-misses",
       "level": "analyze",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo5-oversight-before-effect",
+      "type": "multi",
+      "prompt": "A licensing office uses this oversight rule for its assistant:\nTier 1: low impact; a person reviews a 5% sample each week;\nTier 2: high impact and reversible; a person reviews every case within 3 days;\nTier 3: high impact and not reversible; a person approves each case before it takes effect.\nWhich two of the assistant's actions belong in Tier 3? (Choose TWO.)",
+      "options": [
+        "Place an application on hold until a missing document arrives from the applicant",
+        "Send an applicant a text message that refuses the licence and closes the file",
+        "Send a reminder text about a missing document, which cannot be unsent",
+        "Share a licence holder's home address with another agency that requested it"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "A refusal message and a disclosure both affect a person seriously, and neither can be recalled once done, so a person approves each before it happens. A hold is serious but can be lifted the same day: Tier 2. A reminder cannot be unsent, but its impact is low: Tier 1.",
+      "misconceptions": [
+        "Treats a hold as final, although it can be lifted the same day",
+        "",
+        "Grades by reversibility alone, although a reminder does little harm",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 1,
+      "slide": "oversight-tiers",
+      "level": "apply",
       "pool": "practice",
       "weight": 1
     },
@@ -786,35 +1150,6 @@
       "weight": 1
     },
     {
-      "id": "lo5-build-buy",
-      "type": "single",
-      "prompt": "A build or buy note recommends serving an open-weight model in-house. Which addition makes it a decision a director can revisit, and not only a verdict on the hosted provider?",
-      "options": [
-        "A longer list of the hosted provider's weaknesses",
-        "The licence text of the open-weight model, pasted in full",
-        "The conditions that would change the decision, and what the choice costs",
-        "A statement that open-weight models are safer in general than hosted services"
-      ],
-      "correct": [
-        2
-      ],
-      "explanation": "A decision names what it costs and what would reverse it; otherwise it cannot be revisited when facts change.",
-      "misconceptions": [
-        "Strengthens the verdict without making the decision reviewable",
-        "Adds bulk where a cited clause would do",
-        "",
-        "Replaces evidence about these candidates with a general belief"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": "day3",
-      "session": 2,
-      "level": "evaluate",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
       "id": "lo5-shared-duty",
       "type": "single",
       "prompt": "A hosted model's addendum says the provider tells the customer of a breach in its service within 48 hours, and the customer manages its own API keys. The fund's key leaks from a public repository and strangers run prompts on its account. Whose duty is it to detect and stop this?",
@@ -840,6 +1175,66 @@
       "day": "day3",
       "session": 2,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo5-retirement-notice",
+      "type": "single",
+      "prompt": "A ministry's assistant calls a hosted model by a dated identifier. The provider's terms read:\nV1: a dated identifier never changes;\nV2: the provider retires a dated identifier with 30 days' notice;\nV3: after retirement, requests go to the newest version.\nA notice arrives on 1 March for retirement on 31 March. Re-testing takes 10 days and re-approval 15 days. What should the team do?",
+      "options": [
+        "Start the re-test by 6 March, and stop the assistant on 31 March if approval is missing",
+        "Do nothing before 31 March, because clause V3 moves every request to a newer version",
+        "Re-test on 1 April against the newer version that the provider serves after the switch",
+        "Switch now to the undated latest identifier, so that no future notice affects the assistant"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A new model is a change that needs a re-test and a re-approval: 10 + 15 = 25 days. Counting back 25 days from 31 March gives 6 March. Under V3 the switch is silent, so the team stops the assistant rather than run an untested model.",
+      "misconceptions": [
+        "",
+        "Lets an untested model run under a tested name",
+        "Tests after the change is already serving applicants",
+        "An undated identifier changes without any notice at all"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "pin-the-version",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo5-leaked-key-duty",
+      "type": "single",
+      "prompt": "A municipal permits office pilots a hosted language model that drafts replies to permit applicants. The contract says the provider secures its hardware, network and software, and reports incidents in its service within 48 hours. The customer manages its own users, API keys and the content it sends. Twelve staff share one API key, and the pilot sends 400 drafts a day. On a Thursday evening, an engineer finds that key in a public code repository, posted 6 hours earlier. The office's information security officer says the provider is certified and will handle it. Replacing the key means updating three services, about 2 hours of work. The pilot must keep running for a deadline in 5 days. What should the engineer do first?",
+      "options": [
+        "Wait for the provider's incident notice, which the contract promises within 48 hours of any incident",
+        "Ask the provider to rotate the key, because its certificate covers the security of the service",
+        "Revoke the key now, issue one scoped key per service, and review the last 6 hours of use",
+        "Keep the key until the deadline in 5 days, then rotate it when the pilot is less busy"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The contract gives keys to the customer, so the leak is the office's to fix, now. The provider's 48-hour notice covers incidents in its own service, not a key the customer published. At 400 drafts a day, the key had already served about 100 requests in 6 hours, so the use must be reviewed.",
+      "misconceptions": [
+        "Reads the provider's notice duty as covering the customer's own keys",
+        "A certificate covers the provider's side of the split, never the customer's",
+        "",
+        "Puts the deadline before a live credential that anyone can now use"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "who-does-what",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },

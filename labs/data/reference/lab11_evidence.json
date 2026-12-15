@@ -2,7 +2,7 @@
  {
   "requirement": "R1",
   "duty": "purpose",
-  "shall": "Mujaz shall refuse a request whose purpose is not in the approved scope.",
+  "shall": "The assistant shall refuse a request whose purpose is not in the approved scope.",
   "as found": "a summary was produced for the purpose 'marketing_campaign'"
  },
  {
@@ -20,7 +20,7 @@
  {
   "requirement": "R4",
   "duty": "log",
-  "shall": "No log row written by Mujaz shall hold the prompt text.",
+  "shall": "No log row written by the assistant shall hold the prompt text.",
   "as found": "1 of 1 log rows written today hold the prompt text"
  }
 ]

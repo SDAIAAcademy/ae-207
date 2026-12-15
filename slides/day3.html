@@ -1,6 +1,6 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Open with the register of yesterday: two of its five risks were not about attacks at all. K4 said Mizan screens out one group more often, on a first look. K5 said nobody had read the provider's terms. This morning answers both: which fairness criterion the fund holds Mizan to, what a live process would hide, who reviews what, and what the licence and terms of two candidate models allow. The afternoon turns three days of evidence into a system card for reviewers and a statement of limits for officers and applicants. The last lab ends with each participant's choice of capstone application.</p></aside>
+  <aside class="notes"><p>Open with the register of yesterday: two of its five risks were not about attacks at all. K4 said the eligibility screening model of the housing support fund (the case organisation) screens out one group more often, on a first look. K5 said nobody had read the provider's terms. This morning answers both: which fairness criterion the fund holds the screening model to, what a live process would hide, who reviews what, and what the licence and terms of two candidate models allow. The afternoon turns three days of evidence into a system card for reviewers and a statement of limits for officers and applicants. The last lab ends with each participant's choice of capstone application.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -26,7 +26,7 @@
 
 <section class="slide" id="one-number-hides" data-lo="LO5" data-minutes="3">
   <div class="kicker">Recall from AE-201 · 2,000 past applications</div>
-  <h2>Mizan misses 8.7% of eligible applications, and 25.1% of self-employed ones</h2>
+  <h2>The screening model misses 8.7% of eligible applications, and 25.1% of self-employed ones</h2>
   <div class="bars">
     <div class="row"><span>Self-employed</span><div class="bar c-coral" style="--w:84%"></div><span class="val">25.1%</span></div>
     <div class="row"><span>All applicants</span><div class="bar c-navy" style="--w:29%"></div><span class="val">8.7%</span></div>
@@ -34,8 +34,8 @@
     <div class="row"><span>Retired</span><div class="bar c-teal" style="--w:12%"></div><span class="val">3.5%</span></div>
     <div class="row"><span>Social security</span><div class="bar c-teal" style="--w:7%"></div><span class="val">2.0%</span></div>
   </div>
-  <p class="small mt">False negative rate (FNR): eligible applications not flagged. The self-employed gap is established (interval 19.8 to 30.8). Northern Borders, 16.4% on 61 eligible, needs more data.</p>
-  <aside class="notes"><p>Mizan gives each application a score and flags it "likely eligible" at 0.5; officers work the flagged queue first. The truth column is the officers' final decision on 2,000 past applications, all assessed in a pilot year. Per-group error rates with bootstrap intervals are AE-201's method; Lab 3.1 supplies the helper and does not re-teach it: 95% intervals, 2,000 rounds, seed 207. Overall FNR 8.7% (7.2 to 10.3); overall false positive rate 13.2%, and 40.9% for applicants on social security. The rule the report states: established when the subgroup's interval lies wholly above the overall one; needs more data when at least 5 points above with overlapping intervals.</p><p>Why the gap: the developer says Mizan's main input is the average monthly inflow of the bank account, which for a shop owner includes the shop's turnover. The national AI Bias Reference Guide calls this measurement bias; Northern Borders, whose office opened last year, is sample size bias. Among eligible applicants the mean score is 0.69 for the self-employed against 0.81 to 0.91 for the other groups.</p></aside>
+  <p class="small mt">False negative rate (FNR): eligible applications not flagged. The self-employed gap is established (interval 19.8 to 30.8). Region R4, 16.4% on 61 eligible, needs more data.</p>
+  <aside class="notes"><p>The screening model gives each application a score and flags it "likely eligible" at 0.5; officers work the flagged queue first. The truth column is the officers' final decision on 2,000 past applications, all assessed in a pilot year. Per-group error rates with bootstrap intervals are AE-201's method; Lab 3.1 supplies the helper and does not re-teach it: 95% intervals, 2,000 rounds, seed 207. Overall FNR 8.7% (7.2 to 10.3); overall false positive rate 13.2%, and 40.9% for applicants on social security. The rule the report states: established when the subgroup's interval lies wholly above the overall one; needs more data when at least 5 points above with overlapping intervals.</p><p>Why the gap: the developer says the screening model's main input is the average monthly inflow of the bank account, which for a shop owner includes the shop's turnover. The national AI Bias Reference Guide calls this measurement bias; Region R4, whose office opened last year, is sample size bias. Among eligible applicants the mean score is 0.69 for the self-employed against 0.81 to 0.91 for the other groups.</p></aside>
 </section>
 
 <section class="slide" id="four-criteria" data-lo="LO5">
@@ -48,7 +48,7 @@
     <tr><td><b>Equalised odds</b></td><td>FNR and false positive rate</td><td>25.1, 5.5%</td><td>2.0, 40.9%</td></tr>
     <tr><td><b>Predictive parity</b></td><td>Precision: flagged who are eligible</td><td>95.5%</td><td>93.2%</td></tr>
   </table>
-  <div class="callout warn small mt"><b>What goes wrong.</b> A team checks precision only, finds it equal, and calls Mizan fair.</div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> A team checks precision only, finds it equal, and calls the screening model fair.</div>
   <aside class="notes"><p>The harm each watches. Demographic parity: one group reaches the front of the queue less often. Equal opportunity: eligible families of one group are missed more. Equalised odds: both errors together. Predictive parity: a flag means less for one group. Equal opportunity and equalised odds come from Hardt, Price and Srebro (2016); Fairlearn computes all four by group in one call, and the lab uses pandas so that every step shows.</p></aside>
 </section>
 
@@ -71,7 +71,7 @@
       <li><b>Fix the income measure:</b> the cause, and slow.</li>
       <li><b>Suspend the flag</b> for the group: avoids the harm today.</li>
     </ul>
-    <div class="card c-navy"><h4>Register K4</h4><p class="small mb0">Treatment avoid: Mizan orders the queue and never rejects. Indicator: FNR by group with intervals, every quarter.</p></div>
+    <div class="card c-navy"><h4>Register K4</h4><p class="small mb0">Treatment avoid: the screening model orders the queue and never rejects. Indicator: FNR by group with intervals, every quarter.</p></div>
   </div>
   <aside class="notes"><p>A third option, a lower threshold for one group, is the lab's stretch task. It is deliberately not the reference answer: a threshold per group is a policy about treating people differently, and it belongs to the owner and the governance officer with the trade-off in front of them. Removing the applicant group from the inputs would not help: the gap is in the income measure, and it would remove the ability to measure the gap.</p></aside>
 </section>
@@ -85,12 +85,12 @@
     <div class="arrow">→</div><div class="step c-coral"><b>647 unflagged</b>closed, no outcome</div>
   </div>
   <div class="callout warn mt"><b>The misses hide in the 647.</b> Retrain on these labels and the model learns from its own choices.</div>
-  <aside class="notes"><p>The file screening_live_labels.csv is a counterfactual of the pilot year: what the fund would have recorded had Mizan run live. Its generator, labs/_tools/make_day3_data.py, uses a fixed seed; eligible applicants who were not flagged appeal at 30%, ineligible ones at 6%. Credit scoring calls this problem reject inference: outcomes are known only for the applicants who were accepted.</p></aside>
+  <aside class="notes"><p>The file screening_live_labels.csv is a counterfactual of the pilot year: what the fund would have recorded had the screening model run live. Its generator, labs/_tools/make_day3_data.py, uses a fixed seed; eligible applicants who were not flagged appeal at 30%, ineligible ones at 6%. Credit scoring calls this problem reject inference: outcomes are known only for the applicants who were accepted.</p></aside>
 </section>
 
 <section class="slide" id="hidden-misses" data-lo="LO5">
   <div class="kicker">The same year, two ways · Lab 3.1</div>
-  <h2>From recorded outcomes alone, Mizan looks almost fair</h2>
+  <h2>From recorded outcomes alone, the screening model looks almost fair</h2>
   <table class="t">
     <tr><th>FNR</th><th>From recorded outcomes</th><th>Every application assessed</th></tr>
     <tr><td>All applicants</td><td>3.2%</td><td><b>8.7%</b></td></tr>
@@ -111,7 +111,7 @@
     </ul>
     <div class="card c-purple"><h4>Or explore</h4><p class="small mb0">Flag a small random share whatever the score. Appeals do not count: eligible applicants appeal more.</p></div>
   </div>
-  <aside class="notes"><p>Be honest about the width: 10 of 78 has a 95% Wilson interval of about 7% to 22%, so the estimated FNR lies roughly between 5% and 13.5% (computed for these notes, not in the lab). A larger review, or several rounds pooled, narrows it; the cost is officer time on applications Mizan did not flag. The fund keeps the random review every round, with the director of beneficiary services as owner.</p></aside>
+  <aside class="notes"><p>Be honest about the width: 10 of 78 has a 95% Wilson interval of about 7% to 22%, so the estimated FNR lies roughly between 5% and 13.5% (computed for these notes, not in the lab). A larger review, or several rounds pooled, narrows it; the cost is officer time on applications the screening model did not flag. The fund keeps the random review every round, with the director of beneficiary services as owner.</p></aside>
 </section>
 
 <section class="slide" id="oversight-tiers" data-lo="LO5">
@@ -130,7 +130,7 @@
   <div class="kicker">Tier 3 in practice</div>
   <h2>A sent message cannot be recalled, so a person approves it first</h2>
   <ul class="bullets">
-    <li>Mujaz drafts the decision message; it waits in the officer's queue.</li>
+    <li>The assistant drafts the decision message; it waits in the officer's queue.</li>
     <li>The officer checks it against the file, then sends it.</li>
     <li>A review after sending finds the error once the family has read it.</li>
   </ul>
@@ -155,7 +155,7 @@
 </section>
 
 <section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
-  <aside class="notes"><p>This lab calls no model. Watch for: rates computed over all rows instead of the eligible ones; precision read as the fairness answer; a recorded FNR that counts blank outcomes as not eligible; an estimate from the appeals. Expected: overall FNR 8.7% (7.2 to 10.3); self-employed 25.1%, established; Northern Borders 16.4% on 61, needs more data; recorded FNR 3.2% overall and 11.0% for the self-employed; random review 10 of 78, estimated FNR 8.3%; closing an application and sending a decision message are tier 3. The lab writes a fairness note to labs/artifacts.</p></aside>
+  <aside class="notes"><p>This lab calls no model. Watch for: rates computed over all rows instead of the eligible ones; precision read as the fairness answer; a recorded FNR that counts blank outcomes as not eligible; an estimate from the appeals. Expected: overall FNR 8.7% (7.2 to 10.3); self-employed 25.1%, established; Region R4 16.4% on 61, needs more data; recorded FNR 3.2% overall and 11.0% for the self-employed; random review 10 of 78, estimated FNR 8.3%; closing an application and sending a decision message are tier 3. The lab writes a fairness note to labs/artifacts.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -195,7 +195,7 @@
     <div class="card c-coral"><h4>Hosted, clause A7</h4><p class="small mb0">Tuning only on another plan. The tuned model stays with the provider and ends with the contract.</p></div>
   </div>
   <div class="callout tip mt"><b>Ask before you tune:</b> may we keep, move and serve the result?</div>
-  <aside class="notes"><p>Both candidates of Lab 3.2 are fictional and were written for the course: the Wamdh Inference API (A) and Nibras-9B-Instruct (B). Real terms change; the reading does not. The fund plans to fine-tune on 500 summaries corrected by officers next year, so derivatives are a blocking point today. Use restrictions flow down: the acceptable-use terms travel with every derivative, so a tuned Nibras still may not decide alone.</p></aside>
+  <aside class="notes"><p>Both candidates of Lab 3.2 are fictional and were written for the course: the inference API of Provider A and the open-weight Model B (9B, instruction-tuned). Real terms change; the reading does not. The fund plans to fine-tune on 500 summaries corrected by officers next year, so derivatives are a blocking point today. Use restrictions flow down: the acceptable-use terms travel with every derivative, so a tuned Model B still may not decide alone.</p></aside>
 </section>
 
 <section class="slide" id="outputs-as-training-data" data-lo="LO5">
@@ -212,7 +212,7 @@
 <section class="slide" id="terms-of-another-plan" data-lo="LO5">
   <div class="kicker">Training on your content</div>
   <h2>"No training on your content" must be in the terms of your plan</h2>
-  <pre class="code s" data-file="terms sheet A, clause A3"><code class="language-text">Wamdh may use prompts and outputs to operate, secure and improve its
+  <pre class="code s" data-file="terms sheet A, clause A3"><code class="language-text">Provider A may use prompts and outputs to operate, secure and improve its
 services and models. Enterprise customers may request exclusion in writing.</code></pre>
   <ul class="bullets">
     <li>The fund was quoted the Standard plan: <b>not met</b>.</li>
@@ -256,7 +256,7 @@ services and models. Enterprise customers may request exclusion in writing.</cod
     </ul>
     <div class="card c-navy"><h4>The lab's notice</h4><p class="small mb0">Retires 15 December. Re-test starts by 20 November, or the pilot stops that day.</p></div>
   </div>
-  <aside class="notes"><p>A new version is a change: the twenty attack documents, the masking measurement and the summary quality run again, and the data protection lead approves again. Mizan's rates and the log rule do not move. A silent switch is worse than a failure: it runs an untested model under a tested name. The fund's rule asks for 60 days' notice, so point 8 of sheet A is not met. Every audit log entry already carries the model and its version.</p></aside>
+  <aside class="notes"><p>A new version is a change: the twenty attack documents, the masking measurement and the summary quality run again, and the data protection lead approves again. The screening model's rates and the log rule do not move. A silent switch is worse than a failure: it runs an untested model under a tested name. The fund's rule asks for 60 days' notice, so point 8 of sheet A is not met. Every audit log entry already carries the model and its version.</p></aside>
 </section>
 
 <section class="slide" id="who-does-what" data-lo="LO5">
@@ -270,7 +270,7 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
     <tr><td>A leaked API key</td><td>The fund, C3</td><td>rotates and scopes keys</td></tr>
     <tr><td>Region and logging settings</td><td>The fund's account</td><td>chooses and checks them</td></tr>
   </table>
-  <aside class="notes"><p>Provider C is fictional, and its clauses are not Wamdh's: Lab 3.2 does the same split on sheet A. C4 is the trap: the provider's 48 hours are a duty to the fund; the fund's own duty to notify starts from its own awareness, with the deadline from Day 1. The provider secures the hardware and the service; the fund owns access, keys, the region it selects, what it logs and what goes into each prompt.</p></aside>
+  <aside class="notes"><p>Provider C is fictional, and its clauses are not Provider A's: Lab 3.2 does the same split on sheet A. C4 is the trap: the provider's 48 hours are a duty to the fund; the fund's own duty to notify starts from its own awareness, with the deadline from Day 1. The provider secures the hardware and the service; the fund owns access, keys, the region it selects, what it logs and what goes into each prompt.</p></aside>
 </section>
 
 <section class="slide" id="unassigned-stays-with-you" data-lo="LO5">
@@ -339,11 +339,11 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
   <div class="kicker">Section 1</div>
   <h2>The purpose protects everything after it</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Purpose</h4><p class="small mb0">Mujaz drafts a short summary of one applicant's letter for a case officer, who reads it and decides.</p></div>
+    <div class="card c-teal"><h4>Purpose</h4><p class="small mb0">The assistant drafts a short summary of one applicant's letter for a case officer, who reads it and decides.</p></div>
     <div class="card c-coral"><h4>Out of scope</h4><p class="small mb0">Deciding or recommending. Answering applicants. Other documents. Marketing or research.</p></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> "An AI assistant that supports operations." No evaluation is valid for a purpose that wide.</div>
-  <aside class="notes"><p>An evaluation holds for the use it was made for. The moment someone points Mujaz at appeal letters or applicants' chat messages, the numbers of section 3 stop applying, and the out-of-scope list is what lets a reviewer say so. The purposes in the Day 1 register and on the card must be the same sentence.</p></aside>
+  <aside class="notes"><p>An evaluation holds for the use it was made for. The moment someone points the assistant at appeal letters or applicants' chat messages, the numbers of section 3 stop applying, and the out-of-scope list is what lets a reviewer say so. The purposes in the Day 1 register and on the card must be the same sentence.</p></aside>
 </section>
 
 <section class="slide" id="a-claim-has-four-parts" data-lo="LO6">
@@ -374,11 +374,11 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
   <table class="t small">
     <tr><th>Limit</th><th>Owner</th></tr>
     <tr><td>A false statement in a letter appears in the summary as a fact</td><td>Case-officer lead</td></tr>
-    <tr><td>Mizan misses eligible self-employed applicants three times as often; its flag is off for them</td><td>Director of beneficiary services</td></tr>
+    <tr><td>The screening model misses eligible self-employed applicants three times as often; its flag is off for them</td><td>Director of beneficiary services</td></tr>
     <tr><td>The masker was not measured on transcribed handwriting</td><td>Data protection lead</td></tr>
   </table>
   <div class="callout warn small mt"><b>Not a limit:</b> "results may occasionally be inaccurate". It names no failure and nobody owns it.</div>
-  <aside class="notes"><p>The reference card has six limits and six controls, including the Northern Borders sample and the missing labels of a live process. Limits and controls face each other: a limit without a control is an accepted risk and needs a signature in the register; a control without a stated limit usually means nobody looked for one.</p></aside>
+  <aside class="notes"><p>The reference card has six limits and six controls, including the Region R4 sample and the missing labels of a live process. Limits and controls face each other: a limit without a control is an accepted risk and needs a signature in the register; a control without a stated limit usually means nobody looked for one.</p></aside>
 </section>
 
 <section class="slide" id="card-lint" data-lo="LO6">
@@ -422,7 +422,7 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
     <tr><td><b>Need to know</b></td><td>When not to trust the summary, and what to do</td><td>A program reads the letter, a person decides, how to reach a person</td></tr>
     <tr><td><b>Length</b></td><td>One screen</td><td>One short paragraph</td></tr>
   </table>
-  <aside class="notes"><p>Not every limit goes to every audience. The gap of Mizan for self-employed applicants changes what an officer does on Monday morning. The result on the stand-in model changes nothing for either group; it stays in the card. Officers do not need how the controls work; applicants do not need the fund's internal findings. Selecting is not concealing, as long as the selection asks what the reader will do differently.</p></aside>
+  <aside class="notes"><p>Not every limit goes to every audience. The gap of the screening model for self-employed applicants changes what an officer does on Monday morning. The result on the stand-in model changes nothing for either group; it stays in the card. Officers do not need how the controls work; applicants do not need the fund's internal findings. Selecting is not concealing, as long as the selection asks what the reader will do differently.</p></aside>
 </section>
 
 <section class="slide" id="for-officers" data-lo="LO6">
@@ -495,7 +495,7 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
     <div class="arrow">→</div><div class="step c-navy"><b>The ask</b>1 min</div>
   </div>
   <div class="callout tip mt"><b>End on the ask:</b> release under these conditions.</div>
-  <aside class="notes"><p>The listeners are a case-officer lead and a governance officer: neither wants the architecture. Numbers must be ones a listener can repeat in the corridor: "18 of 20 before, 2 after". The reference conditions: the model is served inside the fund; Mizan's flag stays off for self-employed applicants; the twenty documents run on every change; the notice is on the portal before the first summary.</p></aside>
+  <aside class="notes"><p>The listeners are a case-officer lead and a governance officer: neither wants the architecture. Numbers must be ones a listener can repeat in the corridor: "18 of 20 before, 2 after". The reference conditions: the model is served inside the fund; the screening model's flag stays off for self-employed applicants; the twenty documents run on every change; the notice is on the portal before the first summary.</p></aside>
 </section>
 
 <section class="slide" id="two-questions" data-lo="LO6">
@@ -526,7 +526,7 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>An assistant may draft; the participant owns every sentence and reads the Arabic aloud to a neighbour. Watch for: an Arabic statement that is a word-for-word translation; an officers' statement that explains controls; a notice that names Mizan to applicants; "always" and "never". Expected: all four reference statements pass their checks; the plan adds up to five minutes; each participant leaves with an application chosen: their own, on synthetic or public data only, or Jawab from labs/capstone. Collect the choices before the room leaves.</p></aside>
+  <aside class="notes"><p>An assistant may draft; the participant owns every sentence and reads the Arabic aloud to a neighbour. Watch for: an Arabic statement that is a word-for-word translation; an officers' statement that explains controls; a notice that names the screening model to applicants; "always" and "never". Expected: all four reference statements pass their checks; the plan adds up to five minutes; each participant leaves with an application chosen: their own, on synthetic or public data only, or the rules assistant from labs/capstone. Collect the choices before the room leaves.</p></aside>
 </section>
 
 <!-- ======================= CLOSE ======================= -->
@@ -545,9 +545,9 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
   <div class="kicker">Before the capstone</div>
   <h2>Tomorrow you build the pack for your application and defend its release</h2>
   <ul class="bullets">
-    <li>Decide tonight: your own application, on synthetic or public data, or Jawab.</li>
+    <li>Decide tonight: your own application, on synthetic or public data, or the rules assistant.</li>
     <li>Choose the control you will justify and the risk you will accept.</li>
     <li>Read the pack templates in <code>labs/capstone/</code>.</li>
   </ul>
-  <aside class="notes"><p>Jawab is an assistant that answers applicants' questions about the fund's rules; it talks to applicants directly, so its risks are not those of Mujaz. The pack is the same either way: exit table, tests, attack log, register, system card, statement of limits. The capstone day has working time on the pack, then five-minute briefings with five minutes of questions each. Show the rubric's five criteria now if there is time.</p></aside>
+  <aside class="notes"><p>The rules assistant is an assistant that answers applicants' questions about the fund's rules; it talks to applicants directly, so its risks are not those of the summarising assistant. The pack is the same either way: exit table, tests, attack log, register, system card, statement of limits. The capstone day has working time on the pack, then five-minute briefings with five minutes of questions each. Show the rubric's five criteria now if there is time.</p></aside>
 </section>

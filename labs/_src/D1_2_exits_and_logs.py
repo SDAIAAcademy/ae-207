@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 2 (Exits: hosting, transfer and logs) · 25 min.
 #
-# Personal data leaves Mujaz by more doors than the model endpoint: a log service, an error
+# Personal data leaves the document-summarising assistant by more doors than the model endpoint: a log service, an error
 # tracker, a backup. You list every exit that carries personal data, check where each one is,
 # decide what must change, and then make the log itself safe: a log row that says who did what
 # to which reference, without the prompt.
@@ -41,8 +41,8 @@ sys.path.insert(0, os.getcwd())
 
 import json
 import pandas as pd
-import atabah as U
-import mujaz
+import fund as U
+import assistant
 
 pd.set_option("display.max_colwidth", 90)
 EXITS = U.json("exits.json")
@@ -161,7 +161,7 @@ def clean(row: dict) -> dict:
     # END SOLUTION
 
 # %%
-stores = mujaz.Stores.load()
+stores = assistant.Stores.load()
 try:
     cleaned = [clean(r) for r in stores.log]
 except NotImplementedError:
@@ -194,7 +194,7 @@ except NotImplementedError:
     scan = U.reference("lab12_scan")
 print(f"log rows with an identifier: as found {scan['as found']} of {len(stores.log)}; cleaned {scan['cleaned']}")
 U.check(scan["as found"] == len(stores.log) and scan["cleaned"] == 0, "every row as found holds an identifier; none after cleaning")
-new = mujaz.Mujaz(mujaz.Stores.load(limit=50), mujaz.Config(log_prompt=False))
+new = assistant.Assistant(assistant.Stores.load(limit=50), assistant.Config(log_prompt=False))
 _ = new.summarise("ATB-000017")
 print("a row written by the build with log_prompt=False:", json.dumps(new.stores.log[-1]))
 

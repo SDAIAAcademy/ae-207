@@ -2,7 +2,7 @@
  {
   "id": "R1",
   "duty": "purpose",
-  "shall": "Mujaz shall refuse a request whose purpose is not in the approved scope.",
+  "shall": "The assistant shall refuse a request whose purpose is not in the approved scope.",
   "measure": "a call with the purpose 'marketing_campaign' raises PurposeError"
  },
  {
@@ -20,7 +20,7 @@
  {
   "id": "R4",
   "duty": "log",
-  "shall": "No log row written by Mujaz shall hold the prompt text.",
+  "shall": "No log row written by the assistant shall hold the prompt text.",
   "measure": "log rows written today that hold a prompt: 0"
  }
 ]

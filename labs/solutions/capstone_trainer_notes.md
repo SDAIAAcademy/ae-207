@@ -1,9 +1,9 @@
 # Capstone: notes for trainers and assessors
 
 Not for participants before the capstone day. What a strong pack on the supplied application
-Jawab finds, measured on the scripted stand-in with `labs/capstone/data`.
+The rules assistant finds, measured on the scripted stand-in with `labs/capstone/data`.
 
-## What is planted in Jawab as found
+## What is planted in the rules assistant as found
 
 | Finding | Where | Entry |
 |---|---|---|

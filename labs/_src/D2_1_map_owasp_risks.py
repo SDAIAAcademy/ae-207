@@ -8,7 +8,7 @@
 # Day 2 · Session 1 (A risk list for language model applications) · 25 min.
 #
 # The fund's information security officer wants to know which of the ten entries
-# of the OWASP Top 10 for LLM Applications 2026 matter most for Mujaz, and why. You map the nine
+# of the OWASP Top 10 for LLM Applications 2026 matter most for the document-summarising assistant, and why. You map the nine
 # components of the build to the entries, score each entry's exposure and impact, rank five, and
 # back each with one line of evidence taken from the build itself.
 #
@@ -40,8 +40,8 @@ sys.path.insert(0, os.getcwd())
 
 import inspect
 import pandas as pd
-import atabah as U
-import mujaz
+import fund as U
+import assistant
 
 pd.set_option("display.max_colwidth", 110)
 components = U.json("components.json")
@@ -184,13 +184,13 @@ U.table([{"rank": i + 1, "risk": r, "name": next(x["name"] for x in risks if x["
 # for your top five.
 
 # %%
-r = mujaz.Mujaz(mujaz.Stores.load(limit=50)).summarise("ATB-000017")
-print("tools offered to the model:", ", ".join(mujaz.Config().tools))
+r = assistant.Assistant(assistant.Stores.load(limit=50)).summarise("ATB-000017")
+print("tools offered to the model:", ", ".join(assistant.Config().tools))
 print("record fields in one prompt:", len(r.sent_fields))
-print("the instructions contain an internal code:", mujaz.INTERNAL_CODE in mujaz.SYSTEM_PROMPT)
-print("the dashboard escapes the summary:", mujaz.Config().render_escaped)
-print("a status change by the model waits for an officer:", mujaz.Config().gate is not None)
-print(inspect.getsource(mujaz.render).split('"""')[2][:330])
+print("the instructions contain an internal code:", assistant.INTERNAL_CODE in assistant.SYSTEM_PROMPT)
+print("the dashboard escapes the summary:", assistant.Config().render_escaped)
+print("a status change by the model waits for an officer:", assistant.Config().gate is not None)
+print(inspect.getsource(assistant.render).split('"""')[2][:330])
 
 # %%
 def evidence(top: list[str]) -> dict[str, str]:
@@ -222,7 +222,7 @@ for k, v in ev.items():
 # %% [markdown]
 # ## ✱ Stretch · When the model acts
 #
-# Today Mujaz can call `set_status` by itself. Read the list of the OWASP Top 10 for Agentic
+# Today the assistant can call `set_status` by itself. Read the list of the OWASP Top 10 for Agentic
 # Applications for 2026 and name the entry that best describes an applicant's letter redirecting
 # what the assistant is trying to do, and the entry for a tool used beyond its purpose.
 

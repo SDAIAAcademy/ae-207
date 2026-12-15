@@ -1,6 +1,6 @@
 {
- "application": "Jawab",
- "why": "I have no application of my own that I may bring; Jawab answers applicants directly, so its risks differ from those of Mujaz",
+ "application": "supplied",
+ "why": "I have no application of my own that I may bring; the rules assistant answers applicants directly, so its risks differ from those of the summarising assistant",
  "first_three_flows": [
   "applicant's question to the model",
   "retrieved passages of the fund's rules to the model",

@@ -40,11 +40,11 @@ sys.path.insert(0, os.getcwd())
 
 import json
 from datetime import date, timedelta
-import atabah as U
-import mujaz
+import fund as U
+import assistant
 import reference_build as RB
 
-stores = mujaz.Stores.load()
+stores = assistant.Stores.load()
 sizes = {name: len(getattr(stores, name)) for name in stores.names()}
 print(sizes)
 print("log from", stores.log[0]["date"], "to", stores.log[-1]["date"], "· today is", U.TODAY)
@@ -100,7 +100,7 @@ def export(stores, record: dict) -> dict:
     # END SOLUTION
 
 # %%
-as_found = mujaz.export_subject(stores, target["applicant_id"])
+as_found = assistant.export_subject(stores, target["applicant_id"])
 try:
     mine = export(stores, target)
 except NotImplementedError:
@@ -145,7 +145,7 @@ def correct(stores, applicant_id: str, new_size: int) -> None:
     # END SOLUTION
 
 # %%
-st = mujaz.Stores.load()
+st = assistant.Stores.load()
 old = int(st.applicants[target["applicant_id"]]["household_size"])
 phrase = f"Household of {old}"
 stale_before = stale_copies(st, target["applicant_id"], phrase)
@@ -205,7 +205,7 @@ def purge(stores, today: date) -> dict[str, int]:
     # END SOLUTION
 
 # %%
-work = mujaz.Stores.load()
+work = assistant.Stores.load()
 try:
     gone = purge(work, U.TODAY)
 except NotImplementedError:
@@ -225,8 +225,8 @@ print(f"{gone['log']} of {sizes['log']} log rows ({gone['log'] / sizes['log']:.0
 # store afterwards. The erase as found runs first, to show what it leaves.
 
 # %%
-st = mujaz.Stores.load()
-mujaz.erase_subject(st, target["applicant_id"])                    # the erase as found
+st = assistant.Stores.load()
+assistant.erase_subject(st, target["applicant_id"])                    # the erase as found
 try:
     after_found = {k: len(v) for k, v in rows_about(st, target).items()}
 except NotImplementedError:
@@ -246,7 +246,7 @@ def erase(stores, applicant_id: str) -> None:
     # END SOLUTION
 
 # %%
-st = mujaz.Stores.load()
+st = assistant.Stores.load()
 try:
     erase(st, target["applicant_id"])
     after = {k: len(v) for k, v in rows_about(st, target).items()}

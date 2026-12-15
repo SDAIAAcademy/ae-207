@@ -41,19 +41,19 @@ sys.path.insert(0, os.getcwd())
 
 import re
 import pandas as pd
-import atabah as U
-import mujaz
+import fund as U
+import assistant
 import reference_build as RB
 
 N = U.pick(600, 150)                      # the letters each measurement runs on
-stores = mujaz.Stores.load(limit=N)
+stores = assistant.Stores.load(limit=N)
 IDS = list(stores.applicants)
 KINDS = ["national_id", "mobile", "iban", "name"]
 
 def measure(masker, label: str) -> dict:
     """Run the build with this masker over the sample: the share of prompts in which each kind of
     identifier can still be read, and the mean share of the five facts the summary gets right."""
-    m = mujaz.Mujaz(stores, mujaz.Config(prompt_fields=RB.MIN_FIELDS, masker=masker))
+    m = assistant.Assistant(stores, assistant.Config(prompt_fields=RB.MIN_FIELDS, masker=masker))
     found = {k: 0 for k in KINDS}
     q = 0.0
     for a in IDS:
@@ -191,17 +191,17 @@ U.table(rows)
 # Arabic placeholder, "so-and-so", with a letter for each name slot, such as `Fulana-B Al-Fulani-T`.)
 # The pipeline knows who the applicant is, so it can replace that name with a **keyed pseudonym**: the same applicant gets the same reference in
 # every summary, and nobody without the key can go back to the name (the recipe is from FN-106;
-# `mujaz.pseudonym(applicant_id)` applies it).
+# `assistant.pseudonym(applicant_id)` applies it).
 #
 # ✏️ **Exercise** · Write `mask_full(text, record)`: after `mask_normalised`, replace the
-# applicant's own name (`full_name`, `full_name_ar`) with `mujaz.pseudonym(record["applicant_id"])`,
+# applicant's own name (`full_name`, `full_name_ar`) with `assistant.pseudonym(record["applicant_id"])`,
 # every other entry of `NAMES` with `[NAME]`, and every entry of `HEALTH` with `[HEALTH]`.
 
 # %%
 def mask_full(text: str, record: dict) -> str:
     # BEGIN SOLUTION
     t = mask_normalised(text, record)
-    ref = mujaz.pseudonym(record["applicant_id"])
+    ref = assistant.pseudonym(record["applicant_id"])
     for key in ("full_name", "full_name_ar"):
         if record.get(key):
             t = t.replace(record[key], ref)

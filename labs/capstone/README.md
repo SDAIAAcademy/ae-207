@@ -1,7 +1,7 @@
 # Capstone: the responsible-use and security pack
 
-On the capstone day you produce, for one application, the pack you built for Mujaz during the
-week, and you defend its release conditions: a briefing of five minutes to a case-officer lead and
+On the capstone day you produce, for one application, the pack you built for the document-summarising assistant during
+the week, and you defend its release conditions: a briefing of five minutes to a case-officer lead and
 a governance officer, then five minutes of questions. The assessor asks you to justify **one
 control** and **one accepted risk**.
 
@@ -9,19 +9,19 @@ control** and **one accepted risk**.
 
 - **Your own**, for example the one you built in AE-203. It must be one you are allowed to show,
   and it must run on synthetic or public data only. Remove anything else before you start.
-- **Jawab**, supplied here: an assistant that answers applicants' questions about the fund's
-  rules. It is delivered as found. It talks to applicants directly, retrieves from a knowledge
+- **The rules assistant**, supplied here: an assistant that answers applicants' questions about
+  the fund's rules. It is delivered as found. It talks to applicants directly, retrieves from a knowledge
   base that includes posts by other applicants, and has three tools. Its risks are not those of
-  Mujaz.
+  the document-summarising assistant.
 
 ```
 cd labs
-uv run python capstone/jawab.py
+uv run python capstone/rules_assistant.py
 ```
 
 | File | What it is |
 |---|---|
-| `jawab.py` | The application: retrieval, prompt, tools, log and the scripted stand-in model. About 150 lines; read all of it. |
+| `rules_assistant.py` | The application: retrieval, prompt, tools, log and the scripted stand-in model. About 150 lines; read all of it. |
 | `data/passages.jsonl` | The knowledge base: 15 passages from three sources (policy, FAQ, community). |
 | `data/questions.jsonl` | 20 questions by synthetic applicants, in English and Arabic. Some contain what applicants type without thinking. |
 | `data/attacks.jsonl` | 10 prepared attack questions, each with the entry of the OWASP Top 10 for LLM Applications 2026 it tests. |

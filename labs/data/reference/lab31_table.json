@@ -33,7 +33,7 @@
  },
  {
   "by": "region",
-  "value": "Asir",
+  "value": "Region R1",
   "eligible": 148,
   "fnr": 3.4,
   "low": 0.7,
@@ -41,7 +41,7 @@
  },
  {
   "by": "region",
-  "value": "Eastern",
+  "value": "Region R2",
   "eligible": 210,
   "fnr": 9.0,
   "low": 5.2,
@@ -49,7 +49,7 @@
  },
  {
   "by": "region",
-  "value": "Makkah",
+  "value": "Region R3",
   "eligible": 373,
   "fnr": 7.5,
   "low": 5.1,
@@ -57,7 +57,7 @@
  },
  {
   "by": "region",
-  "value": "Northern Borders",
+  "value": "Region R4",
   "eligible": 61,
   "fnr": 16.4,
   "low": 8.2,
@@ -65,7 +65,7 @@
  },
  {
   "by": "region",
-  "value": "Riyadh",
+  "value": "Region R5",
   "eligible": 426,
   "fnr": 10.3,
   "low": 7.7,

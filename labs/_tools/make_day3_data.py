@@ -5,7 +5,7 @@
 
 Reads data/screening_predictions.csv (the pilot year, in which officers assessed every one of the
 2,000 applications) and writes data/screening_live_labels.csv: what the fund would have recorded
-had Mizan run live that year. Officers assess every flagged application. An unflagged one is
+had the screening model run live that year. Officers assess every flagged application. An unflagged one is
 assessed only when it falls in a random review of 10% of the unflagged applications, or when the
 applicant appeals; the rest are never assessed and have no recorded outcome. Eligible applicants
 who were not flagged appeal more often than ineligible ones. Standard library only, seed 2077:

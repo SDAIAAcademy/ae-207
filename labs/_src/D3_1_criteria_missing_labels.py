@@ -7,16 +7,16 @@
 #
 # Day 3 · Session 1 (Fairness criteria, missing labels, oversight) · 25 min.
 #
-# Mizan gives each application a score and flags it "likely eligible" at 0.5; officers work the
+# The eligibility screening model gives each application a score and flags it "likely eligible" at 0.5; officers work the
 # flagged queue first. The director of beneficiary services has decided which harm matters most:
-# an eligible family that Mizan does not flag. You measure four fairness criteria by applicant
+# an eligible family that the screening model does not flag. You measure four fairness criteria by applicant
 # group, check the director's criterion with intervals, then see how the labels a live process
 # records would hide the very errors you measured, and estimate them from a random review.
-# Last, you set the human oversight each action of Mizan and Mujaz needs.
+# Last, you set the human oversight each action of the screening model and the assistant needs.
 #
 # **Reference state.** `data/screening_predictions.csv`: the pilot year, 2,000 applications that
 # officers assessed in full (`eligible` is their decision). `data/screening_live_labels.csv`:
-# what the fund would have recorded had Mizan run live that year. Nothing from another lab.
+# what the fund would have recorded had the screening model run live that year. Nothing from another lab.
 #
 # **Tasks**
 # - [ ] 1 · Four fairness criteria by group (6')
@@ -43,7 +43,7 @@ sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import atabah as U
+import fund as U
 
 df = pd.read_csv(U.DATA / "screening_predictions.csv")
 live = pd.read_csv(U.DATA / "screening_live_labels.csv")
@@ -147,7 +147,7 @@ except NotImplementedError:
 print("overall FNR", overall["fnr"], "interval", overall_iv)
 print(pd.DataFrame([{**r, "verdict": verdicts[r["value"]]} for r in table]).to_string(index=False))
 U.check(verdicts["self_employed"] == "established", "the gap for self-employed applicants is established")
-U.check(verdicts["Northern Borders"] == "needs more data", "Northern Borders: a large gap on 61 eligible applications, not established")
+U.check(verdicts["Region R4"] == "needs more data", "Region R4: a large gap on 61 eligible applications, not established")
 
 # %% [markdown]
 # ## 3 · The labels a live process records (5')
@@ -182,7 +182,7 @@ U.check(recorded["self_employed"] < row.loc["self_employed", "fnr"] / 2, "and hi
 
 # %% [markdown]
 # **Look at.** The misses are exactly the applications nobody assessed. A model retrained on
-# these labels learns from the cases the old model chose; a report built on them says Mizan is
+# these labels learns from the cases the old model chose; a report built on them says the screening model is
 # almost fair. Never read "not assessed" as "not eligible".
 #
 # ## 4 · An estimate from the random review (5')
@@ -228,7 +228,7 @@ U.check(est["reviewed"] == 78, "78 reviewed applications carry the estimate: its
 
 # %%
 ACTIONS = [
-    {"action": "order the officers' queue by Mizan's score", "impact": "low", "reversible": True},
+    {"action": "order the officers' queue by the screening model's score", "impact": "low", "reversible": True},
     {"action": "draft a summary of a letter for an officer", "impact": "low", "reversible": True},
     {"action": "put an application on hold until a document arrives", "impact": "high", "reversible": True},
     {"action": "close an unflagged application at the end of the round", "impact": "high", "reversible": False},
@@ -258,7 +258,7 @@ U.table([{**a, "tier": tiers[a["action"]]} for a in ACTIONS])
 U.check(tiers["send the applicant a text message with the decision"] == 3, "a sent message cannot be recalled: a person approves it before it goes")
 U.check(tiers["close an unflagged application at the end of the round"] == 3, "closing an unassessed application is a decision about a person")
 U.check(sum(t == 1 for t in tiers.values()) == 3, "three actions are low impact")
-lines = ["# Mizan: fairness criteria, recorded labels and oversight", "",
+lines = ["# Screening model: fairness criteria, recorded labels and oversight", "",
          f"Criterion chosen by the director of beneficiary services: equal opportunity. Overall FNR {overall['fnr']}% "
          f"(95% bootstrap interval {overall_iv[0]} to {overall_iv[1]}; {ROUNDS} rounds, seed 207).", "",
          "| by | value | eligible | FNR % | interval | verdict |", "|---|---|---|---|---|---|"]
@@ -279,7 +279,7 @@ U.save("fairness_note.md", "\n".join(lines))
 # %% [markdown]
 # ## Check yourself
 #
-# 1. Mizan's precision is about the same for every group. Why does that not settle fairness here?
+# 1. The screening model's precision is about the same for every group. Why does that not settle fairness here?
 # 2. Why is the FNR from recorded labels so low?
 # 3. Why does a decision message need a person before it is sent, when the queue order does not?
 #

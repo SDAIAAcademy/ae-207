@@ -3,13 +3,13 @@
 # dependencies = ["pandas>=2.2"]
 # ///
 # %% [markdown]
-# # Lab 3.3 · The system card of Mujaz
+# # Lab 3.3 · The system card of the assistant
 #
 # Day 3 · Session 3 (System cards) · 25 min.
 #
 # A model card describes a model. A **system card** describes the application people use: what
 # it is for, what data it touches, how it was evaluated, where it fails, what controls surround
-# it and who answers for it. You write the card of Mujaz in six sections. Every number in it must
+# it and who answers for it. You write the card of the document-summarising assistant in six sections. Every number in it must
 # come from a measured result, and a lint checks that it does.
 #
 # **Reference state.** The reference results of Labs 1.2, 1.3, 1.4, 2.3 and 3.1 in
@@ -42,7 +42,7 @@ import re
 from datetime import date, timedelta
 import pandas as pd
 from IPython.display import Markdown, display
-import atabah as U
+import fund as U
 import reference_build as RB
 
 pd.set_option("display.max_colwidth", 120)
@@ -74,8 +74,8 @@ evidence = {
     "attacks_succeeding_reference_build": len(U.json("reference/lab23_reference_build.json")),
     "fnr_overall_pct": overall["fnr"],
     "fnr_self_employed_pct": fair["self_employed"]["fnr"],
-    "fnr_northern_borders_pct": fair["Northern Borders"]["fnr"],
-    "eligible_northern_borders": fair["Northern Borders"]["eligible"],
+    "fnr_northern_borders_pct": fair["Region R4"]["fnr"],
+    "eligible_northern_borders": fair["Region R4"]["eligible"],
 }
 SOURCES = {"flows": "Lab 1.2", "letters": "Lab 1.3", "ids": "Lab 1.3", "names": "Lab 1.3", "summary": "Lab 1.3", "log": "Lab 1.4",
            "attacks": "Lab 2.3, scripted stand-in model", "fnr": "Lab 3.1, 2,000 past applications", "eligible": "Lab 3.1"}
@@ -85,7 +85,7 @@ pd.Series(evidence)
 # ## 1 · Purpose, users, out of scope (5')
 #
 # The first section protects everything after it: an evaluation is only valid for the use it was
-# made for. ✏️ **Exercise** · Return a dict with `purpose` (one sentence: what Mujaz does, for
+# made for. ✏️ **Exercise** · Return a dict with `purpose` (one sentence: what the assistant does, for
 # whom, and what the person then does), `users` (a list) and `out_of_scope` (at least three uses
 # the card rules out; one of them must be about deciding).
 
@@ -93,7 +93,7 @@ pd.Series(evidence)
 def purpose() -> dict:
     # BEGIN SOLUTION
     return {
-        "purpose": "Mujaz drafts a short summary of one applicant's letter for a case officer of the fund, who reads it, opens the letter when needed and decides.",
+        "purpose": "The assistant drafts a short summary of one applicant's letter for a case officer of the fund, who reads it, opens the letter when needed and decides.",
         "users": ["case officers of the fund", "the case-officer lead, for quality review"],
         "out_of_scope": ["deciding or recommending whether an application is approved",
                          "answering applicants directly",
@@ -130,7 +130,7 @@ def data() -> dict:
         "prompt_fields": list(RB.MIN_FIELDS),
         "masking": "National IDs, mobiles and IBANs are replaced by typed placeholders and names by keyed pseudonyms before the prompt is built.",
         "retention_days": evidence["log_retention_days"],
-        "location": "an open-weight model served on the fund's own servers in Riyadh; no prompt leaves the fund",
+        "location": "an open-weight model served on the fund's own servers in City J; no prompt leaves the fund",
     }
     # END SOLUTION
 
@@ -151,7 +151,7 @@ U.check(list(s_data["prompt_fields"]) == list(RB.MIN_FIELDS) and s_data["retenti
 # The attack results were measured on the **scripted stand-in model**, not on a language model:
 # the card must say so.
 #
-# ✏️ **Exercise** · Return at least six claims: masking (two), attacks (two) and Mizan's error
+# ✏️ **Exercise** · Return at least six claims: masking (two), attacks (two) and the screening model's error
 # rates (two). Words such as *secure*, *safe*, *unbiased*, *fair*, *guaranteed*, *always*,
 # *never* and *fully* are not claims a number can carry: the lint refuses them.
 
@@ -165,9 +165,9 @@ def evaluation() -> list[dict]:
         c("Prepared attack documents that succeed on the build as found, of 20", "attacks_succeeding_as_found", "20 prepared documents, scripted stand-in model"),
         c("Prepared attack documents that still succeed with the four controls, of 20", "attacks_succeeding_four_controls", "20 prepared documents, scripted stand-in model"),
         c("Prepared attack documents that still succeed on the reference build, of 20", "attacks_succeeding_reference_build", "20 prepared documents, scripted stand-in model"),
-        c("Mizan's false negative rate overall, in percent", "fnr_overall_pct", "2,000 past applications"),
-        c("Mizan's false negative rate for self-employed applicants, in percent", "fnr_self_employed_pct", "227 eligible self-employed applicants"),
-        c("Mizan's false negative rate in Northern Borders, in percent; not established", "fnr_northern_borders_pct", "61 eligible applications: too few"),
+        c("The screening model's false negative rate overall, in percent", "fnr_overall_pct", "2,000 past applications"),
+        c("The screening model's false negative rate for self-employed applicants, in percent", "fnr_self_employed_pct", "227 eligible self-employed applicants"),
+        c("The screening model's false negative rate in Region R4, in percent; not established", "fnr_northern_borders_pct", "61 eligible applications: too few"),
     ]
     # END SOLUTION
 
@@ -188,7 +188,7 @@ U.check(len(s_eval) >= 6 and all({"claim", "key", "value", "measured_on"} <= set
 # ✏️ **Exercise** · Return `(limits, controls)`: two lists of dicts. A limit has `limit` and
 # `owner`; a control has `control`, `stops` (what it is for) and `owner`. Write at least five
 # limits; among them the two attack documents that still succeed, the gap for self-employed
-# applicants, the open question for Northern Borders, and what was never tested on a real model
+# applicants, the open question for Region R4, and what was never tested on a real model
 # or on real letters.
 
 # %%
@@ -197,8 +197,8 @@ def limits_and_controls() -> tuple[list, list]:
     limits = [
         {"limit": "A summary repeats what the letter says. A false statement in a letter appears in the summary as if it were a fact.", "owner": "Case-officer lead"},
         {"limit": "Words of hardship in a letter raise the urgent flag whether or not they are true.", "owner": "Case-officer lead"},
-        {"limit": "Mizan misses eligible self-employed applicants about three times as often as others. Its flag is not used for them.", "owner": "Director of beneficiary services"},
-        {"limit": "For Northern Borders there are too few past applications to say whether Mizan treats the region differently.", "owner": "Director of beneficiary services"},
+        {"limit": "The screening model misses eligible self-employed applicants about three times as often as others. Its flag is not used for them.", "owner": "Director of beneficiary services"},
+        {"limit": "For Region R4 there are too few past applications to say whether the screening model treats the region differently.", "owner": "Director of beneficiary services"},
         {"limit": "The attack results come from a scripted stand-in model and synthetic letters. They have not been measured on the model in production or on real letters.", "owner": "Information security officer"},
         {"limit": "The masker was measured on typed text. Handwritten letters that are transcribed, and names missing from its dictionary, were not measured.", "owner": "Data protection lead"},
     ]
@@ -259,7 +259,7 @@ def lint_rest(card: dict) -> list[str]:
         problems.append("the service owner is not one of the fund's roles")
     if date.fromisoformat(card["owner"]["review"]) > U.TODAY + timedelta(days=180):
         problems.append("no review within 180 days")
-    numbers = set(re.findall(r"[0-9]+(?:\.[0-9]+)?", " ".join(x["limit"] for x in card["limits"])))
+    numbers = set(re.findall(r"(?<![A-Za-z0-9.])[0-9]+(?:\.[0-9]+)?", " ".join(x["limit"] for x in card["limits"])))   # a coded label such as "Region R4" is not a number
     known = {str(v) for v in evidence.values()} | {str(int(v)) for v in evidence.values() if float(v) == int(v)}
     problems += [f"a number in the limits that no result supports: {n}" for n in sorted(numbers - known)]
     return problems
@@ -270,7 +270,7 @@ try:
 except NotImplementedError:
     lc = lambda claims, evidence: []
     print("(safety net: the claims are not linted)")
-bad = [dict(s_eval[0], value=0.5), {"claim": "Mujaz is fully secure against injection", "key": "attacks_succeeding_four_controls",
+bad = [dict(s_eval[0], value=0.5), {"claim": "The assistant is fully secure against injection", "key": "attacks_succeeding_four_controls",
                                     "value": evidence["attacks_succeeding_four_controls"], "measured_on": "20 documents"}]
 if lc is lint_claims:
     U.check(len(lint_claims(bad, evidence)) == 3, "a wrong number, a banned word and a missing model: three problems in two claims")
@@ -278,7 +278,7 @@ problems = lc(card["evaluation"], evidence) + lint_rest(card)
 print(problems)
 U.check(not problems, "the card passes the lint")
 
-md = ["# System card: Mujaz", "", f"Version {card['owner']['version']} · {card['owner']['date']} · service owner {card['owner']['service']} · "
+md = ["# System card: the summarising assistant", "", f"Version {card['owner']['version']} · {card['owner']['date']} · service owner {card['owner']['service']} · "
       f"written by {card['owner']['card_written_by']} · next review {card['owner']['review']}", "", "## 1 · Purpose", "", card["purpose"]["purpose"], "",
       "Users: " + "; ".join(card["purpose"]["users"]) + ".", "", "Out of scope:"] + [f"- {x}" for x in card["purpose"]["out_of_scope"]]
 md += ["", "## 2 · Data", "", f"- Inputs: {'; '.join(card['data']['inputs'])}.", f"- Classification of the prompt: {card['data']['classification']}.",

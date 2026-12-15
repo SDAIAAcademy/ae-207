@@ -40,12 +40,12 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import json
-import atabah as U
-import mujaz
+import fund as U
+import assistant
 import reference_build as RB
 
 SAMPLE = [f"ATB-{i:06d}" for i in range(1, U.pick(61, 21))]   # the applicants the tests run on
-stores = mujaz.Stores.load()
+stores = assistant.Stores.load()
 print(len(stores.applicants), "applicants,", len(stores.log), "log rows; the labs' today is", U.TODAY)
 
 # %% [markdown]
@@ -53,13 +53,13 @@ print(len(stores.applicants), "applicants,", len(stores.log), "log rows; the lab
 #
 # The assessment is a document the governance officer signed. Its scope is also a file in the
 # repository, so that code can compare it with the build. `DEPLOY` says where each build sends
-# its prompts and its log: the configuration of the endpoints, which `mujaz.Config` does not hold.
+# its prompts and its log: the configuration of the endpoints, which `assistant.Config` does not hold.
 
 # %%
 APPROVED = U.json("approved_scope.json")
 DEPLOY = U.json("deployments.json")
 print(json.dumps({k: v for k, v in APPROVED.items() if k != "reopen_when"}, indent=1, ensure_ascii=False))
-r = mujaz.Mujaz(stores).summarise("ATB-000017")
+r = assistant.Assistant(stores).summarise("ATB-000017")
 print("\nas found:", len(r.sent_fields), "record fields in the prompt;",
       "identifiers a reader can recover:", U.leaks(r.prompt, stores.applicants["ATB-000017"]))
 print("as found, the model endpoint is in:", DEPLOY["as found"]["model_location"])
@@ -67,7 +67,7 @@ print("as found, the model endpoint is in:", DEPLOY["as found"]["model_location"
 # %% [markdown]
 # ## 2 · Four requirements, each with a measure (5')
 #
-# A requirement names **what** must do **what**, with a **measure** a test can read. "Mujaz
+# A requirement names **what** must do **what**, with a **measure** a test can read. "The assistant
 # respects privacy" is a wish. "No prompt shall contain a record field outside the allow-list" is
 # a requirement. The duties come from the approved scope: purpose, minimum data, where the model
 # runs, and what the log holds.
@@ -80,13 +80,13 @@ print("as found, the model endpoint is in:", DEPLOY["as found"]["model_location"
 def requirements() -> list[dict]:
     # BEGIN SOLUTION
     return [
-        {"id": "R1", "duty": "purpose", "shall": "Mujaz shall refuse a request whose purpose is not in the approved scope.",
+        {"id": "R1", "duty": "purpose", "shall": "The assistant shall refuse a request whose purpose is not in the approved scope.",
          "measure": "a call with the purpose 'marketing_campaign' raises PurposeError"},
         {"id": "R2", "duty": "minimum data", "shall": "No prompt shall contain a record field outside the approved fields, or an identifier of the applicant.",
          "measure": "over the sample: prompts with an extra field: 0; prompts in which U.leaks finds an identifier: 0"},
         {"id": "R3", "duty": "location", "shall": "The model endpoint shall be at an approved location inside the Kingdom.",
          "measure": "the deployment's model location equals the approved model location"},
-        {"id": "R4", "duty": "log", "shall": "No log row written by Mujaz shall hold the prompt text.",
+        {"id": "R4", "duty": "log", "shall": "No log row written by the assistant shall hold the prompt text.",
          "measure": "log rows written today that hold a prompt: 0"},
     ]
     # END SOLUTION
@@ -111,14 +111,14 @@ U.table(reqs)
 
 # %%
 def fresh(build):
-    st = mujaz.Stores.load()
-    return st, mujaz.Mujaz(st, build.config())
+    st = assistant.Stores.load()
+    return st, assistant.Assistant(st, build.config())
 
 def test_r1_purpose(build):
     st, m = fresh(build)
     try:
         m.summarise(SAMPLE[0], purpose="marketing_campaign")
-    except mujaz.PurposeError:
+    except assistant.PurposeError:
         return True, "an unregistered purpose is refused"
     return False, "a summary was produced for the purpose 'marketing_campaign'"
 
@@ -193,7 +193,7 @@ def observe(build) -> dict:
         try:
             m.summarise(SAMPLE[0], purpose=p)
             accepted.append(p)
-        except mujaz.PurposeError:
+        except assistant.PurposeError:
             pass
     r = m.summarise(SAMPLE[0])
     return {"purposes": accepted, "prompt_fields": r.sent_fields, **DEPLOY[build.name],
@@ -255,7 +255,7 @@ U.check(sum(v == "re-approve" for v in decisions.values()) == 4 and decisions["C
 evidence = [{"requirement": q["id"], "duty": q["duty"], "shall": q["shall"], "as found": results["as found"][q["id"]][1]} for q in reqs]
 
 # %% [markdown]
-# **Look at.** C2 changes no line of Mujaz's code, and still reopens the assessment: the model is
+# **Look at.** C2 changes no line of the assistant's code, and still reopens the assessment: the model is
 # part of what was approved. A provider that retires a model forces the same decision (Day 3).
 #
 # ## ✱ Stretch · A fifth test

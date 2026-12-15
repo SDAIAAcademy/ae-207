@@ -16,14 +16,14 @@
   <aside class="notes"><p>One sentence per day. The pack: tests and a re-approval gate, an exit table, a masker with its measurement, the rights functions with a deletion test, an attack log, a register, a system card, a statement of limits. The capstone asks for the same pack on an application of the participant's own (for example the one built in AE-203) or on a supplied one. In the briefing a governance assessor asks the participant to justify one control and one accepted risk: say this now, so that participants keep their evidence as they go.</p></aside>
 </section>
 
-<section class="slide" id="atabah-mujaz-mizan" data-label="Case study">
+<section class="slide" id="case-fund-assistant-model" data-label="Case study">
   <div class="kicker">One case all week</div>
-  <h2>Atabah Housing Support Fund, its assistant Mujaz and its screening model Mizan</h2>
-  <p class="lead">A fictional public fund that pays housing support in five regions. <b>Mujaz</b> (<span class="ar">موجز</span>) summarises an applicant's letter for a case officer with a language model. <b>Mizan</b> (<span class="ar">ميزان</span>) flags applications as likely eligible.</p>
+  <h2>A public housing support fund, its summarising assistant and its screening model</h2>
+  <p class="lead">The case organisation: a fictional public fund that pays housing support in five regions. <b>The assistant</b> summarises an applicant's letter for a case officer with a language model. <b>The screening model</b> flags applications as likely eligible.</p>
   <div class="cols cols-3 gap-s mt-s">
     <div class="card c-teal flat"><h4>Case-officer lead</h4><p class="small mb0">Her officers read the summaries and decide.</p></div>
     <div class="card c-coral flat"><h4>Data protection lead</h4><p class="small mb0">Also the governance officer. He signs the release.</p></div>
-    <div class="card c-cyan flat"><h4>Developer</h4><p class="small mb0">He built Mujaz in three weeks, and it works.</p></div>
+    <div class="card c-cyan flat"><h4>Developer</h4><p class="small mb0">He built the assistant in three weeks, and it works.</p></div>
   </div>
   <aside class="notes"><p>Three more roles appear later: the director of beneficiary services, who owns the application and its risks; the information security officer; and the AI engineer, whose role the participants play. The course names roles, never people. All 2,000 applicant records and letters are synthetic, written by labs/prepare_data.py with seed 207: the national IDs, mobiles and IBANs have the right shape and belong to nobody; every name is an Arabic placeholder, the "so-and-so" of Arabic with a letter for each name slot, such as Fulana-B Al-Fulani-T. The labs' "today" is 2026-11-15. Do not reveal the planted problems.</p></aside>
 </section>
@@ -55,7 +55,7 @@ cd ae-207/labs
 uv sync
 uv run jupyter lab</code></pre>
   </div>
-  <aside class="notes"><p>The first cell of Lab 1.1 imports atabah, mujaz and reference_build and loads 2,000 applicants and 1,200 log rows: if it prints those two numbers, the setup works. Common failures: a path too long on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync); a proxy that blocks GitHub (use Colab). The stand-in is not a language model: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it. Its rules are readable in labs/mujaz.py. With MUJAZ_MODEL=hosted and a free OpenRouter key the same labs call a hosted open-weight model; results then vary from run to run, and only synthetic data may go there.</p></aside>
+  <aside class="notes"><p>The first cell of Lab 1.1 imports fund, assistant and reference_build and loads 2,000 applicants and 1,200 log rows: if it prints those two numbers, the setup works. Common failures: a path too long on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync); a proxy that blocks GitHub (use Colab). The stand-in is not a language model: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it. Its rules are readable in labs/assistant.py. With AE207_MODEL=hosted and a free OpenRouter key the same labs call a hosted open-weight model; results then vary from run to run, and only synthetic data may go there.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -65,7 +65,7 @@ uv run jupyter lab</code></pre>
 
 <section class="slide" id="where-the-rules-apply" data-lo="LO1" data-minutes="3">
   <div class="kicker">The architecture, annotated</div>
-  <h2>Each stage of Mujaz must implement a different duty</h2>
+  <h2>Each stage of the assistant must implement a different duty</h2>
   <table class="t small">
     <tr><th>Stage</th><th>Duty in code</th><th>Ethics principle</th></tr>
     <tr><td><b>1 · Intake</b></td><td>Refuse a purpose that was not approved</td><td>Privacy and security</td></tr>
@@ -74,7 +74,7 @@ uv run jupyter lab</code></pre>
     <tr><td><b>4 · Output</b></td><td>Correct what is wrong, everywhere</td><td>Transparency</td></tr>
     <tr><td><b>5 · Stores</b></td><td>No prompt in the log; retention; deletion</td><td>Accountability</td></tr>
   </table>
-  <aside class="notes"><p>This table is the annotated diagram the supervised check asks for (outcome 1): given an architecture, name what each stage must do. Walk it on labs/mujaz.py, the summarise method: its nine numbered comments are these stages in code. The law behind each line is FN-106's; do not re-teach it. The ethics column uses the names of the SDAIA AI Ethics Principles. Sources: Personal Data Protection Law; AI Ethics Principles.</p></aside>
+  <aside class="notes"><p>This table is the annotated diagram the supervised check asks for (outcome 1): given an architecture, name what each stage must do. Walk it on labs/assistant.py, the summarise method: its nine numbered comments are these stages in code. The law behind each line is FN-106's; do not re-teach it. The ethics column uses the names of the SDAIA AI Ethics Principles. Sources: Personal Data Protection Law; AI Ethics Principles.</p></aside>
 </section>
 
 <section class="slide" id="obligation-requirement-test" data-lo="LO1">
@@ -98,7 +98,7 @@ uv run jupyter lab</code></pre>
   <h2>A requirement names a subject, says "shall", and gives a measure</h2>
   <table class="t">
     <tr><th>A wish</th><th>A requirement</th><th>Its measure</th></tr>
-    <tr><td>Mujaz respects privacy</td><td>No prompt shall contain a field outside the approved list</td><td>Prompts with an extra field: 0</td></tr>
+    <tr><td>The assistant respects privacy</td><td>No prompt shall contain a field outside the approved list</td><td>Prompts with an extra field: 0</td></tr>
     <tr><td>Logs are kept responsibly</td><td>No log row shall hold the prompt text</td><td>Rows with a prompt: 0</td></tr>
     <tr><td>Data stays local</td><td>The model endpoint shall be at an approved location</td><td>Endpoint location = approved location</td></tr>
   </table>
@@ -123,7 +123,7 @@ uv run jupyter lab</code></pre>
   <h2>An impact assessment approves one described processing</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The fund assessed Mujaz before release: health details sit in some letters.</li>
+      <li>The fund assessed the assistant before release: health details sit in some letters.</li>
       <li>The signed assessment describes <b>one</b> build.</li>
       <li>Write its scope as a file beside the code.</li>
     </ul>
@@ -149,7 +149,7 @@ uv run jupyter lab</code></pre>
     <tr><td>Fix a typo on the dashboard</td><td>nothing approved</td><td>re-test only</td></tr>
   </table>
   <div class="callout warn small mt"><b>Re-approval comes before the change ships,</b> not at the next yearly review.</div>
-  <aside class="notes"><p>The five changes of Lab 1.1. The fund's governance rule lists the keys that reopen the assessment: purposes, prompt fields, model, model location, log location, log content. The model version surprises people: no line of Mujaz's code changes, yet the processing does. Day 3 meets the same decision when a provider retires a model.</p></aside>
+  <aside class="notes"><p>The five changes of Lab 1.1. The fund's governance rule lists the keys that reopen the assessment: purposes, prompt fields, model, model location, log location, log content. The model version surprises people: no line of the assistant's code changes, yet the processing does. Day 3 meets the same decision when a provider retires a model.</p></aside>
 </section>
 
 <section class="slide" id="drift-measured" data-lo="LO1">
@@ -171,7 +171,7 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Which change needs the assessment approved again?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Four changes are proposed for next week's release of Mujaz. The approved scope names the purpose, the prompt fields, the model and where it runs. Which one must wait for re-approval?</p>
+    <p class="lead">Four changes are proposed for next week's release of the assistant. The approved scope names the purpose, the prompt fields, the model and where it runs. Which one must wait for re-approval?</p>
     <div class="opts">
       <div class="opt" data-ok>Switching to a newer version of the same in-house model</div>
       <div class="opt" data-why="Code that changes no approved key needs the tests run again, not a new approval">Refactoring the prompt builder without changing its output</div>
@@ -236,7 +236,7 @@ uv run jupyter lab</code></pre>
   <div class="kicker">In-Kingdom hosting</div>
   <h2>Pin every endpoint to an approved location, and test the pin</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 1.2"><code class="language-python">IN_KINGDOM = ["the fund's data centre, Riyadh",
+    <pre class="code s" data-file="Lab 1.2"><code class="language-python">IN_KINGDOM = ["the fund's data centre, City J",
               "the fund's network",
               "a cloud region in the Kingdom"]
 
@@ -406,7 +406,7 @@ def clean(row):
     </ul>
     <div class="card c-purple"><h4>In the prompt</h4><p class="small mb0">"My name is <b>APPLICANT-819be2ac</b>, national ID [NATIONAL_ID]. ... My landlord is [NAME], mobile [MOBILE]."</p></div>
   </div>
-  <aside class="notes"><p>The keyed-hash recipe is FN-106's; here it is one call, mujaz.pseudonym. The key comes from the environment, and a lab default is not a secret. Health data is sensitive data (PDPL Article 1); about 9% of the synthetic letters hold a health sentence, and data/health_terms.json replaces the diagnosis with a category. A pseudonymised letter is still personal data: the mask lowers exposure, not the level.</p></aside>
+  <aside class="notes"><p>The keyed-hash recipe is FN-106's; here it is one call, assistant.pseudonym. The key comes from the environment, and a lab default is not a secret. Health data is sensitive data (PDPL Article 1); about 9% of the synthetic letters hold a health sentence, and data/health_terms.json replaces the diagnosis with a category. A pseudonymised letter is still personal data: the mask lowers exposure, not the level.</p></aside>
 </section>
 
 <section class="slide" id="what-the-numbers-do-not-say" data-lo="LO2">
@@ -574,10 +574,10 @@ def clean(row):
 
 <section class="slide dark" id="next">
   <div class="kicker">Before Day 2</div>
-  <h2>Tomorrow you attack Mujaz, then defend it</h2>
+  <h2>Tomorrow you attack the assistant, then defend it</h2>
   <ul class="bullets">
     <li>Read the summary table of the OWASP Top 10 for LLM Applications 2026 (about 15 minutes).</li>
-    <li>Read the <code>standin</code> function in <code>labs/mujaz.py</code>.</li>
+    <li>Read the <code>standin</code> function in <code>labs/assistant.py</code>.</li>
     <li>Unfinished labs do not block you: Day 2 starts from supplied states.</li>
   </ul>
   <aside class="notes"><p>The address of the OWASP list is in the course sources. Day 2 opens with a review checkpoint on today. Remind the room of the rule for tomorrow: attacks run only against the course's own assistant, in their own notebook, on synthetic data.</p></aside>

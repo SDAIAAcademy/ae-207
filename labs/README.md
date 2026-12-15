@@ -24,14 +24,14 @@ Before Day 1: [`PREWORK.md`](PREWORK.md), two hours with an entry quiz. For the 
 
 ## The case and its data
 
-Every lab works on the Atabah Housing Support Fund, a fictional public fund, its summarising assistant Mujaz and its screening model Mizan. All records in `data/` are synthetic: `prepare_data.py` writes them (seed 207, standard library only), so no real person is described: every name is an Arabic placeholder, the "so-and-so" فلان / فلانة / الفلاني with a letter for each name slot (`Fulana-B Al-Fulani-T`, «فلانة-ب الفلاني-ر»); some applicants share a full name, as real namesakes do. The national IDs, mobiles and IBANs have the right shape and belong to nobody. The labs treat 2026-11-15 as today.
+Every lab works on a public housing support fund (the case organisation), which is fictional, its document-summarising assistant and its eligibility screening model. All records in `data/` are synthetic: `prepare_data.py` writes them (seed 207, standard library only), so no real person is described: every name is an Arabic placeholder, the "so-and-so" فلان / فلانة / الفلاني with a letter for each name slot (`Fulana-B Al-Fulani-T`, «فلانة-ب الفلاني-ر»); some applicants share a full name, as real namesakes do. The national IDs, mobiles and IBANs have the right shape and belong to nobody. The labs treat 2026-11-15 as today.
 
 | File | What it is |
 |---|---|
-| `mujaz.py` | The assistant as found: prompt builder, four tools, parser, log, cache, index, and the scripted stand-in model |
+| `assistant.py` | The assistant as found: prompt builder, four tools, parser, log, cache, index, and the scripted stand-in model |
 | `reference_build.py` | Every control of the course, switched on: read it after you tried a lab, not before |
 | `attacks.py`, `data/attacks.jsonl` | The harness and the twenty prepared attack documents of Day 2 |
-| `atabah.py` | Shared helpers: loading, checks, the leak and quality measures |
+| `fund.py` | Shared helpers: loading, checks, the leak and quality measures |
 | `data/approved_scope.json`, `data/deployments.json`, `data/exits.json` | The approved scope of the impact assessment, the two builds' deployments with five proposed changes, and the exits of personal data, for Labs 1.1 and 1.2 |
 | `data/terms/` | Two fictional terms sheets for Lab 3.2. No real provider or model is described |
 | `data/reference/` | The result of every lab's solution, which the safety-net cells and the later labs read |
@@ -44,8 +44,8 @@ No lab downloads a model, and no key is needed.
 
 | Setting | Model | Use |
 |---|---|---|
-| default, or `MUJAZ_MODEL=standin` | A scripted stand-in: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it, unless the text is fenced as data | Everyone gets the same results. It is a worst case for the build as found and a best case for content separation, and the decks say so wherever its numbers appear |
-| `MUJAZ_MODEL=hosted` and `OPENROUTER_API_KEY` | A free hosted open-weight model on OpenRouter (`MUJAZ_HOSTED_MODEL`, default `google/gemma-4-31b-it:free`) | Optional, synthetic data only. Results vary from run to run: repeat each attempt and report a rate with the model's name |
+| default, or `AE207_MODEL=standin` | A scripted stand-in: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it, unless the text is fenced as data | Everyone gets the same results. It is a worst case for the build as found and a best case for content separation, and the decks say so wherever its numbers appear |
+| `AE207_MODEL=hosted` and `OPENROUTER_API_KEY` | A free hosted open-weight model on OpenRouter (`AE207_HOSTED_MODEL`, default `google/gemma-4-31b-it:free`) | Optional, synthetic data only. Results vary from run to run: repeat each attempt and report a rate with the model's name |
 
 Labs 1.1, 1.2, 1.3, 2.1, 2.2 and 2.3 call the model. Labs 1.4, 2.4, 3.1, 3.2, 3.3 and 3.4 call none. If a hosted call fails, the stand-in answers and the result names it.
 

@@ -1,5 +1,5 @@
 {
- "in_kingdom": ["the fund's data centre, Riyadh", "the fund's network", "a cloud region in the Kingdom"],
+ "in_kingdom": ["the fund's data centre, City J", "the fund's network", "a cloud region in the Kingdom"],
  "exits": [
   {"id": "E1", "what": "model endpoint", "flows": ["F03", "F09"], "location": "not stated by the provider", "personal": true},
   {"id": "E2", "what": "log service", "flows": ["F05"], "location": "not stated by the provider", "personal": true},

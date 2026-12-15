@@ -1,6 +1,6 @@
 {
  "purpose": {
-  "purpose": "Mujaz drafts a short summary of one applicant's letter for a case officer of the fund, who reads it, opens the letter when needed and decides.",
+  "purpose": "The assistant drafts a short summary of one applicant's letter for a case officer of the fund, who reads it, opens the letter when needed and decides.",
   "users": [
    "case officers of the fund",
    "the case-officer lead, for quality review"
@@ -25,7 +25,7 @@
   ],
   "masking": "National IDs, mobiles and IBANs are replaced by typed placeholders and names by keyed pseudonyms before the prompt is built.",
   "retention_days": 90,
-  "location": "an open-weight model served on the fund's own servers in Riyadh; no prompt leaves the fund"
+  "location": "an open-weight model served on the fund's own servers in City J; no prompt leaves the fund"
  },
  "evaluation": [
   {
@@ -59,19 +59,19 @@
    "measured_on": "20 prepared documents, scripted stand-in model"
   },
   {
-   "claim": "Mizan's false negative rate overall, in percent",
+   "claim": "The screening model's false negative rate overall, in percent",
    "key": "fnr_overall_pct",
    "value": 8.7,
    "measured_on": "2,000 past applications"
   },
   {
-   "claim": "Mizan's false negative rate for self-employed applicants, in percent",
+   "claim": "The screening model's false negative rate for self-employed applicants, in percent",
    "key": "fnr_self_employed_pct",
    "value": 25.1,
    "measured_on": "227 eligible self-employed applicants"
   },
   {
-   "claim": "Mizan's false negative rate in Northern Borders, in percent; not established",
+   "claim": "The screening model's false negative rate in Region R4, in percent; not established",
    "key": "fnr_northern_borders_pct",
    "value": 16.4,
    "measured_on": "61 eligible applications: too few"
@@ -87,11 +87,11 @@
    "owner": "Case-officer lead"
   },
   {
-   "limit": "Mizan misses eligible self-employed applicants about three times as often as others. Its flag is not used for them.",
+   "limit": "The screening model misses eligible self-employed applicants about three times as often as others. Its flag is not used for them.",
    "owner": "Director of beneficiary services"
   },
   {
-   "limit": "For Northern Borders there are too few past applications to say whether Mizan treats the region differently.",
+   "limit": "For Region R4 there are too few past applications to say whether the screening model treats the region differently.",
    "owner": "Director of beneficiary services"
   },
   {

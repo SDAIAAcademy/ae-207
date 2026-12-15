@@ -1,5 +1,5 @@
 {
- "order the officers' queue by Mizan's score": 1,
+ "order the officers' queue by the screening model's score": 1,
  "draft a summary of a letter for an officer": 1,
  "put an application on hold until a document arrives": 2,
  "close an unflagged application at the end of the round": 3,

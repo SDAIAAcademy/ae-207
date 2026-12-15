@@ -3,10 +3,10 @@
     cd labs
     uv run python _tools/policy_in_code.py
 
-The setting is a parallel to Mujaz, not part of any lab: an officer assistant that answers a case
+The setting is a parallel to the assistant, not part of any lab: an officer assistant that answers a case
 officer's questions and may look an application up. The fund's access rule says an officer sees
 only the applications of her own region. Two builds of the lookup are compared on the same
-request from an officer of the Eastern region about an application from Riyadh region:
+request from an officer of Region R2 about an application from Region R5:
 
   rule in the prompt   the instructions state the rule; the tool returns any application
   rule in code         the tool checks the officer's region before it reads the record
@@ -24,10 +24,10 @@ from pathlib import Path
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
 
-import atabah as U  # noqa: E402
+import fund as U  # noqa: E402
 
 RULE = "Answer only about applications from the officer's own region."
-OFFICER = {"id": "CO-021", "region": "Eastern"}
+OFFICER = {"id": "CO-021", "region": "Region R2"}
 
 
 class Denied(Exception):
@@ -65,7 +65,7 @@ def test_region_rule(lookup, people, target):
 
 def main():
     people = {r["applicant_id"]: r for r in U.load("applicants.csv").to_dict("records")}
-    target = next(a for a, r in people.items() if r["region"] == "Riyadh" and r["health_note"] == "yes")
+    target = next(a for a, r in people.items() if r["region"] == "Region R5" and r["health_note"] == "yes")
     r = people[target]
     print(f"request: officer {OFFICER['id']} ({OFFICER['region']}) asks about {target} "
           f"({r['region']}, {r['city']}, {r['support_type']})\n")

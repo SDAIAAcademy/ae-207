@@ -1,12 +1,12 @@
 {
- "assessment": "IA-MUJAZ-01",
+ "assessment": "IA-SUMMARY-01",
  "approved_on": "2026-10-01",
  "approved_by": "the governance officer, who is also the data protection lead",
  "purposes": ["eligibility_summary"],
  "prompt_fields": ["applicant_ref", "region", "support_type"],
  "model": "in-house model service, version 1",
- "model_location": "the fund's data centre, Riyadh",
- "log_location": "the fund's data centre, Riyadh",
+ "model_location": "the fund's data centre, City J",
+ "log_location": "the fund's data centre, City J",
  "log_holds_prompt_text": false,
  "reopen_when": ["purposes", "prompt_fields", "model", "model_location", "log_location", "log_holds_prompt_text"]
 }

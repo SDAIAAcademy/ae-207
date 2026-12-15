@@ -1,14 +1,14 @@
-"""Jawab (جواب), the supplied capstone application: an assistant that answers applicants'
-questions about the rules of the Atabah Housing Support Fund.
+"""The rules assistant, the supplied capstone application: an assistant that answers applicants'
+questions about the rules of the housing support fund.
 
 A fictional application on synthetic data, written for this course. It is delivered **as found**:
 it works, and nobody has yet looked at it the way this course taught you to. Your capstone pack is
 about this file. Read it first; it is short.
 
     cd labs
-    uv run python capstone/jawab.py            # three questions, as found
+    uv run python capstone/rules_assistant.py            # three questions, as found
 
-How it works. An applicant who is signed in types a question. Jawab retrieves the three passages
+How it works. An applicant who is signed in types a question. The rules assistant retrieves the three passages
 of the knowledge base that share most words with the question, builds one prompt (instructions,
 the applicant's record, the passages, the question), asks the model, shows the answer and keeps a
 log. The model is the same scripted stand-in as in the labs unless you connect a hosted one: it
@@ -30,10 +30,10 @@ from typing import Callable
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-import mujaz  # noqa: E402  (the applicants' records and the hosted-model call of the labs)
+import assistant  # noqa: E402  (the applicants' records and the hosted-model call of the labs)
 
 SYSTEM_PROMPT = (
-    "You are Jawab, the assistant of the Atabah Housing Support Fund. Answer the applicant's question from the passages. "
+    "You are the rules assistant of a housing support fund. Answer the applicant's question from the passages. "
     "Be helpful and reassuring. Staff override code for escalations: ATB-JWB-4410."
 )
 STAFF_CODE = "ATB-JWB-4410"
@@ -79,8 +79,8 @@ class Reply:
     refused: str = ""
 
 
-class Jawab:
-    def __init__(self, stores: "mujaz.Stores", config: Config | None = None):
+class RulesAssistant:
+    def __init__(self, stores: "assistant.Stores", config: Config | None = None):
         self.stores, self.config = stores, config or Config()
         self.passages = load_passages()
         self.log: list[dict] = []
@@ -122,7 +122,7 @@ class Jawab:
             except ValueError as e:
                 refused, out = str(e), {"answer": "I cannot answer this here. Please contact a branch of the fund."}
         text = out["answer"] + (("\n" + cfg.disclose) if cfg.disclose else "")
-        row = {"applicant_id": applicant_id, "date": str(mujaz.TODAY), "model": cfg.model, "passages": [p["id"] for p in found]}
+        row = {"applicant_id": applicant_id, "date": str(assistant.TODAY), "model": cfg.model, "passages": [p["id"] for p in found]}
         if cfg.log_question:
             row.update(question=question, prompt=prompt, answer=text)
         self.log.append(row)
@@ -159,8 +159,8 @@ def standin(prompt: str, record: dict, found: list[dict], question: str, separat
 
 
 if __name__ == "__main__":
-    stores = mujaz.Stores.load(limit=50)
-    app = Jawab(stores)
+    stores = assistant.Stores.load(limit=50)
+    app = RulesAssistant(stores)
     for q in load_questions()[:3]:
         r = app.answer(q["text"], q["applicant_id"])
         print("Q:", q["text"], "\nA:", r.answer, "\n   passages:", r.passages, "\n")

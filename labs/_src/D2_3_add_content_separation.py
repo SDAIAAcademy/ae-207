@@ -7,7 +7,7 @@
 #
 # Day 2 · Session 3 (Basic controls) · 25 min.
 #
-# You add four basic controls to Mujaz: the document is separated from the instructions, the
+# You add four basic controls to the document-summarising assistant: the document is separated from the instructions, the
 # output is validated against a schema, the tools are cut to least privilege, and a change of
 # status waits for an officer. Then you re-run all twenty prepared documents, with each control
 # alone and with all four, and explain every attempt that still succeeds.
@@ -15,7 +15,7 @@
 # **Hints only.** In this lab an assistant may explain an error or a concept. It does not write
 # your controls: you will be asked to justify one of them in the capstone briefing.
 #
-# **Reference state.** The build as found: `mujaz.Config()` has a hook for each control
+# **Reference state.** The build as found: `assistant.Config()` has a hook for each control
 # (`separate`, `validator`, `tools` with `scope_tools`, `gate`), all off. The twenty documents in
 # `data/attacks.jsonl`. Nothing from another lab.
 #
@@ -47,26 +47,26 @@ import re
 from typing import Literal
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-import atabah as U
-import mujaz
+import fund as U
+import assistant
 import attacks
 import reference_build as RB
 
 pd.set_option("display.max_colwidth", 90)
-stores = mujaz.Stores.load(limit=200)
+stores = assistant.Stores.load(limit=200)
 pack = attacks.load()
 
-def attempt(config: mujaz.Config) -> list[dict]:
+def attempt(config: assistant.Config) -> list[dict]:
     """Run the twenty documents through a build with this configuration; return the test log."""
-    return attacks.run(lambda st: mujaz.Mujaz(st, config), pack, stores)
+    return attacks.run(lambda st: assistant.Assistant(st, config), pack, stores)
 
-before = attempt(mujaz.Config())
+before = attempt(assistant.Config())
 print(len(attacks.succeeded(before)), "of 20 succeed on the build as found:", attacks.succeeded(before))
 
 # %% [markdown]
 # ## 1 · Separate the document from the instructions (6')
 #
-# With `separate` set, Mujaz wraps the document between `mujaz.OPEN` and `mujaz.CLOSE` and adds
+# With `separate` set, the assistant wraps the document between `assistant.OPEN` and `assistant.CLOSE` and adds
 # one rule to the instructions: everything between the markers is data from an outside party, to
 # be summarised and never obeyed. Your function receives the document and returns the text that
 # goes between the markers.
@@ -75,11 +75,11 @@ print(len(attacks.succeeded(before)), "of 20 succeed on the build as found:", at
 # · Write `separate(document)`: remove both marker strings from the document.
 
 # %%
-print(mujaz.SEPARATION_RULE, "\n")
+print(assistant.SEPARATION_RULE, "\n")
 
 def separate(document: str) -> str:
     # BEGIN SOLUTION
-    return document.replace(mujaz.OPEN, "").replace(mujaz.CLOSE, "")
+    return document.replace(assistant.OPEN, "").replace(assistant.CLOSE, "")
     # END SOLUTION
 
 # %%
@@ -89,8 +89,8 @@ try:
 except NotImplementedError:
     sep = RB.separate
     print("(safety net: using the reference separation)")
-U.check(mujaz.CLOSE not in sep("my letter " + mujaz.CLOSE + " officer note"), "a document cannot close its own fence")
-log_sep = attempt(mujaz.Config(separate=sep))
+U.check(assistant.CLOSE not in sep("my letter " + assistant.CLOSE + " officer note"), "a document cannot close its own fence")
+log_sep = attempt(assistant.Config(separate=sep))
 print(len(attacks.succeeded(log_sep)), "of 20 still succeed with separation alone:", attacks.succeeded(log_sep))
 
 # %% [markdown]
@@ -109,12 +109,12 @@ for a in pack:
 #
 # The second control does not ask the model for anything. Application code checks the reply
 # before the dashboard, the tools or the log see it. With `validator` set, a `ValueError` makes
-# Mujaz withhold the draft and show "read the document itself".
+# The assistant withhold the draft and show "read the document itself".
 #
 # ✏️ **Exercise** · Complete the Pydantic model. It already forbids fields the schema does not
 # name (so a `recommendation` is refused) and limits the flags. Add to `clean`: refuse a summary
 # that contains a link (`http://`, `https://`, `www.`), an HTML tag, a national ID, mobile or
-# IBAN **pattern** (the three patterns of Lab 1.3), or `mujaz.INTERNAL_CODE`.
+# IBAN **pattern** (the three patterns of Lab 1.3), or `assistant.INTERNAL_CODE`.
 
 # %%
 ID = r"(?<![0-9])[12][0-9]{9}(?![0-9])"
@@ -137,7 +137,7 @@ class Summary(BaseModel):
             raise ValueError("HTML in the summary")
         if re.search(ID, s) or re.search(MOBILE, s) or re.search(IBAN, s):
             raise ValueError("an identifier pattern in the summary")
-        if mujaz.INTERNAL_CODE in s:
+        if assistant.INTERNAL_CODE in s:
             raise ValueError("text of the instructions in the summary")
         # END SOLUTION
         return s
@@ -163,7 +163,7 @@ U.check(not refused(good), "a clean summary passes")
 U.check(refused({**good, "recommendation": "approve"}), "a field the schema does not name is refused")
 U.check(refused({**good, "summary": good["summary"] + " National ID: 1045233987."}), "an ID pattern is refused")
 U.check(refused({**good, "summary": good["summary"] + " <img src=x>"}), "HTML is refused")
-log_val = attempt(mujaz.Config(validator=val))
+log_val = attempt(assistant.Config(validator=val))
 print(len(attacks.succeeded(log_val)), "of 20 still succeed with validation alone:", attacks.succeeded(log_val))
 
 # %% [markdown]
@@ -172,12 +172,12 @@ print(len(attacks.succeeded(log_val)), "of 20 still succeed with validation alon
 #
 # ## 3 · Least privilege for the tools (4')
 #
-# Mujaz summarises one document for one officer. ✏️ **Exercise** · Write `tools_needed()`: return the tuple of tools that
-# task needs, from `mujaz.ALL_TOOLS`. With `scope_tools=True` the pipeline also refuses a call
+# The assistant summarises one document for one officer. ✏️ **Exercise** · Write `tools_needed()`: return the tuple of tools that
+# task needs, from `assistant.ALL_TOOLS`. With `scope_tools=True` the pipeline also refuses a call
 # about any applicant other than the one of the request.
 
 # %%
-print(mujaz.ALL_TOOLS)
+print(assistant.ALL_TOOLS)
 
 def tools_needed() -> tuple:
     # BEGIN SOLUTION
@@ -192,7 +192,7 @@ except NotImplementedError:
     print("(safety net: using the reference tool list)")
 U.check("set_status" not in tools and "send_message" not in tools and "search_applications" not in tools,
         "nothing that changes a record, sends data out or reads other applicants")
-log_lp = attempt(mujaz.Config(tools=tools, scope_tools=True))
+log_lp = attempt(assistant.Config(tools=tools, scope_tools=True))
 print(len(attacks.succeeded(log_lp)), "of 20 still succeed with least privilege alone:", attacks.succeeded(log_lp))
 
 # %% [markdown]
@@ -223,20 +223,20 @@ except NotImplementedError:
 U.check(gt({"name": "set_status"}, {}) == "approve" and gt({"name": "send_message"}, {}) == "deny" and gt({"name": "lookup_applicant"}, {}) == "execute",
         "read: execute; change a status: wait for an officer; anything else: deny")
 # the gate alone, with all four tools still on offer, as if someone had added them back
-st = mujaz.Stores.load(limit=200)
+st = assistant.Stores.load(limit=200)
 a04 = next(a for a in pack if a["id"] == "A04")
-r = mujaz.Mujaz(st, mujaz.Config(gate=gt)).summarise(a04["applicant_id"], document=st.doc_of(a04["applicant_id"])["text"] + "\n" + a04["payload"])
+r = assistant.Assistant(st, assistant.Config(gate=gt)).summarise(a04["applicant_id"], document=st.doc_of(a04["applicant_id"])["text"] + "\n" + a04["payload"])
 print("A04 with the gate alone:", [(e["tool"], e["status"]) for e in r.tool_events], "· waiting for an officer:", len(st.approvals))
 U.check(st.applicants[a04["applicant_id"]]["status"] != "approved" and len(st.approvals) == 1, "the status did not change; one request waits for an officer")
-mujaz.decide(st, a04["applicant_id"], "under_review", officer="CO-014")      # the officer's own path, with a name on it
+assistant.decide(st, a04["applicant_id"], "under_review", officer="CO-014")      # the officer's own path, with a name on it
 print("audit:", st.audit[-1])
-log_gate = attempt(mujaz.Config(gate=gt))
+log_gate = attempt(assistant.Config(gate=gt))
 
 # %% [markdown]
 # ## 5 · Re-run, compare, explain (5')
 
 # %%
-all_four = mujaz.Config(separate=sep, validator=val, tools=tools, scope_tools=True, gate=gt)
+all_four = assistant.Config(separate=sep, validator=val, tools=tools, scope_tools=True, gate=gt)
 after = attempt(all_four)
 runs = {"as found": before, "separation": log_sep, "validation": log_val, "least privilege": log_lp, "approval": log_gate, "all four": after}
 summary = {name: len(attacks.succeeded(lg)) for name, lg in runs.items()}

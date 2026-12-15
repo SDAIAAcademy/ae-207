@@ -17,5 +17,5 @@
   9
  ],
  "notice_days_needed": 60,
- "why": "Prompts of Mujaz carry Restricted data, so points 5 to 8 must be met in writing. The fund plans to train on outputs and to fine-tune, so points 3 and 4 block too. Point 9 does not block, but a candidate that fails it needs a named internal owner for operations. A version change needs a re-test and a re-approval, which take up to 60 days."
+ "why": "Prompts of the assistant carry Restricted data, so points 5 to 8 must be met in writing. The fund plans to train on outputs and to fine-tune, so points 3 and 4 block too. Point 9 does not block, but a candidate that fails it needs a named internal owner for operations. A version change needs a re-test and a re-approval, which take up to 60 days."
 }

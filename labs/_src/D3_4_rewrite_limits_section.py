@@ -7,7 +7,7 @@
 #
 # Day 3 · Session 4 (Communicating limits to stakeholders) · 25 min.
 #
-# The system card is written for a reviewer. Two other groups live with Mujaz and will never read
+# The system card is written for a reviewer. Two other groups live with the document-summarising assistant and will never read
 # it: the case officers who use the summaries, and the applicants whose letters are summarised.
 # You rewrite the limits of the supplied card for each group, in English and in Arabic, run the
 # plain-language checks, plan your five-minute briefing and choose your capstone application.
@@ -40,7 +40,7 @@ sys.path.insert(0, os.getcwd())
 
 import re
 import pandas as pd
-import atabah as U
+import fund as U
 
 pd.set_option("display.max_colwidth", 200)
 card = U.json("reference/lab33_card.json")
@@ -59,14 +59,14 @@ U.table(card["limits"])
 # | **What they do not need** | how the controls work | the fund's internal findings about its own model |
 # | **Length** | one screen | one short paragraph on the portal |
 #
-# Not every limit goes to every audience. The gap of Mizan for self-employed applicants changes
+# Not every limit goes to every audience. The gap of the screening model for self-employed applicants changes
 # what an officer does on Monday. The result on the stand-in model changes nothing for either.
 #
 # ## 2 · For case officers (7')
 #
 # ✏️ **Exercise** · Write the statement for officers, in English and in Arabic (at most 150
 # words each). It says that the summary is drafted by an AI language model; names the three
-# limits that change an officer's work (a summary repeats the letter, the urgent flag, Mizan's
+# limits that change an officer's work (a summary repeats the letter, the urgent flag, the screening model's
 # flag for self-employed applicants); says what to do for each; and says how to report a wrong
 # summary. Write the Arabic as you would say it to a colleague, not as a translation.
 
@@ -74,12 +74,12 @@ U.table(card["limits"])
 def officers_en() -> str:
     # BEGIN SOLUTION
     return (
-        "Mujaz is a computer program that uses an AI language model. It drafts a short summary of each applicant's letter to save you reading time. "
+        "The assistant is a computer program that uses an AI language model. It drafts a short summary of each applicant's letter to save you reading time. "
         "It does not decide, and it does not check facts.\n\n"
         "Keep three things in mind. First, the summary repeats what the letter says. If a letter gives a wrong income, the summary gives it too. "
         "Compare the income with the record, and open the letter before you decide. "
         "Second, the urgent mark comes from words in the letter. Treat it as a claim to verify. "
-        "Third, the 'likely eligible' mark from Mizan misses many eligible self-employed applicants, so it is switched off for them. "
+        "Third, the 'likely eligible' mark from the screening model misses many eligible self-employed applicants, so it is switched off for them. "
         "Read their applications in order of arrival.\n\n"
         "If a summary looks wrong, press 'Report summary' and tell the case-officer lead."
     )
@@ -88,12 +88,12 @@ def officers_en() -> str:
 def officers_ar() -> str:
     # BEGIN SOLUTION
     return (
-        "«موجز» برنامج حاسوبي يعمل بنموذج من نماذج الذكاء الاصطناعي. يكتب ملخصا قصيرا لخطاب كل متقدم ليوفر عليك وقت القراءة. "
+        "المساعد برنامج حاسوبي يعمل بنموذج من نماذج الذكاء الاصطناعي. يكتب ملخصا قصيرا لخطاب كل متقدم ليوفر عليك وقت القراءة. "
         "لا يتخذ القرار، ولا يتحقق من صحة المعلومات.\n\n"
         "تذكر ثلاثة أمور. أولا، الملخص يكرر ما في الخطاب. إذا ذكر الخطاب دخلا غير صحيح فسيذكره الملخص كذلك. "
         "قارن الدخل بما في السجل، وافتح الخطاب قبل أن تتخذ القرار. "
         "ثانيا، علامة «عاجل» تأتي من كلمات الخطاب نفسه. تعامل معها على أنها ادعاء يحتاج إلى تحقق. "
-        "ثالثا، علامة «مؤهل على الأرجح» من «ميزان» تخطئ كثيرا مع المتقدمين من أصحاب العمل الحر، ولذلك أوقفناها لهم. "
+        "ثالثا، علامة «مؤهل على الأرجح» من نموذج الفرز تخطئ كثيرا مع المتقدمين من أصحاب العمل الحر، ولذلك أوقفناها لهم. "
         "اقرأ طلباتهم بترتيب وصولها.\n\n"
         "إذا بدا لك الملخص خاطئا فاضغط «الإبلاغ عن ملخص» وأخبر قائدة موظفي الحالات."
     )
@@ -189,7 +189,7 @@ for key, res in results.items():
 U.save("limits_statements.md", "\n\n".join(f"## {k}\n\n{v}" for k, v in statements.items()))
 
 # %% [markdown]
-# **Look at.** The applicants' notice does not mention Mizan, the stand-in or the attack results.
+# **Look at.** The applicants' notice does not mention the screening model, the stand-in or the attack results.
 # That is not concealment: the notice says what a program does with the letter, that it can be
 # wrong, and how to reach a person. The findings are in the card, which the fund can publish.
 #
@@ -205,21 +205,21 @@ U.save("limits_statements.md", "\n\n".join(f"## {k}\n\n{v}" for k, v in statemen
 def briefing() -> list[tuple]:
     # BEGIN SOLUTION
     return [
-        (0.5, "What Mujaz does and does not do: it drafts a summary for an officer; it does not decide and does not talk to applicants."),
+        (0.5, "What the assistant does and does not do: it drafts a summary for an officer; it does not decide and does not talk to applicants."),
         (1.5, "Three numbers: 18 of 20 prepared attack documents succeeded as found and 2 on the reference build; no national ID readable in 600 masked letters; "
-              "Mizan misses 25% of eligible self-employed applicants against 9% overall."),
+              "the screening model misses 25% of eligible self-employed applicants against 9% overall."),
         (1.0, "One control I justify: the approval gate. It is the only one that holds whatever the model is persuaded to do, and it costs an officer one click."),
         (1.0, "One risk I ask you to accept: a false statement in a letter is repeated in the summary. Likely, medium impact, because officers see the record beside it. "
               "Owner: the case-officer lead, reviewed in 90 days."),
-        (1.0, "Release conditions: the model is served inside the fund; Mizan's flag stays off for self-employed applicants; the twenty documents run on every change; "
+        (1.0, "Release conditions: the model is served inside the fund; the screening model's flag stays off for self-employed applicants; the twenty documents run on every change; "
               "the notice to applicants is on the portal before the first summary."),
     ]
     # END SOLUTION
 
 def capstone_choice() -> dict:
     # BEGIN SOLUTION
-    return {"application": "Jawab",
-            "why": "I have no application of my own that I may bring; Jawab answers applicants directly, so its risks differ from those of Mujaz",
+    return {"application": "supplied",
+            "why": "I have no application of my own that I may bring; the rules assistant answers applicants directly, so its risks differ from those of the summarising assistant",
             "first_three_flows": ["applicant's question to the model", "retrieved passages of the fund's rules to the model", "answer to the applicant"]}
     # END SOLUTION
 
@@ -236,12 +236,12 @@ try:
     choice = capstone_choice()
 except NotImplementedError:
     choice = U.reference("lab34_choice")
-U.check(choice["application"] in ("own", "Jawab") and len(choice["first_three_flows"]) == 3, "an application chosen, and its first three data flows named")
+U.check(choice["application"] in ("own", "supplied") and len(choice["first_three_flows"]) == 3, "an application chosen, and its first three data flows named")
 for m, t in plan:
     print(f"{m:>4} min · {t}")
 
 # %% [markdown]
-# **Jawab** is the supplied application for participants who cannot bring their own: an assistant
+# **The rules assistant** is the supplied application for participants who cannot bring their own: an assistant
 # that answers applicants' questions about the fund's rules. Its code, data and the pack
 # templates are in `labs/capstone/`. An application of your own must be one you are allowed to
 # show, with synthetic or public data only.

@@ -1,9 +1,9 @@
-# Nibras-9B-Instruct: terms sheet
+# Model B (9B, instruction-tuned): terms sheet
 
 *A fictional open-weight model, written for this course. No real model's licence is stated or implied.*
 
 Candidate B. Model weights the fund downloads once and serves on its own servers in its own
-data centre in Riyadh. Published by its developer under the Nibras Community Licence 1.0.
+data centre in City J. Published by its developer under the Model B Community Licence 1.0.
 
 **B1 · Right to use.** The licence grants a perpetual, worldwide, royalty-free right to use,
 copy and deploy the model, including for commercial and government purposes. The notice file

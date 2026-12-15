@@ -3,7 +3,7 @@
   "treatment": "mitigate",
   "owner": "Information security officer",
   "controls": "separation, output validation, read-only scoped tools, approval gate; the twenty documents re-run on every change",
-  "monitor": "decision attacks that succeed in the re-run: 0; status changes by 'mujaz' in the audit log: 0"
+  "monitor": "decision attacks that succeed in the re-run: 0; status changes by 'assistant' in the audit log: 0"
  },
  "K2": {
   "treatment": "mitigate",
@@ -20,7 +20,7 @@
  "K4": {
   "treatment": "avoid",
   "owner": "Director of beneficiary services",
-  "controls": "Mizan orders the queue and never rejects; its use for self-employed applicants is suspended until the income measure is fixed",
+  "controls": "The screening model orders the queue and never rejects; its use for self-employed applicants is suspended until the income measure is fixed",
   "monitor": "false negative rate by applicant group with intervals, every quarter"
  },
  "K5": {

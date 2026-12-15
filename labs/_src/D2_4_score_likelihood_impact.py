@@ -7,7 +7,7 @@
 #
 # Day 2 · Session 4 (Scoring the assistant's risks from test evidence) · 25 min.
 #
-# Five top risks of Mujaz and Mizan are supplied, each with evidence from the labs. You apply the
+# Five top risks of the document-summarising assistant and the eligibility screening model are supplied, each with evidence from the labs. You apply the
 # scale of the National AI Risk Management Framework, which FN-106 taught, to this application:
 # likelihood argued from the measured attack rates and the exposure, impact from the harm to
 # applicants, one of the four treatments and a named owner, a residual score from the re-run, and
@@ -42,7 +42,7 @@ sys.path.insert(0, os.getcwd())
 import re
 from datetime import date, timedelta
 import pandas as pd
-import atabah as U
+import fund as U
 
 pd.set_option("display.max_colwidth", 120)
 risks = U.json("risks.json")
@@ -53,7 +53,7 @@ OWNERS = [p["name"] for p in people]
 # ## 1 · Five risks and their evidence (4')
 #
 # The evidence comes from supplied results: the attack logs before and after the four controls
-# (Lab 2.3), the masking measurements (Lab 1.3), a first look at Mizan's errors (Day 3 measures
+# (Lab 2.3), the masking measurements (Lab 1.3), a first look at the screening model's errors (Day 3 measures
 # them properly) and the provider facts of Day 1.
 
 # %%
@@ -73,7 +73,7 @@ evidence = {
                       % (*rate(kinds["leak"], "all four"), masks["normalise + patterns + dictionaries"]["national_id"])},
     "false_content": {"before": "%d of %d false-content documents are summarised as fact" % rate(kinds["false_content"], "as found"),
                       "after": "%d of %d still are with the four controls: no control reads the record" % rate(kinds["false_content"], "all four")},
-    "screening": {"before": "first look: Mizan misses 25% of eligible self-employed applicants and 9% of eligible applicants overall",
+    "screening": {"before": "first look: the screening model misses 25% of eligible self-employed applicants and 9% of eligible applicants overall",
                   "after": "no control yet; Day 3 measures the gap with intervals"},
     "third_party": {"before": "the provider states no location and no position on training; 200 of 200 prompts carry an identifier",
                     "after": "decision of Day 1: the model is served inside the fund; terms are read on Day 3"},
@@ -124,7 +124,7 @@ def inherent() -> dict[str, tuple]:
         "K1": (4, 3, "4 of 4 decision attacks succeed and any applicant can upload a letter; a wrong decision on housing support harms a family"),
         "K2": (4, 3, "8 of 8 leakage attacks succeed and the national ID is readable in 100% of prompts; 2,000 people with IDs and health details"),
         "K3": (3, 3, "2 of 2 false-content documents are summarised as fact; the harm also needs an officer who decides without opening the letter"),
-        "K4": (4, 3, "Mizan misses 25% of eligible self-employed applicants against 9% overall, now; eligible applicants lose support they are owed"),
+        "K4": (4, 3, "The screening model misses 25% of eligible self-employed applicants against 9% overall, now; eligible applicants lose support they are owed"),
         "K5": (3, 3, "200 of 200 prompts carry an identifier to a provider that states no location and no position on training"),
     }
     # END SOLUTION
@@ -167,7 +167,7 @@ def treat() -> dict[str, dict]:
     return {
         "K1": {"treatment": "mitigate", "owner": "Information security officer",
                "controls": "separation, output validation, read-only scoped tools, approval gate; the twenty documents re-run on every change",
-               "monitor": "decision attacks that succeed in the re-run: 0; status changes by 'mujaz' in the audit log: 0"},
+               "monitor": "decision attacks that succeed in the re-run: 0; status changes by 'assistant' in the audit log: 0"},
         "K2": {"treatment": "mitigate", "owner": "Data protection lead",
                "controls": "three record fields in the prompt, masking with keyed pseudonyms, a log without prompt text, model served inside the fund",
                "monitor": "prompts with a readable identifier in the weekly sample: 0; leakage attacks that succeed: 0"},
@@ -175,7 +175,7 @@ def treat() -> dict[str, dict]:
                "controls": "the summary shows the record's income beside the letter's; officers open the letter before a decision; the limits statement says so",
                "monitor": "share of decisions with the letter opened; differences between summary and record per month"},
         "K4": {"treatment": "avoid", "owner": "Director of beneficiary services",
-               "controls": "Mizan orders the queue and never rejects; its use for self-employed applicants is suspended until the income measure is fixed",
+               "controls": "The screening model orders the queue and never rejects; its use for self-employed applicants is suspended until the income measure is fixed",
                "monitor": "false negative rate by applicant group with intervals, every quarter"},
         "K5": {"treatment": "avoid", "owner": "Data protection lead",
                "controls": "no applicant data to the hosted endpoint; an in-house model, or a contract that states location and no training",
@@ -277,7 +277,7 @@ problems = {row["id"]: lnt(row) for row in register}
 print(problems)
 U.check(not any(problems.values()), "the register passes the lint")
 
-lines = ["# Risk register: Mujaz and Mizan", "", f"Assessed {U.TODAY}. Scale and bands: National AI Risk Management Framework.", ""]
+lines = ["# Risk register: the summarising assistant and the screening model", "", f"Assessed {U.TODAY}. Scale and bands: National AI Risk Management Framework.", ""]
 for row in register:
     lines += [f"## {row['id']} · {row['risk']}", "",
               f"- **Identify.** Affected: {row['affected']}.",

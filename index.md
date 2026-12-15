@@ -196,4 +196,4 @@ A responsible-use and security pack for an application the participant built, fo
 
 SDAIA Academy · AI Engineering Track · Responsible and Secure AI Engineering Practice
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 37b1a9e
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 37b1a9e

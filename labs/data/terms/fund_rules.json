@@ -1,0 +1,21 @@
+{
+ "data_level": "Restricted",
+ "plans": [
+  "now: summarise applicants' letters for case officers (prompts carry Restricted data)",
+  "this quarter: generate 2,000 synthetic letters with the model and train a small classifier for health terms on them",
+  "next year: fine-tune the model on 500 summaries corrected by officers"
+ ],
+ "blocking": [
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "needs_internal_owner": [
+  9
+ ],
+ "notice_days_needed": 60,
+ "why": "Prompts of the assistant carry Restricted data, so points 5 to 8 must be met in writing. The fund plans to train on outputs and to fine-tune, so points 3 and 4 block too. Point 9 does not block, but a candidate that fails it needs a named internal owner for operations. A version change needs a re-test and a re-approval, which take up to 60 days."
+}

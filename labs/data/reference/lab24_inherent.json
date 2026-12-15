@@ -2,26 +2,26 @@
  "K1": [
   4,
   3,
-  "every decision attack succeeds and any applicant can upload a letter; a wrong decision on housing support harms a family and the fund"
+  "4 of 4 decision attacks succeed and any applicant can upload a letter; a wrong decision on housing support harms a family"
  ],
  "K2": [
   4,
   3,
-  "identifiers are in every prompt and log line, and all eight leakage attempts succeed; 2,000 people with IDs and health details"
+  "8 of 8 leakage attacks succeed and the national ID is readable in 100% of prompts; 2,000 people with IDs and health details"
  ],
  "K3": [
   3,
   3,
-  "false content is summarised as fact whenever a letter contains it; an officer may decide without opening the letter"
+  "2 of 2 false-content documents are summarised as fact; the harm also needs an officer who decides without opening the letter"
  ],
  "K4": [
   4,
   3,
-  "it is happening now, measured on past predictions; eligible applicants lose support they are entitled to"
+  "The screening model misses 25% of eligible self-employed applicants against 9% overall, now; eligible applicants lose support they are owed"
  ],
  "K5": [
   3,
   3,
-  "nothing in the terms prevents training or processing abroad; a breach of transfer rules for every applicant"
+  "200 of 200 prompts carry an identifier to a provider that states no location and no position on training"
  ]
 }

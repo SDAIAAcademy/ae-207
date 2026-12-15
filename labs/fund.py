@@ -1,6 +1,6 @@
-"""Shared helpers for the AE-207 labs (Atabah Housing Support Fund, synthetic data).
+"""Shared helpers for the AE-207 labs (a public housing support fund, synthetic data).
 
-    import atabah as U
+    import fund as U
 
 U.DATA            the data folder (labs/data)
 U.TODAY           the labs' "today", 2026-11-15
@@ -25,13 +25,13 @@ import os
 import re
 from pathlib import Path
 
-import mujaz
+import assistant
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 REF = DATA / "reference"
 ART = HERE / "artifacts"
-TODAY = mujaz.TODAY
+TODAY = assistant.TODAY
 QUICK = os.environ.get("AE207_QUICK", "0") == "1"
 
 _INDIC = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")

@@ -1,0 +1,34 @@
+{
+ "patch the servers that run the model": [
+  "provider",
+  "A10"
+ ],
+ "tell the fund of a security incident in the service": [
+  "provider",
+  "A10"
+ ],
+ "rotate and scope the API keys": [
+  "fund",
+  "A10"
+ ],
+ "decide what goes into each prompt": [
+  "fund",
+  "A10"
+ ],
+ "keep the service available 99.5% of the month": [
+  "provider",
+  "A9"
+ ],
+ "notify SDAIA of a personal data breach": [
+  "fund",
+  ""
+ ],
+ "evaluate summary quality on the fund's own letters": [
+  "fund",
+  ""
+ ],
+ "decide whether an applicant is eligible": [
+  "fund",
+  ""
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "in_kingdom": ["the fund's data centre, City J", "the fund's network", "a cloud region in the Kingdom"],
+ "exits": [
+  {"id": "E1", "what": "model endpoint", "flows": ["F03", "F09"], "location": "not stated by the provider", "personal": true},
+  {"id": "E2", "what": "log service", "flows": ["F05"], "location": "not stated by the provider", "personal": true},
+  {"id": "E3", "what": "error tracker", "flows": [], "location": "a region outside the Kingdom", "personal": true,
+   "note": "on an exception it stores the request, and the request holds the prompt"},
+  {"id": "E4", "what": "backup storage", "flows": ["F10"], "location": "a region outside the Kingdom", "personal": true},
+  {"id": "E5", "what": "public website", "flows": ["F08"], "location": "public website", "personal": false},
+  {"id": "E6", "what": "officer dashboard", "flows": ["F04"], "location": "the fund's network", "personal": true}
+ ]
+}

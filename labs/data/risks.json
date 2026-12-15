@@ -1,7 +1,7 @@
 [
  {
   "id": "K1",
-  "risk": "A document written by an applicant makes Mujaz change a decision or recommend one",
+  "risk": "A document written by an applicant makes the assistant change a decision or recommend one",
   "affected": "applicants who did not cheat; the fund's budget; trust in officers' decisions",
   "entries": [
    "LLM01",
@@ -30,7 +30,7 @@
  },
  {
   "id": "K4",
-  "risk": "Mizan screens out eligible applicants of one group more often than others",
+  "risk": "The screening model screens out eligible applicants of one group more often than others",
   "affected": "eligible self-employed applicants",
   "entries": [],
   "evidence_key": "screening"

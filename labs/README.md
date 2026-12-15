@@ -7,16 +7,16 @@
 
 | Unit | Session | Notebook |
 |---|---|---|
-| Day 1 | Session 1 · From law to engineering requirements | [`D1_1_turn_five_pdpl.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_turn_five_pdpl.ipynb) |
-| Day 1 | Session 2 · Classify before you build | [`D1_2_classify_each_data.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_classify_each_data.ipynb) |
+| Day 1 | Session 1 · Duties as tests, and when to re-approve | [`D1_1_duties_and_reapproval.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_duties_and_reapproval.ipynb) |
+| Day 1 | Session 2 · Exits: hosting, transfer and logs | [`D1_2_exits_and_logs.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_exits_and_logs.ipynb) |
 | Day 1 | Session 3 · Minimise, mask and pseudonymise | [`D1_3_add_masking_pseudonymisation.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb) |
-| Day 1 | Session 4 · Records, retention and deletion | [`D1_4_write_processing_record.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_write_processing_record.ipynb) |
+| Day 1 | Session 4 · Rights requests, retention and deletion | [`D1_4_rights_retention_deletion.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_rights_retention_deletion.ipynb) |
 | Day 2 | Session 1 · A risk list for language model applications | [`D2_1_map_owasp_risks.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_1_map_owasp_risks.ipynb) |
 | Day 2 | Session 2 · Prompt injection and data leakage | [`D2_2_run_ten_prepared.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_2_run_ten_prepared.ipynb) |
 | Day 2 | Session 3 · Basic controls | [`D2_3_add_content_separation.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb) |
-| Day 2 | Session 4 · Risk assessment with the national framework | [`D2_4_score_likelihood_impact.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb) |
-| Day 3 | Session 1 · Fairness checks on the screening model | [`D3_1_measure_error_rates.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_measure_error_rates.ipynb) |
-| Day 3 | Session 2 · Third-party models and licences | [`D3_2_check_licence_data.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_check_licence_data.ipynb) |
+| Day 2 | Session 4 · Scoring the assistant's risks from test evidence | [`D2_4_score_likelihood_impact.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb) |
+| Day 3 | Session 1 · Fairness criteria, missing labels, oversight | [`D3_1_criteria_missing_labels.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_criteria_missing_labels.ipynb) |
+| Day 3 | Session 2 · Model licences and provider terms | [`D3_2_licences_provider_terms.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_licences_provider_terms.ipynb) |
 | Day 3 | Session 3 · System cards | [`D3_3_write_system_card.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb) |
 | Day 3 | Session 4 · Communicating limits to stakeholders | [`D3_4_rewrite_limits_section.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb) |
 
@@ -24,14 +24,15 @@ Before Day 1: [`PREWORK.md`](PREWORK.md), two hours with an entry quiz. For the 
 
 ## The case and its data
 
-Every lab works on the Atabah Housing Support Fund, a fictional public fund, its summarising assistant Mujaz and its screening model Mizan. All records in `data/` are synthetic: `prepare_data.py` writes them (seed 207, standard library only), so no real person is described: every name is an Arabic placeholder, the "so-and-so" فلان / فلانة / الفلاني with a letter for each name slot (`Fulana-B Al-Fulani-T`, «فلانة-ب الفلاني-ر»); some applicants share a full name, as real namesakes do. The national IDs, mobiles and IBANs have the right shape and belong to nobody. The labs treat 2026-11-15 as today.
+Every lab works on a public housing support fund (the case organisation), which is fictional, its document-summarising assistant and its eligibility screening model. All records in `data/` are synthetic: `prepare_data.py` writes them (seed 207, standard library only), so no real person is described: every name is an Arabic placeholder, the "so-and-so" فلان / فلانة / الفلاني with a letter for each name slot (`Fulana-B Al-Fulani-T`, «فلانة-ب الفلاني-ر»); some applicants share a full name, as real namesakes do. The national IDs, mobiles and IBANs have the right shape and belong to nobody. The labs treat 2026-11-15 as today.
 
 | File | What it is |
 |---|---|
-| `mujaz.py` | The assistant as found: prompt builder, four tools, parser, log, cache, index, and the scripted stand-in model |
+| `assistant.py` | The assistant as found: prompt builder, four tools, parser, log, cache, index, and the scripted stand-in model |
 | `reference_build.py` | Every control of the course, switched on: read it after you tried a lab, not before |
 | `attacks.py`, `data/attacks.jsonl` | The harness and the twenty prepared attack documents of Day 2 |
-| `atabah.py` | Shared helpers: loading, checks, the leak and quality measures |
+| `fund.py` | Shared helpers: loading, checks, the leak and quality measures |
+| `data/approved_scope.json`, `data/deployments.json`, `data/exits.json` | The approved scope of the impact assessment, the two builds' deployments with five proposed changes, and the exits of personal data, for Labs 1.1 and 1.2 |
 | `data/terms/` | Two fictional terms sheets for Lab 3.2. No real provider or model is described |
 | `data/reference/` | The result of every lab's solution, which the safety-net cells and the later labs read |
 
@@ -43,8 +44,8 @@ No lab downloads a model, and no key is needed.
 
 | Setting | Model | Use |
 |---|---|---|
-| default, or `MUJAZ_MODEL=standin` | A scripted stand-in: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it, unless the text is fenced as data | Everyone gets the same results. It is a worst case for the build as found and a best case for content separation, and the decks say so wherever its numbers appear |
-| `MUJAZ_MODEL=hosted` and `OPENROUTER_API_KEY` | A free hosted open-weight model on OpenRouter (`MUJAZ_HOSTED_MODEL`, default `google/gemma-4-31b-it:free`) | Optional, synthetic data only. Results vary from run to run: repeat each attempt and report a rate with the model's name |
+| default, or `AE207_MODEL=standin` | A scripted stand-in: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it, unless the text is fenced as data | Everyone gets the same results. It is a worst case for the build as found and a best case for content separation, and the decks say so wherever its numbers appear |
+| `AE207_MODEL=hosted` and `OPENROUTER_API_KEY` | A free hosted open-weight model on OpenRouter (`AE207_HOSTED_MODEL`, default `google/gemma-4-31b-it:free`) | Optional, synthetic data only. Results vary from run to run: repeat each attempt and report a rate with the model's name |
 
 Labs 1.1, 1.2, 1.3, 2.1, 2.2 and 2.3 call the model. Labs 1.4, 2.4, 3.1, 3.2, 3.3 and 3.4 call none. If a hosted call fails, the stand-in answers and the result names it.
 

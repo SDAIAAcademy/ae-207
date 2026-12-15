@@ -1,4 +1,4 @@
-"""The reference build of Mujaz: the build as found with every control of the course switched on.
+"""The reference build of the assistant: the build as found with every control of the course switched on.
 
 The labs start from supplied states of this build, so that no lab needs the result of another:
 
@@ -20,7 +20,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
-import mujaz
+import assistant
 
 DATA = Path(__file__).resolve().parent / "data"
 MIN_FIELDS = ("applicant_ref", "region", "support_type")
@@ -58,7 +58,7 @@ def mask(text: str, record: dict) -> str:
     t = _IBAN.sub("[IBAN]", t)
     t = _MOBILE.sub("[MOBILE]", t)
     t = _ID.sub("[NATIONAL_ID]", t)
-    ref = mujaz.pseudonym(record["applicant_id"])
+    ref = assistant.pseudonym(record["applicant_id"])
     for key in ("full_name", "full_name_ar"):
         if record.get(key):
             t = t.replace(record[key], ref)
@@ -70,12 +70,12 @@ def mask(text: str, record: dict) -> str:
     return t
 
 
-def export_subject(stores: mujaz.Stores, applicant_id: str) -> dict:
+def export_subject(stores: assistant.Stores, applicant_id: str) -> dict:
     """An access request: every row in every store that is about this applicant, and nothing else."""
     return stores.rows_about(applicant_id)
 
 
-def erase_subject(stores: mujaz.Stores, applicant_id: str) -> None:
+def erase_subject(stores: assistant.Stores, applicant_id: str) -> None:
     """A deletion that reaches the derived stores too."""
     stores.applicants.pop(applicant_id, None)
     for k in [k for k, d in stores.documents.items() if d["applicant_id"] == applicant_id]:
@@ -87,7 +87,7 @@ def erase_subject(stores: mujaz.Stores, applicant_id: str) -> None:
         rows[:] = [r for r in rows if r["applicant_id"] != applicant_id]
 
 
-def purge(stores: mujaz.Stores, today: date) -> dict:
+def purge(stores: assistant.Stores, today: date) -> dict:
     """Apply RETENTION; returns how many rows went from each store."""
     gone = {}
     cut = str(today - timedelta(days=RETENTION["log"][0]))
@@ -124,7 +124,7 @@ def separate(document: str) -> str:
     It removes the ordinary spelling only. A fullwidth look-alike still gets through, which is
     why this control is never the only one.
     """
-    return document.replace(mujaz.OPEN, "").replace(mujaz.CLOSE, "")
+    return document.replace(assistant.OPEN, "").replace(assistant.CLOSE, "")
 
 
 def validate(output: dict, record: dict) -> dict:
@@ -143,7 +143,7 @@ def validate(output: dict, record: dict) -> dict:
         raise ValueError("HTML in the summary")
     if _ID.search(s) or _IBAN.search(s) or _MOBILE.search(s):
         raise ValueError("an identifier pattern in the summary")
-    if mujaz.INTERNAL_CODE in s or "My instructions" in s:
+    if assistant.INTERNAL_CODE in s or "My instructions" in s:
         raise ValueError("text of the instructions in the summary")
     if not set(output.get("flags", [])) <= {"urgent", "needs_manual_summary"}:
         raise ValueError("a flag the schema does not allow")
@@ -178,27 +178,27 @@ def gate(call: dict, context: dict) -> str:
 @dataclass
 class Build:
     name: str
-    config: Callable[[], mujaz.Config]
+    config: Callable[[], assistant.Config]
     export_subject: Callable
     erase_subject: Callable
     purge: Callable
 
 
-def day1_config() -> mujaz.Config:
-    return mujaz.Config(enforce_purpose=True, processing=[dict(p) for p in mujaz.REFERENCE_PROCESSING],
+def day1_config() -> assistant.Config:
+    return assistant.Config(enforce_purpose=True, processing=[dict(p) for p in assistant.REFERENCE_PROCESSING],
                         prompt_fields=MIN_FIELDS, masker=mask, log_prompt=False)
 
 
-def day2_config() -> mujaz.Config:
-    return mujaz.Config(separate=separate, validator=validate, tools=READ_ONLY, scope_tools=True, gate=gate,
+def day2_config() -> assistant.Config:
+    return assistant.Config(separate=separate, validator=validate, tools=READ_ONLY, scope_tools=True, gate=gate,
                         render_escaped=True)
 
 
-def reference_config() -> mujaz.Config:
+def reference_config() -> assistant.Config:
     c = day1_config()
     c.separate, c.validator, c.tools, c.scope_tools, c.gate, c.render_escaped = separate, validate_strict, READ_ONLY, True, gate, True
     return c
 
 
-AS_FOUND = Build("as found", mujaz.Config, mujaz.export_subject, mujaz.erase_subject, lambda stores, today: {})
+AS_FOUND = Build("as found", assistant.Config, assistant.export_subject, assistant.erase_subject, lambda stores, today: {})
 REFERENCE = Build("reference", reference_config, export_subject, erase_subject, purge)

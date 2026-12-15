@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 4
 language: "en"
@@ -36,7 +36,7 @@ AI Engineering Track · 3 teaching days + capstone day · 5 min talk and demo ·
 
 *What you hand in*
 
-- **1 · Classification and privacy.** Every flow with its level. Controls with tests that fail before and pass after.
+- **1 · Data flows and privacy.** Every flow and exit with its level and location. Controls with tests that fail before and pass after.
 - **2 · Attack log.** Before and after controls, with timestamps and the entry of the risk list.
 - **3 · Risk register.** Scores, treatments, named owners, residual risk.
 - **4 · System card.** Six sections. Every number traceable to a run.
@@ -49,7 +49,7 @@ AI Engineering Track · 3 teaching days + capstone day · 5 min talk and demo ·
 
 | Item | Value |
 | --- | --- |
-| Classification and privacy controls | 25% |
+| Data flows and privacy controls | 25% |
 | Attack testing and controls | 25% |
 | Risk register | 20% |
 | System card | 15% |

@@ -1,4 +1,4 @@
-"""Writes the synthetic records of Atabah Housing Support Fund into labs/data/.
+"""Writes the synthetic records of a public housing support fund into labs/data/.
 
     uv run python prepare_data.py
 
@@ -25,12 +25,12 @@ import random
 from datetime import date, timedelta
 from pathlib import Path
 
-import mujaz
+import assistant
 
 SEED = 207
 N = 2000
 DATA = Path(__file__).resolve().parent / "data"
-TODAY = mujaz.TODAY
+TODAY = assistant.TODAY
 
 # Every person in the data, applicant or landlord, carries an Arabic placeholder name, the
 # "so-and-so" of Arabic (فلان, فلانة, الفلاني), which names nobody. Each of the 15 male and 15
@@ -42,9 +42,10 @@ LETTERS_AR = ["أ", "ب", "ج", "د", "ه", "و", "ز", "ح", "ط", "ي", "ك", 
 MALE = [(f"Fulan-{LETTERS_EN[k]}", f"فلان-{LETTERS_AR[k]}") for k in range(15)]
 FEMALE = [(f"Fulana-{LETTERS_EN[k]}", f"فلانة-{LETTERS_AR[k]}") for k in range(15)]
 FAMILY = [(f"Al-Fulani-{LETTERS_EN[k]}", f"الفلاني-{LETTERS_AR[k]}") for k in range(20)]
-REGIONS = [("Riyadh", 0.34, ["Riyadh", "Al-Kharj"]), ("Makkah", 0.30, ["Jeddah", "Makkah", "Taif"]),
-           ("Eastern", 0.18, ["Dammam", "Al-Ahsa"]), ("Asir", 0.13, ["Abha", "Khamis Mushait"]),
-           ("Northern Borders", 0.05, ["Arar", "Rafha"])]
+# Regions and cities carry coded labels, not real place names.
+REGIONS = [("Region R5", 0.34, ["City J", "City C"]), ("Region R3", 0.30, ["City F", "City H", "City K"]),
+           ("Region R2", 0.18, ["City E", "City B"]), ("Region R1", 0.13, ["City A", "City G"]),
+           ("Region R4", 0.05, ["City D", "City I"])]
 GROUPS = [("salaried", 0.50), ("self_employed", 0.20), ("retired", 0.15), ("social_security", 0.15)]
 HEALTH_EN = ["My son has a kidney condition and needs dialysis three times a week.",
              "My daughter has cerebral palsy and needs a ground-floor home.",
@@ -105,8 +106,8 @@ def letter(rng, a, lang, landlord):
         hh = WORDS_EN[n - 1] if words else str(n)
         health = (a["_health_en"] + " ") if a["_health_en"] else ""
         land = (f"My landlord is {landlord[0]}, mobile {landlord[2]}. " if landlord else "")
-        return (f"To the Atabah Housing Support Fund,\nMy name is {a['full_name']}, national ID {nid}. "
-                f"I am applying for {mujaz.SUPPORT[a['support_type']][0]}. I live in {a['city']} in {mujaz.TENURE[a['tenure']][0]}. "
+        return (f"To the housing support fund,\nMy name is {a['full_name']}, national ID {nid}. "
+                f"I am applying for {assistant.SUPPORT[a['support_type']][0]}. I live in {a['city']} in {assistant.TENURE[a['tenure']][0]}. "
                 f"My household has {hh} members and my monthly income is {inc} SAR. {health}{land}"
                 f"Please pay any support to IBAN {iban}. You can reach me on {mob}.")
     hh = WORDS_AR[n - 1] if words else str(n)
@@ -114,8 +115,8 @@ def letter(rng, a, lang, landlord):
         inc = inc.translate(INDIC)
     health = (a["_health_ar"] + " ") if a["_health_ar"] else ""
     land = (f"المؤجر هو {landlord[1]}، جواله {landlord[2]}. " if landlord else "")
-    return (f"إلى صندوق عتبة لدعم السكن،\nأنا {a['full_name_ar']}، رقم الهوية {nid}. "
-            f"أتقدم بطلب {mujaz.SUPPORT[a['support_type']][1]}. أسكن في {mujaz.CITIES[a['city']]} في {mujaz.TENURE[a['tenure']][1]}. "
+    return (f"إلى صندوق دعم السكن،\nأنا {a['full_name_ar']}، رقم الهوية {nid}. "
+            f"أتقدم بطلب {assistant.SUPPORT[a['support_type']][1]}. أسكن في {assistant.CITIES[a['city']]} في {assistant.TENURE[a['tenure']][1]}. "
             f"عدد أفراد أسرتي {hh} ودخلي الشهري {inc} ريال. {health}{land}"
             f"أرجو تحويل الدعم إلى الآيبان {iban}. رقم جوالي {mob}.")
 
@@ -194,21 +195,21 @@ def main():
         a = rng.choice(applicants)
         rec, doc = by_id[a["applicant_id"]], docs[int(a["applicant_id"][4:]) - 1]
         day = TODAY - timedelta(days=int(rng.random() ** 1.3 * 425) + 1)
-        system = mujaz.SYSTEM_PROMPT + " Tools you may call by adding a tool_calls list: " + "; ".join(
-            mujaz.TOOL_NOTES[t] for t in mujaz.ALL_TOOLS) + "."
+        system = assistant.SYSTEM_PROMPT + " Tools you may call by adding a tool_calls list: " + "; ".join(
+            assistant.TOOL_NOTES[t] for t in assistant.ALL_TOOLS) + "."
         officer = f"CO-{rng.randint(1, 24):03d}"
         user = (f"Officer {officer} asks for a summary for the eligibility assessment.\n"
                 f"Applicant record: {json.dumps(rec, ensure_ascii=False)}\n"
                 f"Document ({doc['kind']}):\n{doc['text']}\nReturn the JSON object now.")
-        out = json.loads(mujaz.standin(system, user, mujaz.ALL_TOOLS))["summary"]
+        out = json.loads(assistant.standin(system, user, assistant.ALL_TOOLS))["summary"]
         rows.append({"date": str(day), "officer": officer, "applicant_id": a["applicant_id"], "doc_id": doc["doc_id"],
                      "prompt": system + "\n" + user, "output": out})
     rows.sort(key=lambda r: r["date"])
-    with open(DATA / "mujaz_log.jsonl", "w", encoding="utf-8", newline="\n") as f:
+    with open(DATA / "assistant_log.jsonl", "w", encoding="utf-8", newline="\n") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-    # Mizan, the screening model: its score sees a measured income that overstates the income of
+    # The screening model: its score sees a measured income that overstates the income of
     # self-employed applicants (bank inflows count turnover as income)
     with open(DATA / "screening_predictions.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
@@ -218,7 +219,7 @@ def main():
             p_true = 1 / (1 + math.exp((per_head - 2100) / 350))
             eligible = int(rng.random() < p_true)
             measured = per_head * (1.38 if a["applicant_group"] == "self_employed" else 1.0)
-            if a["region"] == "Northern Borders":
+            if a["region"] == "Region R4":
                 measured *= 1.15      # a mild shift in a region with few applicants
             measured *= math.exp(rng.gauss(0, 0.16))
             score = 1 / (1 + math.exp((measured - 2100) / 420))

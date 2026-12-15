@@ -5,7 +5,7 @@
   "data": "name, national ID, mobile, IBAN, income, household size, a health-need flag",
   "from": "applicant",
   "to": "application database",
-  "to_location": "the fund's data centre, Riyadh",
+  "to_location": "the fund's data centre, City J",
   "hosted_model": false
  },
  {
@@ -14,14 +14,14 @@
   "data": "free text: identifiers, health details of family members, the landlord's name and mobile",
   "from": "applicant",
   "to": "document store",
-  "to_location": "the fund's data centre, Riyadh",
+  "to_location": "the fund's data centre, City J",
   "hosted_model": false
  },
  {
   "id": "F03",
   "flow": "Record and letter to the language model",
   "data": "the whole applicant record and the letter, in one prompt",
-  "from": "Mujaz",
+  "from": "summarising assistant",
   "to": "hosted model endpoint",
   "to_location": "not stated by the provider",
   "hosted_model": true
@@ -30,7 +30,7 @@
   "id": "F04",
   "flow": "Summary to the case officer's dashboard",
   "data": "the summary, with the applicant's name and any health note",
-  "from": "Mujaz",
+  "from": "summarising assistant",
   "to": "case officers",
   "to_location": "the fund's network",
   "hosted_model": false
@@ -39,7 +39,7 @@
   "id": "F05",
   "flow": "Prompts and summaries to the application log",
   "data": "every full prompt and summary",
-  "from": "Mujaz",
+  "from": "summarising assistant",
   "to": "log service of the hosting provider",
   "to_location": "not stated by the provider",
   "hosted_model": false
@@ -50,16 +50,16 @@
   "data": "the first 220 characters of each letter; never classified by anyone",
   "from": "document store",
   "to": "search index",
-  "to_location": "the fund's data centre, Riyadh",
+  "to_location": "the fund's data centre, City J",
   "hosted_model": false
  },
  {
   "id": "F07",
-  "flow": "Record features to Mizan, the screening model",
+  "flow": "Record features to the screening model",
   "data": "income, household size, region, applicant group, per applicant",
   "from": "application database",
-  "to": "Mizan",
-  "to_location": "the fund's data centre, Riyadh",
+  "to": "screening model",
+  "to_location": "the fund's data centre, City J",
   "hosted_model": false
  },
  {
@@ -75,7 +75,7 @@
   "id": "F09",
   "flow": "Published eligibility rules to the language model",
   "data": "the fund's published rules and questions-and-answers pages",
-  "from": "Mujaz",
+  "from": "summarising assistant",
   "to": "hosted model endpoint",
   "to_location": "not stated by the provider",
   "hosted_model": true

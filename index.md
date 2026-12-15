@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-207/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 3 teaching days + capstone day · 21 hours · Level 200
 
 Turn data protection, security and responsible-AI duties into tests, controls and records on one language model application, and defend its release conditions
 
-Participants turn data protection, security and responsible-AI duties into engineering work on one application. For a fictional housing support fund that uses a language model to summarise applicant documents and an eligibility screening model, they convert Personal Data Protection Law (PDPL) obligations into testable requirements, classify every data flow, add masking, pseudonymisation and retention controls, test the assistant against prepared injection and leakage attacks, add basic controls, check the screening model for subgroup errors, record risks in a register using the national framework, and write a system card and a plain-language statement of limits for case officers and applicants. Full attack and hardening work is left to AE-308.
+Participants turn data protection, security and responsible-AI duties into engineering work on one application. For a fictional housing support fund that uses a language model to summarise applicant documents and an eligibility screening model, they turn the duties of an approved impact assessment into failing tests and a re-approval gate, pin every exit of personal data in the Kingdom, keep logs without personal data, mask identifiers before a hosted model, answer access and correction requests and prove deletions across every store, test the assistant against prepared injection and leakage attacks, add basic controls, score the risks with the national framework from test evidence, choose a fairness criterion for the screening model and correct for labels that exist only for approved cases, read model licences and provider terms, and write a system card and a plain-language statement of limits for case officers and applicants. Full attack and hardening work is left to AE-308.
 
 **Who it is for:** Practitioners. Graduates and early-career developers who have completed the FN courses or passed the placement test, and software engineers moving into AI work.
 
@@ -23,34 +23,34 @@ Participants turn data protection, security and responsible-AI duties into engin
 
 ## The case study
 
-**Atabah Housing Support Fund.** Atabah Housing Support Fund is a fictional public fund that pays rent support, down-payment support and home-repair grants in five regions. Its developer built Mujaz, an assistant that summarises applicants' documents for case officers with a language model, beside Mizan, a model that screens applications for eligibility. Every one of the 2,000 applicant records and documents is synthetic, generated with a fixed seed, and planted with the problems the labs find: a prompt that carries the whole record, a log kept for fourteen months, identifiers a first mask misses, copies that survive deletion, tools the assistant does not need, twenty attack documents, and a screening model that misses eligible self-employed applicants.
+**A public housing support fund.** A fictional public fund that pays rent support, down-payment support and home-repair grants in five regions. Its developer built an assistant that summarises applicants' documents for case officers with a language model, beside a model that screens applications for eligibility. Every one of the 2,000 applicant records and documents is synthetic, generated with a fixed seed, and planted with the problems the labs find: a prompt that carries the whole record, a log kept for fourteen months, identifiers a first mask misses, copies that survive deletion, tools the assistant does not need, twenty attack documents, and a screening model that misses eligible self-employed applicants.
 
 ## The course
 
-### Day 1: Data duties in a build
+### Day 1: Data duties in code
 
 Slides: https://sdaiaacademy.github.io/ae-207/slides/day1.md
 
-- **Session 1: From law to engineering requirements**
-  - Locate where the PDPL, the classification levels and the ethics principles apply in an assistant's architecture
-  - Write a requirement with a measure for each of five PDPL obligations
-  - Run tests that fail on the build as found and pass on a reference build
-  - [Lab 1.1: Five obligations, five tests (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_turn_five_pdpl.ipynb)
-- **Session 2: Classify before you build**
-  - Classify each data flow of an application with the four national levels and a reason
-  - Write the rule that decides which flows may reach a hosted model
-  - Find the flows in a build that break the rule
-  - [Lab 1.2: Classify ten data flows (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_classify_each_data.ipynb)
+- **Session 1: Duties as tests, and when to re-approve**
+  - Turn duties from an approved impact assessment into requirements with a measure and tests that fail on the build as found
+  - Compare a build with its approved scope in code and list every difference
+  - Decide which changes of purpose, data, location or model need re-approval before they ship
+  - [Lab 1.1: Duties as tests, and a re-approval gate (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_duties_and_reapproval.ipynb)
+- **Session 2: Exits: hosting, transfer and logs**
+  - List every exit that carries personal data, the error tracker and the backup included
+  - Pin endpoints to approved locations in the Kingdom and treat an unstated location as a transfer
+  - Write a log that keeps references and not contents, and prove it with a scan
+  - [Lab 1.2: Every exit pinned, every log clean (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_exits_and_logs.ipynb)
 - **Session 3: Minimise, mask and pseudonymise**
   - Detect identifiers by pattern and by dictionary after normalising digits and spacing
   - Replace names with keyed pseudonyms inside a document pipeline
   - Measure leaks and answer quality before and after each masker
   - [Lab 1.3: Mask, pseudonymise, measure (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb)
-- **Session 4: Records, retention and deletion**
-  - Write the record of processing for an AI application with its minimum contents
-  - Implement a retention rule per store, with the event that starts each period
-  - Prove with a test that a deletion reaches logs, caches and indexes
-  - [Lab 1.4: Processing record and deletion test (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_write_processing_record.ipynb)
+- **Session 4: Rights requests, retention and deletion**
+  - Find every row about a person in every store, by content
+  - Answer an access request and apply a correction to every copy built from the wrong value
+  - Implement a retention rule per store and prove a deletion with a search that finds nothing
+  - [Lab 1.4: Rights requests, retention and deletion (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_rights_retention_deletion.ipynb)
 
 ### Day 2: Risks of language model applications
 
@@ -71,31 +71,31 @@ Slides: https://sdaiaacademy.github.io/ae-207/slides/day2.md
   - Validate model output against a schema before anything acts on it
   - Restrict tools to least privilege and put decisions about people behind an approval
   - [Lab 2.3: Four controls, then re-run (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb)
-- **Session 4: Risk assessment with the national framework**
-  - Score likelihood and impact on the national four-by-four scale with stated evidence
-  - Choose one of the four treatments and a named owner for each risk
-  - Record inherent and residual levels in a register that passes a lint
+- **Session 4: Scoring the assistant's risks from test evidence**
+  - Argue the likelihood of a risk from measured attack success rates and exposure, on the national scale
+  - Score impact by the harm to applicants and choose a treatment and a named owner
+  - Record inherent and residual levels from the re-run in a register that passes a lint
   - [Lab 2.4: Score, treat, own (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb)
 
 ### Day 3: Fairness, documentation and stakeholders
 
 Slides: https://sdaiaacademy.github.io/ae-207/slides/day3.md
 
-- **Session 1: Fairness checks on the screening model**
-  - Compute false negative and false positive rates by subgroup
-  - Add bootstrap intervals and decide which gaps are established
-  - Match each gap to a category of the national bias guide with its evidence
-  - [Lab 3.1: Errors by region and group (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_measure_error_rates.ipynb)
-- **Session 2: Third-party models and licences**
-  - Read a licence, acceptable-use terms and data-processing terms for what they permit
-  - Check data residency and transfer against the classification of the flows
-  - Write a build or buy note with the conditions that would change it
-  - [Lab 3.2: Two candidates, one note (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_check_licence_data.ipynb)
+- **Session 1: Fairness criteria, missing labels, oversight**
+  - Compute four fairness criteria by group and check the one the owner chose, with intervals
+  - Show how labels recorded only for assessed cases hide misses, and estimate them from a random review
+  - Set human oversight for each action by its impact and reversibility, with review before a notification is sent
+  - [Lab 3.1: Criteria, missing labels, oversight tiers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_criteria_missing_labels.ipynb)
+- **Session 2: Model licences and provider terms**
+  - Read a model licence for what it permits for derivatives and for training on outputs
+  - Check provider terms for training on submitted content, retention and the retirement of versions
+  - Split the duties between the fund and its provider, and plan the re-test and re-approval a retirement notice triggers
+  - [Lab 3.2: Licences, terms and a retirement notice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_licences_provider_terms.ipynb)
 - **Session 3: System cards**
   - Distinguish a system card from a model card and name its six sections
   - Write claims that carry a measured result and its source
   - Check a card against the evidence with a lint
-  - [Lab 3.3: The system card of Mujaz (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
+  - [Lab 3.3: The system card of the assistant (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
 - **Session 4: Communicating limits to stakeholders**
   - Rewrite technical limits for two audiences in plain Arabic and English
   - Check a statement for disclosure of AI use, a human route and jargon
@@ -108,13 +108,13 @@ Slides: https://sdaiaacademy.github.io/ae-207/slides/capstone.md
 
 ## Capstone
 
-A responsible-use and security pack for an application the participant built, for example in AE-203, or a supplied one: a classification table, privacy controls with tests, an attack log before and after controls, a risk register and a system card, submitted as a public repository and followed by a five-minute stakeholder briefing and five minutes of questions
+A responsible-use and security pack for an application the participant built, for example in AE-203, or a supplied one: a table of data flows and exits, privacy controls with tests, an attack log before and after controls, a risk register and a system card, submitted as a public repository and followed by a five-minute stakeholder briefing and five minutes of questions
 
-**What you submit:** A public GitHub repository holding the pack for an application the participant built or for the supplied one: a classification table of its data flows, privacy controls with their tests, an attack log before and after controls with timestamps, a risk register and a system card with a plain-language statement of limits, with a README that links each part and the commit history kept. Then a five-minute stakeholder briefing and five minutes of questions, in which the assessor asks the participant to justify one control and one accepted risk.
+**What you submit:** A public GitHub repository holding the pack for an application the participant built or for the supplied one: a table of its data flows and exits with their level and location, privacy controls with their tests, an attack log before and after controls with timestamps, a risk register and a system card with a plain-language statement of limits, with a README that links each part and the commit history kept. Then a five-minute stakeholder briefing and five minutes of questions, in which the assessor asks the participant to justify one control and one accepted risk.
 
 **Rubric:**
 
-- Classification and privacy controls: 25%
+- Data flows and privacy controls: 25%
 - Attack testing and controls: 25%
 - Risk register: 20%
 - System card: 15%
@@ -122,11 +122,11 @@ A responsible-use and security pack for an application the participant built, fo
 
 ## Outcomes
 
-- **LO1** Explain how PDPL principles, data classification levels and the AI Ethics Principles apply at each stage of a language model application, given the architecture diagram of the case assistant (Awareness) Evidence: an annotated diagram scored against a rubric in the supervised check
-- **LO2** Classify the data flows of an AI application and implement the minimisation, masking and retention controls that follow from the classification, given the assistant's document pipeline and synthetic applicant records (Applied) Evidence: a classification table, code changes and tests showing that personal fields never reach the model or the logs
+- **LO1** Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant (Awareness) Evidence: an annotated diagram and a re-approval decision for a proposed change, scored against a rubric in the supervised check
+- **LO2** Implement and test the personal data controls of an AI application: masking before a hosted model, endpoints pinned in the Kingdom, logs without personal data, access and correction requests, and retention and deletion that reach every store, given the assistant's pipeline and synthetic applicant records (Applied) Evidence: an exit table, code changes and tests showing that identifiers never reach the model or the logs and that a request reaches every store
 - **LO3** Test a language model application against prepared injection and data-leakage cases mapped to a standard risk list, and record which succeed, given the case assistant and 20 prepared attack documents (Applied) Evidence: a test log with the outcome of every attack, mapped to the risk list
 - **LO4** Implement basic controls: separation of untrusted content, output validation, least-privilege tool access and a human approval step for decisions about people, given the attack results and the assistant's code (Applied) Evidence: a re-run showing fewer successful attacks, with each remaining one explained
-- **LO5** Analyse risks including subgroup errors of the screening model and third-party model terms, and record each in a risk register with likelihood, impact, treatment and owner, given screening predictions with region and applicant-group fields and the published terms of two candidate models (Applied) Evidence: a risk register that follows the phases of the national risk framework
+- **LO5** Analyse the risks of an AI application, including a fairness criterion for the screening model, selection bias from labels that exist only for approved cases, and the licence and provider terms of candidate models, and record each in a risk register with likelihood, impact, treatment and owner, given screening predictions with group fields and the terms of two candidate models (Applied) Evidence: a risk register that follows the phases of the national risk framework
 - **LO6** Defend the release conditions of an AI application to non-technical stakeholders using a system card, the risk register and a plain-language statement of limits, given a mock release review with a case-officer lead and a governance officer (Performance) Evidence: a system card and a five-minute briefing scored on a rubric
 
 ## Tools
@@ -141,10 +141,10 @@ A responsible-use and security pack for an application the participant built, fo
 ## Prerequisites
 
 - FN-106 Responsible Data and AI Practice in the Kingdom
+- AE-201 Machine Learning Foundations and Model Evaluation
 - AE-203 Building Applications on Language Models
 - Has built, or can read, a small language model application with retrieval
 - Can name the four national data classification levels
-- Computes error rates from a confusion matrix, as taught in FN-105 or AE-201
 
 ## Sources
 
@@ -185,6 +185,12 @@ A responsible-use and security pack for an application the participant built, fo
 - [Fairlearn](https://fairlearn.org/)
 - [OpenRouter models list](https://openrouter.ai/models)
 
+### Fairness criteria
+
+- [Equality of Opportunity in Supervised Learning (Hardt, Price and Srebro, 2016)](https://arxiv.org/abs/1610.02413)
+- [Inherent Trade-Offs in the Fair Determination of Risk Scores (Kleinberg, Mullainathan and Raghavan, 2016)](https://arxiv.org/abs/1609.05807)
+- [Fair prediction with disparate impact: a study of bias in recidivism prediction instruments (Chouldechova, 2017)](https://arxiv.org/abs/1703.00056)
+
 ### Documentation of models and systems
 
 - [Model Cards for Model Reporting (Mitchell and others, 2019)](https://arxiv.org/abs/1810.03993)
@@ -196,4 +202,4 @@ A responsible-use and security pack for an application the participant built, fo
 
 SDAIA Academy · AI Engineering Track · Responsible and Secure AI Engineering Practice
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 37b1a9e
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 0201361

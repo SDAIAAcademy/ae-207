@@ -1,7 +1,7 @@
 [
  {
   "name": "Director of beneficiary services",
-  "role": "owns Mujaz and Mizan as a service"
+  "role": "owns the assistant and the screening model as a service"
  },
  {
   "name": "Case-officer lead",
@@ -16,8 +16,8 @@
   "role": "information security"
  },
  {
-  "name": "Developer of Mujaz",
-  "role": "built Mujaz"
+  "name": "Developer of the assistant",
+  "role": "built the assistant"
  },
  {
   "name": "AI engineer",

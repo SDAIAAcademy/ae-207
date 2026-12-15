@@ -1,0 +1,38 @@
+[
+ {
+  "group": "retired",
+  "n": 316,
+  "base": 72.5,
+  "flag": 76.6,
+  "fnr": 3.5,
+  "fpr": 24.1,
+  "precision": 91.3
+ },
+ {
+  "group": "salaried",
+  "n": 1016,
+  "base": 50.3,
+  "flag": 52.3,
+  "fnr": 7.0,
+  "fpr": 11.1,
+  "precision": 89.5
+ },
+ {
+  "group": "self_employed",
+  "n": 373,
+  "base": 60.9,
+  "flag": 47.7,
+  "fnr": 25.1,
+  "fpr": 5.5,
+  "precision": 95.5
+ },
+ {
+  "group": "social_security",
+  "n": 295,
+  "base": 85.1,
+  "flag": 89.5,
+  "fnr": 2.0,
+  "fpr": 40.9,
+  "precision": 93.2
+ }
+]

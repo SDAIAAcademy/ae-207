@@ -14,6 +14,7 @@ Aligned with the catalog's course boundaries: the law, the classification levels
 - Pace: Day 1 about 2,560 on-slide words, Day 2 2,527, Day 3 2,443 (before: 3,998, 3,710, 3,822).
 - Review: 12 older practice questions rewritten to the exam-style standard and two added, `lo2-minimise-fields` (data minimisation) and `lo5-licence-flows-down` (the licence of a tuned model); `lo2-derived`, `lo5-residual` and `lo5-terms` removed as copies of deck checkpoints. The bank has 47 practice questions.
 - Review: the notes of `assessment-describes-one-build` (Day 1) cite PDPL Article 22 and Article 25 of its Implementing Regulation for the impact assessment.
+- Review: the README's outcomes, capstone and prerequisites now match course.json, and the pre-work names AE-201 among the courses it assumes.
 
 ## 2027.2.0 (2026-11-24)
 

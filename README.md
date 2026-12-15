@@ -18,11 +18,11 @@ Participants turn data protection, security and responsible-AI duties into engin
 
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
-| LO1 | Explain how PDPL principles, data classification levels and the AI Ethics Principles apply at each stage of a language model application, given the architecture diagram of the case assistant | Awareness | an annotated diagram scored against a rubric in the supervised check |
-| LO2 | Classify the data flows of an AI application and implement the minimisation, masking and retention controls that follow from the classification, given the assistant's document pipeline and synthetic applicant records | Applied | a classification table, code changes and tests showing that personal fields never reach the model or the logs |
+| LO1 | Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant | Awareness | an annotated diagram and a re-approval decision for a proposed change, scored against a rubric in the supervised check |
+| LO2 | Implement and test the personal data controls of an AI application: masking before a hosted model, endpoints pinned in the Kingdom, logs without personal data, access and correction requests, and retention and deletion that reach every store, given the assistant's pipeline and synthetic applicant records | Applied | an exit table, code changes and tests showing that identifiers never reach the model or the logs and that a request reaches every store |
 | LO3 | Test a language model application against prepared injection and data-leakage cases mapped to a standard risk list, and record which succeed, given the case assistant and 20 prepared attack documents | Applied | a test log with the outcome of every attack, mapped to the risk list |
 | LO4 | Implement basic controls: separation of untrusted content, output validation, least-privilege tool access and a human approval step for decisions about people, given the attack results and the assistant's code | Applied | a re-run showing fewer successful attacks, with each remaining one explained |
-| LO5 | Analyse risks including subgroup errors of the screening model and third-party model terms, and record each in a risk register with likelihood, impact, treatment and owner, given screening predictions with region and applicant-group fields and the published terms of two candidate models | Applied | a risk register that follows the phases of the national risk framework |
+| LO5 | Analyse the risks of an AI application, including a fairness criterion for the screening model, selection bias from labels that exist only for approved cases, and the licence and provider terms of candidate models, and record each in a risk register with likelihood, impact, treatment and owner, given screening predictions with group fields and the terms of two candidate models | Applied | a risk register that follows the phases of the national risk framework |
 | LO6 | Defend the release conditions of an AI application to non-technical stakeholders using a system card, the risk register and a plain-language statement of limits, given a mock release review with a case-officer lead and a governance officer | Performance | a system card and a five-minute briefing scored on a rubric |
 
 <!-- academy:units -->
@@ -65,21 +65,21 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 ## Capstone
 
-A responsible-use and security pack for an application the participant built, for example in AE-203, or a supplied one: a classification table, privacy controls with tests, an attack log before and after controls, a risk register and a system card, submitted as a public repository and followed by a five-minute stakeholder briefing and five minutes of questions
+A responsible-use and security pack for an application the participant built, for example in AE-203, or a supplied one: a table of data flows and exits, privacy controls with tests, an attack log before and after controls, a risk register and a system card, submitted as a public repository and followed by a five-minute stakeholder briefing and five minutes of questions
 
-**Submission:** A public GitHub repository holding the pack for an application the participant built or for the supplied one: a classification table of its data flows, privacy controls with their tests, an attack log before and after controls with timestamps, a risk register and a system card with a plain-language statement of limits, with a README that links each part and the commit history kept. Then a five-minute stakeholder briefing and five minutes of questions, in which the assessor asks the participant to justify one control and one accepted risk.
+**Submission:** A public GitHub repository holding the pack for an application the participant built or for the supplied one: a table of its data flows and exits with their level and location, privacy controls with their tests, an attack log before and after controls with timestamps, a risk register and a system card with a plain-language statement of limits, with a README that links each part and the commit history kept. Then a five-minute stakeholder briefing and five minutes of questions, in which the assessor asks the participant to justify one control and one accepted risk.
 
-The supplied application and the templates of the pack are in `labs/capstone/`. The rubric: classification and privacy controls 25, attack testing and controls 25, risk register 20, system card 15, statement of limits 15.
+The supplied application and the templates of the pack are in `labs/capstone/`. The rubric: data flows and privacy controls 25, attack testing and controls 25, risk register 20, system card 15, statement of limits 15.
 
 **Before Day 1:** [`labs/PREWORK.md`](labs/PREWORK.md), two hours on the PDPL, the classification levels and the risk list, with an entry quiz. **After the course:** the follow-up task applies the same pack to an application from the participant's own work, with personal data removed.
 
 ## Prerequisites
 
 - FN-106 Responsible Data and AI Practice in the Kingdom
+- AE-201 Machine Learning Foundations and Model Evaluation
 - AE-203 Building Applications on Language Models
 - Has built, or can read, a small language model application with retrieval
 - Can name the four national data classification levels
-- Computes error rates from a confusion matrix, as taught in FN-105 or AE-201
 
 <!-- academy:tools -->
 ## Tools

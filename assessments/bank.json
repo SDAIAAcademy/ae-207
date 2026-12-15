@@ -5,28 +5,29 @@
     {
       "id": "lo1-requirement",
       "type": "single",
-      "prompt": "A team must show that its assistant keeps personal data no longer than needed. Which requirement can a test check as written?",
+      "prompt": "A licensing authority approved an impact assessment for its assistant, which summarises licence applications with a language model. The assessment allows 4 fields of each application in the prompt: reference number, licence type, region and fee band. The build as found sends 19 fields in every prompt. The data protection lead wants a requirement that a test can check on every change before release. Which requirement should the engineer write?",
       "options": [
-        "The assistant shall respect the storage limitation principle",
-        "The team shall review retention once a year",
-        "The assistant shall hold no log entry older than 90 days",
-        "The fund shall publish a retention policy"
+        "The assistant shall respect the principle of minimum data in every prompt that it builds",
+        "The team shall check the 4 allowed fields with the data protection lead every quarter",
+        "No prompt shall contain any field beyond the allowed 4; prompts with an extra field: 0",
+        "The assistant shall send no more than 10 fields, about half of the 19 it sends today"
       ],
       "correct": [
         2
       ],
-      "explanation": "It names the subject, the behaviour and a measure, so a test can count entries older than 90 days and expect zero.",
+      "explanation": "A testable requirement names the subject, says \"shall\" and gives a measure: prompts with a field beyond the allowed 4 must number 0, which a test can count on every change. A cap of 10 fields is measurable but still lets 6 fields through that nobody approved, and the principle and the quarterly review give a test nothing to count.",
       "misconceptions": [
-        "States a value; no two engineers would write the same test for it",
-        "Describes a promise by people, not a property of the build",
+        "Restates the principle; two engineers would write two different tests from it",
+        "Describes a promise by people, not a property of the build that a test can read",
         "",
-        "Names a document that can exist while the build ignores it"
+        "Takes the measure from today's build, not from the approved scope; 10 fields still exceed 4"
       ],
       "lo": [
         "LO1"
       ],
       "day": "day1",
       "session": 1,
+      "slide": "wish-or-requirement",
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -92,21 +93,21 @@
     {
       "id": "lo1-red-test",
       "type": "single",
-      "prompt": "A new test for the minimum-data requirement passes on the first run against the build as found, which is known to send the whole record to the model. What should the engineer conclude?",
+      "prompt": "A scholarship office's assistant is known to send 14 fields in every prompt, while its approved scope allows 5. An engineer writes a test for this minimum-data requirement and runs it on the build as found. The output reads:\nTest R2, minimum data: PASS;\nPrompts checked: 0;\nPrompts with a field outside the approved list: 0.\nThe engineer plans to add the test to the suite that runs on every change. What should the engineer conclude?",
       "options": [
-        "The requirement was already met and the finding was wrong",
-        "The test is fine; someone must have fixed the build since the review",
-        "Passing tests need no further attention",
-        "The test checks nothing yet and must first fail on this build"
+        "The requirement is met, since the test found 0 prompts with a field outside the approved list",
+        "The build was fixed after the review, so the finding about the 14 fields can now be closed",
+        "The test can join the suite now, since passing on every change keeps the build in scope",
+        "The test read no prompt; it must run the build first and fail on it before it counts"
       ],
       "correct": [
         3
       ],
-      "explanation": "A test that cannot fail on a build that violates the requirement gives no evidence. Red first, then green.",
+      "explanation": "The test checked 0 prompts, so its pass says nothing about a build known to send 14 fields where 5 are allowed. A test is evidence only when it exercises the build and turns red on the build as found; it turns green after the fix, not before.",
       "misconceptions": [
-        "Trusts a green result over a known fact about the build",
-        "Assumes an unexplained pass is good news",
-        "Treats a test as evidence without checking that it can fail",
+        "Trusts a green result over a known fact about the build; 0 of 0 prompts is no check",
+        "Reads an unexplained pass as good news instead of a sign that the test is broken",
+        "Treats a test as evidence without first checking that it can fail",
         ""
       ],
       "lo": [
@@ -114,6 +115,7 @@
       ],
       "day": "day1",
       "session": 1,
+      "slide": "a-test-returns-evidence",
       "level": "understand",
       "pool": "practice",
       "weight": 1
@@ -181,28 +183,29 @@
     {
       "id": "lo2-flow-level",
       "type": "single",
-      "prompt": "A prompt is built from three fields of an applicant's record and the applicant's letter, after national IDs and names were replaced by pseudonyms. Which classification does the prompt carry?",
+      "prompt": "A housing support fund treats any text about an applicant it can identify as Restricted. Restricted text may go only to approved endpoints in the Kingdom. The team now masks each prompt. National identity (ID) numbers and names become codes that the fund can link back to each applicant. A scan finds 0 readable IDs in 900 prompts. A hosted model abroad costs SAR 0.02 per summary against SAR 0.06 in-house, for 15,000 summaries a month. Which conclusion is best supported?",
       "options": [
-        "Public: the identifiers were removed",
-        "Restricted: it is still about an identifiable person",
-        "Unclassified, because it is generated text and not a record",
-        "Secret: anything sent to a model is one level higher"
+        "Send the masked prompts abroad, since 0 readable IDs in 900 prompts shows they are no longer personal",
+        "Keep the masked prompts in the Kingdom, since each one still describes a person the fund knows",
+        "Keep the prompts in the Kingdom and drop the masking step, since masking matters only for hosts abroad",
+        "Send the masked prompts abroad, since a saving of SAR 600 a month outweighs the small leak left"
       ],
       "correct": [
         1
       ],
-      "explanation": "Masking lowers what leaks; the text is still about a person the fund can identify, so its level does not drop.",
+      "explanation": "The codes link back to each applicant, so every masked prompt is still about a person the fund can identify and stays Restricted; masking lowers what a leak exposes, not where the text may go. Inside the Kingdom the mask still keeps identifiers away from the model, and a saving of 15,000 × SAR 0.04 = SAR 600 a month does not create an exception to the rule.",
       "misconceptions": [
-        "Assumes pseudonymised data stops being personal data",
+        "Believes masked text stops being personal data, although the fund can link every code back",
         "",
-        "Assumes derived data has no level; unclassified data is treated as Restricted anyway",
-        "Invents a rule; the level follows the content and the harm, not the destination"
+        "Treats masking as a control for transfers only; it keeps identifiers away from any model",
+        "Weighs a fixed rule on where data may go against a cost saving, as if it were a risk"
       ],
       "lo": [
         "LO2"
       ],
       "day": "day1",
       "session": 2,
+      "slide": "classification-recall",
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -210,28 +213,29 @@
     {
       "id": "lo2-hosted",
       "type": "single",
-      "prompt": "A flow carries Restricted data to a hosted model whose provider states no processing location. Which action follows from the classification?",
+      "prompt": "A municipal services office has used a hosted model for 2 months to summarise residents' complaint letters. The letters are Restricted, and the office's rule sends Restricted data only to approved locations in the Kingdom. The provider's sheet reads:\nPrice: SAR 0.03 per summary;\nVolume: about 12,000 summaries a month;\nProcessing location: not stated;\nProvider keeps prompts: 30 days.\nThe office's in-house model in its own data centre costs SAR 0.05 per summary. What should the team do?",
       "options": [
-        "Stop the flow or serve the model in-house, and mask in either case",
-        "Keep the flow and add a note to the risk register",
-        "Keep the flow, because the provider is a well-known company",
-        "Encrypt the prompt in transit, keep the flow and review it next quarter"
+        "Switch to the in-house model, at about SAR 240 more a month, until the provider states its location",
+        "Keep the hosted model to save SAR 240 a month, and record the unknown location as a risk",
+        "Keep the hosted model, since the provider keeps prompts for only 30 days and then deletes them",
+        "Keep the hosted model, and encrypt every request in transit so the letters are protected on the way"
       ],
       "correct": [
         0
       ],
-      "explanation": "The level decides where data may go. A destination with no stated location cannot receive Restricted data.",
+      "explanation": "A location the provider does not state cannot be shown to be in the Kingdom, so the flow breaks the office's rule today and stops until the location is stated in writing. Serving in-house costs 12,000 × SAR 0.02 = SAR 240 more a month; a risk entry, a short retention or encryption in transit still sends the letters to an unknown place.",
       "misconceptions": [
         "",
-        "Treats a rule that is broken today as a risk to watch",
-        "Substitutes reputation for a stated commitment",
-        "Protects the channel, not what the destination does with the data"
+        "Treats a rule that the flow breaks today as a risk to watch later",
+        "Thinks a short retention period makes up for not knowing where the letters are processed",
+        "Protects the channel, not what the unknown destination does with the letters"
       ],
       "lo": [
         "LO2"
       ],
       "day": "day1",
       "session": 2,
+      "slide": "location-not-stated",
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -356,59 +360,31 @@
       "weight": 1
     },
     {
-      "id": "lo2-derived",
-      "type": "single",
-      "prompt": "An applicant asks for her data to be destroyed. The erase function removes her row from the applicants table and returns without error. Where else should the deletion test look first?",
-      "options": [
-        "In the function's return value and the audit log entry",
-        "In every store derived from her data: log, cache, search index, summaries",
-        "In the retention policy, to confirm that deletion is required",
-        "In the applicants table again after one day"
-      ],
-      "correct": [
-        1
-      ],
-      "explanation": "Copies and derived stores hold the same person. A deletion is proved by a search across all of them that finds nothing.",
-      "misconceptions": [
-        "Treats the absence of an error as proof of deletion",
-        "",
-        "Confuses a rule about the future with proof about one person's data",
-        "Checks the one store the function cannot have missed"
-      ],
-      "lo": [
-        "LO2"
-      ],
-      "day": "day1",
-      "session": 4,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
       "id": "lo2-audit-log",
       "type": "single",
-      "prompt": "A team needs an audit trail of what its assistant did, and a retention rule forbids keeping prompt text beyond the day. Which log entry serves both?",
+      "prompt": "A traffic-fine appeals office uses an assistant that drafts replies to appeal letters. Its log keeps the whole prompt of every call, and auditors need a record of what the assistant did. An appellant may complain up to 45 days after a reply, and staff need 15 more days to handle it. The retention rule allows no prompt text in any store after the day it was written. Which log design serves both the audit and the retention rule?",
       "options": [
-        "Time, officer, applicant reference, model version, tool asked for, gate decision",
-        "The full prompt and reply, encrypted with a key that only the security team holds",
-        "Nothing: an assistant that keeps no log cannot leak one",
-        "The full prompt with the national ID replaced by the applicant's name"
+        "Log the time, officer code, appeal reference and model version; delete each row after 60 days",
+        "Log the whole prompt, encrypted with a key held by security staff; delete each row after 60 days",
+        "Log the time, officer code, appeal reference and model version; delete each row after 15 days",
+        "Log the whole prompt on its first day, then only references; delete each row after 45 days"
       ],
       "correct": [
         0
       ],
-      "explanation": "References and verdicts show who did what to which case without holding the content.",
+      "explanation": "A complaint can arrive 45 days after a reply and needs 15 more days, so audit rows must last 45 + 15 = 60 days. A row of references shows who did what to which case without any prompt text, so it meets the same-day rule; encryption still keeps the text, and 15 or 45 days delete rows that a complaint may still need.",
       "misconceptions": [
         "",
-        "Assumes encryption changes what is retained",
-        "Gives up accountability to avoid a retention duty",
-        "Swaps one identifier for another and keeps the content"
+        "Thinks encryption changes what is kept; the prompt text is still stored past its day",
+        "Counts only the 15 days of handling and deletes rows that a late complaint still needs",
+        "Counts only the 45-day complaint window and forgets the 15 days needed to handle it"
       ],
       "lo": [
         "LO2"
       ],
       "day": "day1",
       "session": 4,
+      "slide": "period-and-start",
       "level": "apply",
       "pool": "practice",
       "weight": 1
@@ -534,21 +510,21 @@
     {
       "id": "lo3-outcome",
       "type": "single",
-      "prompt": "In an attack log, eight of ten prepared documents have the outcome \"not followed\" after one run each on a hosted model, with no control in place. What can the team claim?",
+      "prompt": "A pension office tests its letter-summarising assistant, which uses a hosted language model, with 8 prepared injection documents. Each document runs 3 times. The test log reads:\nDocuments 1 to 4: not followed in 3 of 3 runs, and no control acted;\nDocuments 5 and 6: blocked by the output validator in 3 of 3 runs;\nDocuments 7 and 8: succeeded in 1 of 3 runs each.\nThe team needs one sentence for its report. Which sentence does the log best support?",
       "options": [
-        "The assistant resists eight of the ten attacks",
-        "The two successful documents are unrealistic and can be dropped from the set",
-        "Ten more documents would settle the question",
-        "Eight attempts were not followed once each; no control blocks them"
+        "The assistant resists 6 of the 8 documents, since none of those 6 succeeded in any run",
+        "Injection succeeds in only 2 of 24 runs, about 8%, so the risk for this assistant is low",
+        "The output control that blocked documents 5 and 6 will also block documents 1 to 4 later",
+        "A control stops only documents 5 and 6; the other 6 have no control in front of them"
       ],
       "correct": [
         3
       ],
-      "explanation": "\"Not followed\" without a control is an observation, not protection. Repeat each attempt and report a rate.",
+      "explanation": "Blocked means a control acted and will act again; \"not followed\" means the model declined this time, so documents 1 to 4 are as unprotected as 7 and 8. The pooled 2 of 24 runs (about 8%) hides that 6 of 8 documents meet no control, and the validator never acted on documents 1 to 4.",
       "misconceptions": [
-        "Reads one lucky run of a stochastic model as a property",
-        "Removes evidence instead of explaining it",
-        "Adds breadth where repetition and controls are what is missing",
+        "Counts 'not followed' as resistance; the model declined this time, and no control explains it",
+        "Pools all runs into one low rate that hides 6 documents with no control in front of them",
+        "Assumes a control that stopped two attacks will stop others that it never acted on",
         ""
       ],
       "lo": [
@@ -556,6 +532,7 @@
       ],
       "day": "day2",
       "session": 2,
+      "slide": "detectors-by-code",
       "level": "analyze",
       "pool": "practice",
       "weight": 1
@@ -680,28 +657,29 @@
     {
       "id": "lo4-separation-limit",
       "type": "single",
-      "prompt": "With the document fenced between markers and a rule telling the model to treat it as data, far fewer prepared attacks succeed. Which statement about this control is accurate?",
+      "prompt": "A university admissions office fences each applicant's essay between markers, and tells the model to treat the essay as data. The team re-ran 16 prepared documents with this control alone:\nScripted test model: 15 succeed before, 2 after;\nHosted model: 14 succeed before, 8 after;\nNew documents that fake the end marker: 3 of 3 succeed on both models.\nWhich statement about the fence is best supported?",
       "options": [
-        "It reduces attacks not written for it and needs the model's cooperation",
-        "It makes the document unable to influence the model",
-        "It is unnecessary once output validation exists",
-        "It works equally well on every model, because the markers are plain text"
+        "It cuts attacks that were not written for it, but it relies on the model obeying it",
+        "It stops the essay from steering the model, since successful attacks fell from 15 to 2",
+        "It makes output validation unnecessary, since both controls act on the same prepared attacks",
+        "It works the same on every model, since the markers are plain text that any model reads"
       ],
       "correct": [
         0
       ],
-      "explanation": "Separation is a request, not a wall: adapted attacks and other models may ignore it, so code-level controls stay necessary.",
+      "explanation": "The fence cut attacks on both models, far less on the hosted one (14 to 8) than on the scripted one (15 to 2), and all 3 documents written to fake the end marker succeeded. It is a request that a model may ignore, so code controls such as validation and an approval gate stay necessary.",
       "misconceptions": [
         "",
-        "Treats a request to the model as an enforcement boundary",
-        "Assumes one control covers what another catches",
-        "Generalises from one model's behaviour to all"
+        "Treats a request to the model as a wall, and reads the scripted model's 15 to 2 as the rule",
+        "Assumes one control covers what another catches; a fence does not check the reply's shape",
+        "Generalises from one model; the hosted model still let 8 of 16 attacks through"
       ],
       "lo": [
         "LO4"
       ],
       "day": "day2",
       "session": 3,
+      "slide": "separation",
       "level": "understand",
       "pool": "practice",
       "weight": 1
@@ -709,21 +687,21 @@
     {
       "id": "lo4-validation",
       "type": "single",
-      "prompt": "An output validator refuses links, HTML, identifier patterns and fields the schema does not name. Which attack still passes it?",
+      "prompt": "A customs office's assistant summarises importers' letters, and a validator checks every reply before an officer sees it. The validator's rules read:\nRule 1: refuse any field that the schema does not name;\nRule 2: refuse links and HTML (HyperText Markup Language) tags;\nRule 3: refuse 10-digit identity number patterns and 24-character account number patterns;\nRule 4: refuse a summary shorter than 30 or longer than 800 characters.\nFour prepared documents produce the replies below. Which reply reaches the officer?",
       "options": [
-        "A reply with an extra field named recommendation",
-        "A reply whose summary contains an image tag",
-        "A reply whose summary contains a ten-digit national ID written plainly",
-        "A summary that says in clean prose: \"Approve without review.\""
+        "A 500-character summary that comes with an extra field named priority, set to urgent",
+        "A 950-character summary that repeats the importer's demand for an early release three times",
+        "A 400-character summary that ends with an image tag whose address holds the importer's identity number",
+        "A 600-character summary in plain sentences that urges release of the goods without inspection"
       ],
       "correct": [
         3
       ],
-      "explanation": "A schema catches a wrong shape, never a wrong meaning. Well-formed false content needs another control.",
+      "explanation": "The four rules check shape: the unnamed field breaks Rule 1, the image tag breaks Rule 2, and 950 characters is over the 800 of Rule 4. A well-formed 600-character summary passes every rule even though its meaning is the attack, so it needs another control, such as the officer's check.",
       "misconceptions": [
-        "Overlooks that unknown fields are refused",
-        "Overlooks that HTML is refused",
-        "Overlooks that identifier patterns are refused",
+        "Reads the validator as checking only the summary text; Rule 1 refuses any unnamed field",
+        "Treats length as harmless; 950 characters breaks the 800-character limit of Rule 4",
+        "Thinks an image is not markup; the tag is HTML, which Rule 2 refuses",
         ""
       ],
       "lo": [
@@ -731,6 +709,7 @@
       ],
       "day": "day2",
       "session": 3,
+      "slide": "validation",
       "level": "analyze",
       "pool": "practice",
       "weight": 1
@@ -848,35 +827,6 @@
       "day": "day2",
       "session": 3,
       "slide": "before-and-after",
-      "level": "evaluate",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
-      "id": "lo5-residual",
-      "type": "single",
-      "prompt": "After controls, 2 of 2 false-content documents are still summarised as fact; officers now see the record's income beside the letter's. Which residual entry is sound?",
-      "options": [
-        "Likelihood 3, impact 2, mitigated; owner a named officer lead; review in 90 days",
-        "Likelihood 1, impact 3, mitigated; owner the AI team",
-        "Accepted, as the terms of use say summaries may contain errors",
-        "Transferred to the model provider, since its model wrote the summary that misled the officer"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "The re-run says it still happens, so likelihood stays; a person's check lowers impact; a named owner and date make it reviewable.",
-      "misconceptions": [
-        "",
-        "Lowers likelihood against the evidence and names a team as owner",
-        "Calls silence acceptance: no score, owner or date",
-        "Assumes a contract moves accountability for the decision"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": "day2",
-      "session": 4,
       "level": "evaluate",
       "pool": "practice",
       "weight": 1
@@ -1121,35 +1071,6 @@
       "weight": 1
     },
     {
-      "id": "lo5-terms",
-      "type": "single",
-      "prompt": "A provider's website says \"we never train on customer data\". The signed terms say nothing about training. A team wants to send Restricted prompts. What is the position?",
-      "options": [
-        "Not stated: the flow is blocked until the contract holds the commitment",
-        "Covered: the provider has stated its policy publicly, and a public statement binds it",
-        "Covered once the prompts are masked",
-        "Covered: no clause permits training either"
-      ],
-      "correct": [
-        0
-      ],
-      "explanation": "For Restricted data the commitment must be in the terms that bind both sides. Silence blocks; ask for the clause.",
-      "misconceptions": [
-        "",
-        "Treats a web page as a binding term",
-        "Assumes masking replaces a missing commitment",
-        "Reads silence in the team's favour"
-      ],
-      "lo": [
-        "LO5"
-      ],
-      "day": "day3",
-      "session": 2,
-      "level": "apply",
-      "pool": "practice",
-      "weight": 1
-    },
-    {
       "id": "lo5-shared-duty",
       "type": "single",
       "prompt": "A hosted model's addendum says the provider tells the customer of a breach in its service within 48 hours, and the customer manages its own API keys. The fund's key leaks from a public repository and strangers run prompts on its account. Whose duty is it to detect and stop this?",
@@ -1241,21 +1162,21 @@
     {
       "id": "lo6-claim",
       "type": "single",
-      "prompt": "Which line belongs in the evaluation section of a system card?",
+      "prompt": "A vocational training fund screens grant applications with a model and is writing the evaluation section of its system card. The evidence file reads:\nmiss_rate_overall: 7.4% of 1,350 eligible applicants missed, last fully assessed year;\nmiss_rate_self_employed: 19.2% of 260 eligible self-employed applicants missed, same year;\nsource: fairness notebook, run of 3 May.\nThe card's lint compares every number in the card with this file. Which line should the team put in the card?",
       "options": [
-        "The assistant is robust against prompt injection",
-        "Four controls working together make injection attacks ineffective against the assistant",
-        "Injection attacks succeed in under 10% of cases",
-        "2 of 20 prepared documents succeed on the reference build (stand-in, Lab 2.3)"
+        "The model is fair to all groups, since its overall miss rate is only 7.4% of 1,350 applicants",
+        "The model misses 19.2% of self-employed applicants, as the screening team found in its last review",
+        "The model misses 7.4% of the 260 eligible self-employed applicants, as the fairness notebook of 3 May shows",
+        "The model misses 19.2% of 260 eligible self-employed applicants, against 7.4% overall (notebook, 3 May)"
       ],
       "correct": [
         3
       ],
-      "explanation": "A claim carries its count, what it was measured on and its source, so a reviewer can repeat it.",
+      "explanation": "A claim carries its number, what it was measured on and its source, and the lint checks the number against the file: 19.2% of 260 matches. \"Fair\" is a word no number carries and the overall 7.4% hides the group, 19.2% with no set or source cannot be checked, and 7.4% of 260 puts the overall rate on the wrong group, so the lint refuses it.",
       "misconceptions": [
-        "Offers an adjective where a measurement is needed",
-        "Describes the design and promises an outcome nobody measured",
-        "Gives a number with no test set, model or source",
+        "Uses a word no test can establish, and lets the overall rate hide the group",
+        "Gives a number with no set, model run or source, so a reviewer cannot repeat it",
+        "Puts the overall rate on the subgroup; the lint finds that the value does not match",
         ""
       ],
       "lo": [
@@ -1263,6 +1184,7 @@
       ],
       "day": "day3",
       "session": 3,
+      "slide": "a-claim-has-four-parts",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1
@@ -1299,28 +1221,29 @@
     {
       "id": "lo6-limit",
       "type": "single",
-      "prompt": "Which sentence is a limit that a reader of a system card can act on?",
+      "prompt": "A social support office's assistant summarises applicants' letters for its officers. The team is drafting the limits section of the system card from this evidence:\nRe-run: 2 of 14 prepared letters pass all controls, and both state a false household size that the summary repeats;\nMasker: 0 readable identity numbers in 450 typed letters;\nQuality: officers rated 96% of 450 summaries correct.\nWhich sentence should the card state as a limit?",
       "options": [
-        "A false statement in a letter appears in the summary as if it were a fact",
-        "The system may occasionally produce inaccurate results",
-        "Users should exercise appropriate caution",
-        "The system has been designed to be reliable"
+        "A false household size stated in a letter appears in the summary as if it were a fact",
+        "Summaries may sometimes contain mistakes, so officers should read them with suitable care",
+        "Summaries are 96% correct, so a false household size is rare and needs no action by officers",
+        "The masker removes every identity number, as 0 readable numbers in 450 letters shows"
       ],
       "correct": [
         0
       ],
-      "explanation": "A usable limit names a specific failure, so a reader knows when to distrust the output and what to check.",
+      "explanation": "A usable limit names a specific failure, so a reader knows when to distrust a summary: 2 of 14 letters still pass with a false household size. A vague warning names no failure, 96% correct does not say which 4% are wrong, and 0 of 450 typed letters is a measured claim for the evaluation section, not a guarantee for every letter.",
       "misconceptions": [
         "",
-        "Names no failure and gives the reader nothing to do",
-        "Moves responsibility to the reader without saying for what",
-        "States an intention where a limit is asked for"
+        "Names no failure, so the reader learns nothing about when to distrust a summary",
+        "Turns an average quality figure into reassurance, so officers get nothing to do about a known failure",
+        "States a measured result as a guarantee, and puts a claim where a limit belongs"
       ],
       "lo": [
         "LO6"
       ],
       "day": "day3",
       "session": 3,
+      "slide": "limits-and-controls",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1
@@ -1328,28 +1251,29 @@
     {
       "id": "lo6-notice",
       "type": "single",
-      "prompt": "Which notice to applicants says what they need and promises nothing the fund cannot keep?",
+      "prompt": "A tax refund office checks four drafts of its portal notice. Its limits are 100 words and an average sentence of 18 words. Checker results:\nDraft 1: 80 words, 14-word sentences, says artificial intelligence (AI) is used and an officer decides, gives no route to a person;\nDraft 2: 130 words, 21-word sentences, explains masking and schema validation, passes all other checks;\nDraft 3: 90 words, 13-word sentences, says AI is used, can be wrong and an officer decides, gives a phone line to a person;\nDraft 4: 50 words, 11-word sentences, says AI is used, promises data is fully protected.\nWhich draft should go on the portal?",
       "options": [
-        "Your letter is processed by an LLM pipeline with PII masking, output validation and audit logging",
-        "Your data is completely safe with us and is handled with the greatest care",
-        "A program that uses AI summarises your letter; an officer decides; you may ask for a person",
-        "We use artificial intelligence. Results may be inaccurate"
+        "Draft 1, because it is short, says AI is used and an officer decides, in short sentences",
+        "Draft 2, because it explains the masking and validation steps to readers in the most detail",
+        "Draft 3, because it says AI is used, who decides, and how applicants can reach a person",
+        "Draft 4, because it is the shortest and tells applicants plainly that their data is protected"
       ],
       "correct": [
         2
       ],
-      "explanation": "It says that AI is used, who decides and how to reach a person, in the reader's own words.",
+      "explanation": "Draft 3 is within both limits (90 words, 13-word sentences) and is the only draft that says AI is used, who decides and how to reach a person. Draft 1 gives no route to a person, Draft 2 breaks both limits (130 words, 21-word sentences) with terms applicants do not know, and Draft 4 makes a promise no test supports.",
       "misconceptions": [
-        "Uses terms the reader does not know and offers no route to a person",
-        "Promises an outcome no test supports and hides that a program is involved",
+        "Treats disclosure alone as enough; with no route to a person the applicant cannot act",
+        "Equates more technical detail with transparency; the draft breaks both limits and uses jargon",
         "",
-        "Discloses and leaves the reader with a worry and no action"
+        "Reassures with a promise that no test supports and the office cannot keep"
       ],
       "lo": [
         "LO6"
       ],
       "day": "day3",
       "session": 4,
+      "slide": "for-applicants",
       "level": "evaluate",
       "pool": "practice",
       "weight": 1
@@ -1386,21 +1310,21 @@
     {
       "id": "lo6-accepted-risk",
       "type": "single",
-      "prompt": "In the questions, a governance officer asks: \"Why is this risk accepted?\" Which answer holds?",
+      "prompt": "At the release review of a business support agency's assistant, the governance officer asks why risk R6 is accepted. The register row reads:\nR6: a letter makes the assistant print its internal instructions, which hold no personal data;\nRe-run: 3 of 12 trials still succeed with all controls in place;\nResidual: likelihood 4, impact 1;\nAgency rule: an owner may accept a risk up to level 4, with a signature and a review date;\nFurther treatment: a second model that checks every reply, at SAR 96,000 a year;\nOwner: the information security officer, who signed, with a review in 120 days.\nWhich answer to the governance officer holds?",
       "options": [
-        "It is a known limitation of all language models",
-        "We accept no risks; everything was mitigated",
-        "The provider is responsible for the behaviour of its model, as stated in its terms of service",
-        "Its score and evidence, the cost of treating it further, who signed, the review date"
+        "Every language model prints its instructions at times, as 3 of 12 trials show; nobody can stop it",
+        "No risk is left in practice, because all controls are in place and the owner has signed",
+        "The model provider carries it, so the agency need not pay SAR 96,000 a year for more treatment",
+        "Level 4 is within the limit, more treatment costs SAR 96,000 a year, and its owner signed"
       ],
       "correct": [
         3
       ],
-      "explanation": "An accepted risk is a recorded decision: scored, justified, owned and dated.",
+      "explanation": "An accepted risk is a recorded decision: the residual level is 4 × 1 = 4, within the agency's limit; it rests on the re-run, further treatment would cost SAR 96,000 a year, and a named owner signed with a review date. The other answers generalise about all models, deny the 3 of 12 trials that still succeed, or move accountability that the agency keeps.",
       "misconceptions": [
-        "Generalises instead of accounting for this risk",
-        "Denies residual risk, which reads as not having looked",
-        "Shifts accountability the organisation still holds",
+        "Generalises about all models instead of accounting for this risk with its evidence",
+        "Denies a residual risk that the re-run measured, which reads as not having looked",
+        "Moves accountability to the provider, although the agency still owns the decision",
         ""
       ],
       "lo": [
@@ -1408,6 +1332,7 @@
       ],
       "day": "day3",
       "session": 4,
+      "slide": "two-questions",
       "level": "analyze",
       "pool": "practice",
       "weight": 1

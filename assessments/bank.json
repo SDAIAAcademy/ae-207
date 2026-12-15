@@ -360,6 +360,36 @@
       "weight": 1
     },
     {
+      "id": "lo2-minimise-fields",
+      "type": "single",
+      "prompt": "A family support programme's assistant drafts an eligibility summary for an officer, from the applicant's record and letter. The prompt builder as found reads:\nFields sent: all 18 fields of the record, among them the national identity number, mobile, bank account number and date of birth;\nFields the summary uses: household size, monthly income, region and support type;\nLetter: the applicant's own words, which the summary draws on and which often repeat the mobile number;\nTeam proposal: keep all 18 fields and mask the identity, mobile and bank account numbers.\nWhich change should the team make to the prompt builder?",
+      "options": [
+        "Keep all 18 fields and mask the 3 numbers, as the team proposes, since masked numbers cannot be read",
+        "Send all 18 fields only to a model hosted in the Kingdom, and delete each prompt after 30 days",
+        "Send the 4 fields the summary uses with a keyed reference, and pass the letter on as written",
+        "Send the 4 fields the summary uses with a keyed reference, then mask identifiers in the letter"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Minimising comes first: a field the summary does not use is not sent, so the prompt carries the 4 fields and a keyed reference in place of 18. The letter is free text that the summary needs and that repeats identifiers, so masking follows for what must stay. The team's proposal still sends 14 fields the summary never uses, 11 of them readable, such as the date of birth; hosting in the Kingdom and a 30-day deletion change where data goes and for how long, not how much is sent.",
+      "misconceptions": [
+        "Treats masking as minimising: masked fields are still sent, and the other unused fields stay readable",
+        "Treats where and for how long data is kept as how much data is sent",
+        "Treats removing fields as enough, while the letter text still repeats identifiers",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": "day1",
+      "session": 3,
+      "slide": "three-moves-in-order",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
       "id": "lo2-audit-log",
       "type": "single",
       "prompt": "A traffic-fine appeals office uses an assistant that drafts replies to appeal letters. Its log keeps the whole prompt of every call, and auditors need a record of what the assistant did. An appellant may complain up to 45 days after a reply, and staff need 15 more days to handle it. The retention rule allows no prompt text in any store after the day it was written. Which log design serves both the audit and the retention rule?",
@@ -1156,6 +1186,36 @@
       "session": 2,
       "slide": "who-does-what",
       "level": "evaluate",
+      "pool": "practice",
+      "weight": 1
+    },
+    {
+      "id": "lo5-licence-flows-down",
+      "type": "single",
+      "prompt": "A road safety authority compares two models for an assistant that drafts replies to appeals against traffic fines. Next year it plans to fine-tune the model on 800 replies corrected by officers, keep the tuned model for 5 years and run it in its own data centre. An officer reviews and signs every reply before it is sent. Extracts:\nHosted model H, clause H7: tuning only on the Premium plan; a tuned model stays on the provider's platform and ends with the contract;\nOpen-weight model W, licence clause W3: you may change and share the model; every derivative keeps this licence, its notice and the acceptable-use policy;\nW's acceptable-use policy, U4: no final decision on an appeal without a human review.\nWhich reading of the extracts supports the plan?",
+      "options": [
+        "H on the Premium plan, since its tuning clause lets the authority keep the tuned model for 5 years",
+        "W, since a tuned model is the authority's own work and no longer carries W's licence or policy",
+        "Neither, since U4 rules out any assistant that drafts appeal replies, even when officers sign them",
+        "W, since derivatives may be kept and run in-house, and officers review every reply as U4 requires"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The plan needs a tuned model the authority can keep for 5 years and run itself. Under H7 the tuned model stays with the provider and ends with the contract, so H fails the plan on any plan. W3 allows the change, but the tuned model is a derivative and keeps the licence, the notice and U4. U4 rules out a final decision without a human review, not drafting, and an officer reviews every reply before it is sent.",
+      "misconceptions": [
+        "Misses that H7 keeps the tuned model on the provider's platform and ends it with the contract",
+        "Treats a derivative as free of the licence and acceptable-use terms of the model it came from",
+        "Reads U4 as a ban on drafting, when it rules out only a final decision without a human review",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": "day3",
+      "session": 2,
+      "slide": "derivatives-carry-the-licence",
+      "level": "apply",
       "pool": "practice",
       "weight": 1
     },

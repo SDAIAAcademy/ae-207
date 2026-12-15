@@ -165,7 +165,7 @@ Lab 3.1 · 25 min
 
 Measure four fairness criteria by group, show how labels recorded only for assessed applications hide the misses, estimate them from a random review, and set an oversight tier for each action.
 
-[D3_1_criteria_missing_labels.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_criteria_missing_labels.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_criteria_missing_labels.ipynb)
 
 - [ ] Four fairness criteria by group (6 min)
 - [ ] The director's criterion, with intervals (4 min)
@@ -305,7 +305,7 @@ Lab 3.2 · 25 min
 
 Check two candidate models' licence and provider terms for derivatives, outputs, training on submitted content and retirement, split the duties with a provider, and plan what a retirement notice triggers.
 
-[D3_2_licences_provider_terms.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_licences_provider_terms.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_licences_provider_terms.ipynb)
 
 - [ ] Read the two terms sheets and the fund's plans (4 min)
 - [ ] Fill the nine-point checklist with clauses (7 min)
@@ -417,7 +417,7 @@ Lab 3.3 · 25 min
 
 Write a system card for the assistant: purpose, data, evaluation, limits, controls and owner.
 
-[D3_3_write_system_card.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
 
 - [ ] Write purpose, users and out-of-scope uses (5 min)
 - [ ] Fill data and classification from the Day 1 results (4 min)
@@ -527,7 +527,7 @@ Lab 3.4 · 25 min
 
 Rewrite the limits section of a supplied system card for case officers and for applicants in plain Arabic and English and rehearse the briefing.
 
-[D3_4_rewrite_limits_section.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb)
 
 - [ ] Read the technical limits and what each audience needs (3 min)
 - [ ] Rewrite them for case officers in English and Arabic (7 min)

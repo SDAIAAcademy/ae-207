@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-207/slides/day1.md
   - Turn duties from an approved impact assessment into requirements with a measure and tests that fail on the build as found
   - Compare a build with its approved scope in code and list every difference
   - Decide which changes of purpose, data, location or model need re-approval before they ship
-  - [Lab 1.1: Duties as tests, and a re-approval gate (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_duties_and_reapproval.ipynb)
+  - [Lab 1.1: Duties as tests, and a re-approval gate](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_duties_and_reapproval.ipynb)
 - **Session 2: Exits: hosting, transfer and logs**
   - List every exit that carries personal data, the error tracker and the backup included
   - Pin endpoints to approved locations in the Kingdom and treat an unstated location as a transfer
   - Write a log that keeps references and not contents, and prove it with a scan
-  - [Lab 1.2: Every exit pinned, every log clean (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_exits_and_logs.ipynb)
+  - [Lab 1.2: Every exit pinned, every log clean](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_exits_and_logs.ipynb)
 - **Session 3: Minimise, mask and pseudonymise**
   - Detect identifiers by pattern and by dictionary after normalising digits and spacing
   - Replace names with keyed pseudonyms inside a document pipeline
   - Measure leaks and answer quality before and after each masker
-  - [Lab 1.3: Mask, pseudonymise, measure (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb)
+  - [Lab 1.3: Mask, pseudonymise, measure](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb)
 - **Session 4: Rights requests, retention and deletion**
   - Find every row about a person in every store, by content
   - Answer an access request and apply a correction to every copy built from the wrong value
   - Implement a retention rule per store and prove a deletion with a search that finds nothing
-  - [Lab 1.4: Rights requests, retention and deletion (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_rights_retention_deletion.ipynb)
+  - [Lab 1.4: Rights requests, retention and deletion](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_rights_retention_deletion.ipynb)
 
 ### Day 2: Risks of language model applications
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-207/slides/day2.md
   - Explain each entry of the OWASP Top 10 for LLM Applications in one sentence
   - Map the components of an application to the entries that apply to them
   - Rank the most relevant risks with a stated exposure and impact
-  - [Lab 2.1: Map components, rank five risks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_1_map_owasp_risks.ipynb)
+  - [Lab 2.1: Map components, rank five risks](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_1_map_owasp_risks.ipynb)
 - **Session 2: Prompt injection and data leakage**
   - Explain why a model cannot tell an instruction from data in its context
   - Run prepared injection attempts and detect a changed output or a leak by code
   - Record every outcome in a test log mapped to the risk list
-  - [Lab 2.2: Ten injection attempts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_2_run_ten_prepared.ipynb)
+  - [Lab 2.2: Ten injection attempts](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_2_run_ten_prepared.ipynb)
 - **Session 3: Basic controls**
   - Separate untrusted content from instructions and state what that does not stop
   - Validate model output against a schema before anything acts on it
   - Restrict tools to least privilege and put decisions about people behind an approval
-  - [Lab 2.3: Four controls, then re-run (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb)
+  - [Lab 2.3: Four controls, then re-run](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_3_add_content_separation.ipynb)
 - **Session 4: Scoring the assistant's risks from test evidence**
   - Argue the likelihood of a risk from measured attack success rates and exposure, on the national scale
   - Score impact by the harm to applicants and choose a treatment and a named owner
   - Record inherent and residual levels from the re-run in a register that passes a lint
-  - [Lab 2.4: Score, treat, own (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb)
+  - [Lab 2.4: Score, treat, own](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D2_4_score_likelihood_impact.ipynb)
 
 ### Day 3: Fairness, documentation and stakeholders
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-207/slides/day3.md
   - Compute four fairness criteria by group and check the one the owner chose, with intervals
   - Show how labels recorded only for assessed cases hide misses, and estimate them from a random review
   - Set human oversight for each action by its impact and reversibility, with review before a notification is sent
-  - [Lab 3.1: Criteria, missing labels, oversight tiers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_criteria_missing_labels.ipynb)
+  - [Lab 3.1: Criteria, missing labels, oversight tiers](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_1_criteria_missing_labels.ipynb)
 - **Session 2: Model licences and provider terms**
   - Read a model licence for what it permits for derivatives and for training on outputs
   - Check provider terms for training on submitted content, retention and the retirement of versions
   - Split the duties between the fund and its provider, and plan the re-test and re-approval a retirement notice triggers
-  - [Lab 3.2: Licences, terms and a retirement notice (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_licences_provider_terms.ipynb)
+  - [Lab 3.2: Licences, terms and a retirement notice](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_2_licences_provider_terms.ipynb)
 - **Session 3: System cards**
   - Distinguish a system card from a model card and name its six sections
   - Write claims that carry a measured result and its source
   - Check a card against the evidence with a lint
-  - [Lab 3.3: The system card of the assistant (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
+  - [Lab 3.3: The system card of the assistant](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb)
 - **Session 4: Communicating limits to stakeholders**
   - Rewrite technical limits for two audiences in plain Arabic and English
   - Check a statement for disclosure of AI use, a human route and jargon
   - Brief non-technical stakeholders on release conditions in five minutes
-  - [Lab 3.4: Limits in plain words (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb)
+  - [Lab 3.4: Limits in plain words](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb)
 
 ### Capstone: Capstone: the responsible-use and security pack
 
@@ -202,4 +202,4 @@ A responsible-use and security pack for an application the participant built, fo
 
 SDAIA Academy · AI Engineering Track · Responsible and Secure AI Engineering Practice
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 0201361
+Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit 0201361

@@ -201,7 +201,7 @@ Lab 1.1 · 25 min
 
 Turn four duties of the approved impact assessment into tests, write the gate that compares the build with the approved scope, and decide which of five changes need re-approval.
 
-[D1_1_duties_and_reapproval.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_duties_and_reapproval.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_1_duties_and_reapproval.ipynb)
 
 - [ ] Read the approved scope and run one summary (4 min)
 - [ ] Write four requirements, each with a measure (5 min)
@@ -323,7 +323,7 @@ Lab 1.2 · 25 min
 
 List the exits of the assistant, check where each one is, decide the action for each, and make the log keep references instead of prompts.
 
-[D1_2_exits_and_logs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_exits_and_logs.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_2_exits_and_logs.ipynb)
 
 - [ ] Read the exits and the fund's location rule (3 min)
 - [ ] Give each exit a location status (5 min)
@@ -453,7 +453,7 @@ Lab 1.3 · 25 min
 
 Add masking and pseudonymisation to the document pipeline and measure how answer quality changes.
 
-[D1_3_add_masking_pseudonymisation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_3_add_masking_pseudonymisation.ipynb)
 
 - [ ] Measure leaks and quality of the as-built prompts (4 min)
 - [ ] Write patterns for national ID, mobile and IBAN (7 min)
@@ -573,7 +573,7 @@ Lab 1.4 · 25 min
 
 Answer an access request from every store, correct a value in every derived copy, purge by retention rule, and prove a deletion.
 
-[D1_4_rights_retention_deletion.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_rights_retention_deletion.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D1_4_rights_retention_deletion.ipynb)
 
 - [ ] Find every row about one applicant, by content (5 min)
 - [ ] Answer an access request from every store (4 min)

@@ -12,6 +12,8 @@ Aligned with the catalog's course boundaries: the law, the classification levels
 - Practice bank: 16 new questions written to the exam-style standard (two of them "choose two"); `lo2-memorised`, `lo5-bias-category` and `lo5-build-buy` removed with their content.
 - Case names replaced with descriptions: the case organisation is "a public housing support fund", with its document-summarising assistant, its eligibility screening model and, in the capstone, its rules assistant; the model provider and the open-weight model are Provider A and Model B; regions and cities carry coded labels (Region R1 to R5, City A to K). Files renamed: `labs/assistant.py`, `labs/fund.py`, `labs/data/assistant_log.jsonl`, `labs/capstone/rules_assistant.py`, `labs/data/terms/provider_a_api.md`, `labs/data/terms/model_b_9b.md`; environment variables now start with `AE207_`. Data regenerated with the same seed; every reference result is unchanged apart from the labels.
 - Pace: Day 1 about 2,560 on-slide words, Day 2 2,527, Day 3 2,443 (before: 3,998, 3,710, 3,822).
+- Review: 12 older practice questions rewritten to the exam-style standard and two added, `lo2-minimise-fields` (data minimisation) and `lo5-licence-flows-down` (the licence of a tuned model); `lo2-derived`, `lo5-residual` and `lo5-terms` removed as copies of deck checkpoints. The bank has 47 practice questions.
+- Review: the notes of `assessment-describes-one-build` (Day 1) cite PDPL Article 22 and Article 25 of its Implementing Regulation for the impact assessment.
 
 ## 2027.2.0 (2026-11-24)
 

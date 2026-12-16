@@ -88,7 +88,7 @@
   </div>
   <div class="callout warn mt frag"><b>The misses hide in the 647.</b> Retrain on these labels and the model learns from its own choices.</div>
   <p class="small mt-s frag mb0">Estimating the outcomes of the declined is called <dfn>reject inference</dfn> in credit scoring.</p>
-  <aside class="notes"><p>The flagged applications show first. Ask what is recorded for the others. Press 1: the unflagged that someone looked at. Press 2: the unflagged nobody looked at. Press 3: where the misses hide. Press 4: the name credit scoring gives the problem.</p><p>The file screening_live_labels.csv is a counterfactual of the pilot year: what the fund would have recorded had the screening model run live. Its generator, labs/_tools/make_day3_data.py, uses a fixed seed; eligible applicants who were not flagged appeal at 30%, ineligible ones at 6%. In credit scoring, outcomes are known only for the applicants who were accepted, hence the name.</p></aside>
+  <aside class="notes"><p>The flagged applications show first. Ask where, among the 785 unflagged, the screening model's misses will end up. Press 1: the unflagged that someone looked at. Press 2: the unflagged nobody looked at. Press 3: where the misses hide. Press 4: the name credit scoring gives the problem.</p><p>The file screening_live_labels.csv is a counterfactual of the pilot year: what the fund would have recorded had the screening model run live. Its generator, labs/_tools/make_day3_data.py, uses a fixed seed; eligible applicants who were not flagged appeal at 30%, ineligible ones at 6%. In credit scoring, outcomes are known only for the applicants who were accepted, hence the name.</p></aside>
 </section>
 
 <section class="slide" id="hidden-misses" data-lo="LO5">
@@ -323,7 +323,7 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
     <div class="card c-teal frag"><h4>System card</h4><p class="small mb0">By the team that ships: use, data flows, evaluation, limits, controls, owner.</p></div>
   </div>
   <div class="callout tip mt frag"><b>The reader is a reviewer.</b> Each sentence is a decision or a measured result with its source.</div>
-  <aside class="notes"><p>The heading names both documents. The model card shows first: ask what it cannot know about the fund. Press 1: the system card, written by the team that ships. Press 2: who reads it, and what each sentence must be.</p><p>Model cards were proposed by Mitchell and colleagues in "Model Cards for Model Reporting" (2019). "System card" is used by several organisations for the application-level document; there is no single standard layout, and the six sections of this course are its own choice: purpose, data, evaluation, limits, controls, owner. The data protection lead signs the release from this card.</p></aside>
+  <aside class="notes"><p>The heading names both documents. The model card shows first. Ask who should write the document a reviewer reads before release, and what it must hold. Press 1: the system card, written by the team that ships. Press 2: who reads it, and what each sentence must be.</p><p>Model cards were proposed by Mitchell and colleagues in "Model Cards for Model Reporting" (2019). "System card" is used by several organisations for the application-level document; there is no single standard layout, and the six sections of this course are its own choice: purpose, data, evaluation, limits, controls, owner. The data protection lead signs the release from this card.</p></aside>
 </section>
 
 <section class="slide" id="six-sections" data-lo="LO6">
@@ -358,10 +358,10 @@ C4  The provider notifies the customer of a breach in its service within 48 hour
   <pre class="code s" data-file="Lab 3.3"><code class="language-python">{"key": "attacks_succeeding_four_controls", "value": 3,
  "measured_on": "20 prepared documents, scripted stand-in model"}</code></pre>
   <ul class="bullets">
-    <li class="frag">The <b>key</b> points at one measured result; a <dfn data-term="lint|linter">lint</dfn>, a program that checks a document, compares the value.</li>
+    <li class="frag">The <b>key</b> points at one measured result; the lint compares the value.</li>
     <li class="frag"><b>Measured on</b> says how far it reaches: a stand-in is not the production model.</li>
   </ul>
-  <aside class="notes"><p>Read the claim. Press 1: what the key is for, and the lint that checks it. Press 2: what "measured on" says.</p><p>The stand-in obeys instruction-like text wherever it finds it and honours the fence strictly, so "18 of 20 as found" is a worst case and "4 with separation" a best case. The lint refuses an attack claim whose measured_on does not name the stand-in, and the limits say the attack results were not measured on the model in production. A number with no key is an opinion; it may be right, and it does not go in section 3.</p></aside>
+  <aside class="notes"><p>Read the claim. Press 1: what the key is for, and the lint that checks it, as the register's lint did on Day 2. Press 2: what "measured on" says.</p><p>The stand-in obeys instruction-like text wherever it finds it and honours the fence strictly, so "18 of 20 as found" is a worst case and "4 with separation" a best case. The lint refuses an attack claim whose measured_on does not name the stand-in, and the limits say the attack results were not measured on the model in production. A number with no key is an opinion; it may be right, and it does not go in section 3.</p></aside>
 </section>
 
 <section class="slide" id="words-no-number-carries" data-lo="LO6">

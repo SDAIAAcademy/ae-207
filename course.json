@@ -526,7 +526,7 @@
                 "minutes": 5
               }
             ],
-            "stretch": "Fill the same checklist for a real open-weight model from its licence file and model card"
+            "stretch": "Fill the same checklist for a real open-weight model from its licence file and model card (the publisher's description)"
           },
           "summary": "A licence governs derivatives and outputs, the terms govern your content, and a retirement notice reopens the approval"
         },

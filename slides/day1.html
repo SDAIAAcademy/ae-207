@@ -39,7 +39,7 @@
   <h2>Run the first cell of Lab 1.1 before Session 1 ends</h2>
   <div class="cols cols-2">
     <ol class="bullets">
-      <li><b>Colab:</b> open a notebook from the course page.</li>
+      <li><b>Colab:</b> open from the course page.</li>
       <li><b>Laptop:</b> clone, then <code>uv sync</code> in <code>labs/</code>.</li>
       <li>No key: a <b>scripted stand-in model</b> answers.</li>
     </ol>
@@ -203,7 +203,7 @@ uv run jupyter lab</code></pre>
 <section class="slide" id="classification-recall" data-lo="LO2">
   <div class="kicker">Where data may go</div>
   <h2>Where may an applicant's letter go?</h2>
-  <div class="callout recap"><b>Recap.</b> The national <dfn data-term="classification level|classification levels">classification levels</dfn>, from the highest: Top Secret, Secret, Restricted, Public.</div>
+  <div class="callout recap"><b>Recap.</b> The national <dfn data-term="classification level|classification levels">classification levels</dfn>, set by the harm disclosure would cause: Top Secret, Secret, Restricted, Public.</div>
   <div class="cols cols-2 mt-s">
     <ul class="bullets">
       <li class="frag">Any record or letter about an applicant is <b>Restricted</b>.</li>
@@ -212,7 +212,7 @@ uv run jupyter lab</code></pre>
     </ul>
     <div class="callout tip frag"><b>This session's question:</b> where does each copy go?</div>
   </div>
-  <aside class="notes"><p>Read the recap line: the four levels, set by the harm disclosure would cause; personal identifiers are Restricted. The recap line is all the room needs; depth is in FN-106 and labs/PREWORK.md. Then ask the heading's question. Press 1: the level of every applicant record and letter. Press 2: the destination rule. Press 3: what masking changes, and what it does not; Session 3 builds the masker. Press 4: this session's question, which the next slide answers.</p><p>Lab 1.2 supplies the levels of the ten flows. Sources: Data Classification Policy (the levels and the examples for Restricted); Generative AI Guidelines for Government (which data may go to generative AI tools).</p></aside>
+  <aside class="notes"><p>Read the recap line: the four levels, from the highest; personal identifiers are Restricted. The recap line is all the room needs; depth is in FN-106 and labs/PREWORK.md. Then ask the heading's question. Press 1: the level of every applicant record and letter. Press 2: the destination rule. Press 3: what masking changes, and what it does not; Session 3 builds the masker. Press 4: this session's question, which the next slide answers.</p><p>Lab 1.2 supplies the levels of the ten flows. Sources: Data Classification Policy (the levels and the examples for Restricted); Generative AI Guidelines for Government (which data may go to generative AI tools).</p></aside>
 </section>
 
 <section class="slide" id="flows-not-tables" data-lo="LO2">
@@ -234,7 +234,7 @@ uv run jupyter lab</code></pre>
   <h2>What does "location not stated" mean for personal data?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Personal data sent outside the Kingdom is a <dfn data-term="transfer outside the Kingdom|transfer">transfer</dfn>, with its own conditions.</li>
+      <li>Personal data sent outside the Kingdom is a <dfn data-term="transfer outside the Kingdom">transfer</dfn>, with its own conditions.</li>
       <li class="frag">An unstated location cannot be shown to be here: treat it as a transfer.</li>
       <li class="frag">Action: get the location in writing, or stop the flow.</li>
     </ul>
@@ -286,7 +286,7 @@ def clean(row):
     out["prompt_chars"] = len(row.get("prompt", ""))
     out["output_chars"] = len(row.get("output", ""))
     return out</code></pre>
-  <p class="small mt frag">An allow-list of fields, not a list of things to remove: a new field stays out until someone adds it.</p>
+  <p class="small mt frag">An allow-list, not a block-list: a new field stays out until someone adds it.</p>
   <aside class="notes"><p>Read the function, then ask what happens to a field someone adds next month. Press: the allow-list's answer.</p><p>Two layers. The filter decides what may be written. The scan reads what was written and searches each row for the identifiers of its applicant, with the same helper as the masking lab. The scan is the test: it catches the field someone added to the log next month.</p></aside>
 </section>
 

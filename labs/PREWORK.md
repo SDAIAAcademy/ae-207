@@ -1,8 +1,8 @@
 # Pre-work: two hours before Day 1
 
-Depth is in FN-106, AE-201 and AE-203. This guide covers the three things every lab leans on:
+This guide covers the three things every lab leans on:
 the Personal Data Protection Law (PDPL), the four national classification levels and the risk list
-for language model applications. Read the official texts, not summaries of them. The addresses are
+for language model applications (more depth in FN-106, AE-201 and AE-203). Read the official texts, not summaries of them. The addresses are
 in the course README under "Sources". Then take the entry quiz at the end: the trainer checks it at
 the start of Day 1.
 

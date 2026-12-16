@@ -6,7 +6,7 @@
     "code": "AE-207",
     "title": "Responsible and Secure AI Engineering Practice",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -134,7 +134,7 @@
       "type": "single",
       "prompt": "Pattern masks left 35.2% of national IDs readable. Normalising first left none, and quality rose from 95% to 98%. What is the right report?",
       "options": [
-        "Identifiers are masked by regular expressions",
+        "Identifiers are masked by patterns",
         "Both numbers, what they were measured on, and what was not",
         "All national IDs are removed, so prompts are not Restricted",
         "The leak rate only; quality is the product owner's concern"
@@ -475,7 +475,7 @@
       "misconceptions": [
         "",
         "Confuses collection inside the organisation with disclosure outside it",
-        "Treats an authorised internal reader as a transfer",
+        "Treats an authorised internal reader as a disclosure outside the organisation",
         "Assumes storage is the only place where data moves"
       ],
       "lo": [

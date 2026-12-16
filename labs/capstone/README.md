@@ -7,7 +7,7 @@ control** and **one accepted risk**.
 
 ## Which application
 
-- **Your own**, for example the one you built in AE-203. It must be one you are allowed to show,
+- **Your own**, for example one you have built before. It must be one you are allowed to show,
   and it must run on synthetic or public data only. Remove anything else before you start.
 - **The rules assistant**, supplied here: an assistant that answers applicants' questions about
   the fund's rules. It is delivered as found. It talks to applicants directly, retrieves from a knowledge

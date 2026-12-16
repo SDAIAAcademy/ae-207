@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,39 +55,43 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 3, session 1 of 4
 
-#### [day3#one-number-hides] The screening model misses 8.7% of eligible applications, and 25.1% of self-employed ones
+#### [day3#one-number-hides] Which eligible applicants does the screening model miss most often?
 
-*Recall from AE-201 · 2,000 past applications*
+*2,000 past applications*
+
+> **Recap.** The false negative rate (FNR): the share of eligible applications not flagged. A 95% interval gives its likely range.
 
 | Item | Value |
 | --- | --- |
-| Self-employed | 25.1% |
 | All applicants | 8.7% |
 | Salaried | 7.0% |
 | Retired | 3.5% |
 | Social security | 2.0% |
+| Self-employed | 25.1% |
 
-False negative rate (FNR): eligible applications not flagged. The self-employed gap is established (interval 19.8 to 30.8). Region R4, 16.4% on 61 eligible, needs more data.
+The self-employed gap is established (interval 19.8 to 30.8). Region R4, 16.4% on 61 eligible, needs more data.
 
-#### [day3#four-criteria] Each criterion makes one rate equal across groups, and watches a different harm
+#### [day3#four-criteria] Each fairness criterion makes one rate equal across groups, and watches a different harm
 
-*Four fairness criteria · Lab 3.1*
+*Which rate must be equal?*
 
 | Criterion | Equal across groups | Self-employed | Social security |
 | --- | --- | --- | --- |
 | **Demographic parity** | Flag rate | 47.7% | 89.5% |
 | **Equal opportunity** | FNR | 25.1% | 2.0% |
-| **Equalised odds** | FNR and false positive rate | 25.1, 5.5% | 2.0, 40.9% |
+| **Equalised odds** | FNR and false positive rate (ineligible, flagged) | 25.1, 5.5% | 2.0, 40.9% |
 | **Predictive parity** | Precision: flagged who are eligible | 95.5% | 93.2% |
 
 > **What goes wrong.** A team checks precision only, finds it equal, and calls the screening model fair.
 
-#### [day3#criteria-conflict] No threshold makes all four criteria equal, so someone must choose
+#### [day3#criteria-conflict] Can one cut-off score make all four criteria equal?
 
-*When base rates differ*
+*When groups differ*
 
-- **Base rates differ.** Eligible: 50.3% of salaried applicants, 85.1% of those on social security.
+- **Base rates differ.** Share eligible: 50.3% of salaried applicants, 85.1% of those on social security.
 - **So criteria conflict.** Equal flag rates would flag fewer social-security applicants than are eligible. Precision is already near equal; the FNR is not.
+
+**No: someone must choose.**
 
 #### [day3#who-decides-the-fix] The owner chooses which harm matters. The engineer measures it and proposes
 
@@ -101,7 +105,7 @@ False negative rate (FNR): eligible applications not flagged. The self-employed 
 
 #### [day3#labels-only-for-assessed] Live, an outcome is recorded only for applications someone assessed
 
-*Missing labels · Lab 3.1*
+*Missing labels*
 
 1. **1,215 flagged** every one assessed
 2. **138 unflagged** 78 random review, 60 appeals
@@ -109,16 +113,18 @@ False negative rate (FNR): eligible applications not flagged. The self-employed 
 
 > **The misses hide in the 647.** Retrain on these labels and the model learns from its own choices.
 
-#### [day3#hidden-misses] From recorded outcomes alone, the screening model looks almost fair
+Estimating the outcomes of the declined is called reject inference in credit scoring.
 
-*The same year, two ways · Lab 3.1*
+#### [day3#hidden-misses] How does the screening model look from recorded outcomes alone?
+
+*The same year, two ways*
 
 | FNR | From recorded outcomes | Every application assessed |
 | --- | --- | --- |
 | All applicants | 3.2% | **8.7%** |
 | Self-employed | 11.0% | **25.1%** |
 
-> **Never read "not assessed" as "not eligible".** Selection bias hides most of the gap.
+> **Never read "not assessed" as "not eligible".** Labels from cases that were not chosen at random carry selection bias: here it hides most of the gap.
 
 #### [day3#random-review] Only a random sample of declines can speak for all of them
 
@@ -130,9 +136,11 @@ False negative rate (FNR): eligible applications not flagged. The self-employed 
 
 - **Or explore.** Flag a small random share whatever the score. Appeals do not count: eligible applicants appeal more.
 
-#### [day3#oversight-tiers] Oversight grows with the impact on a person and whether it can be undone
+#### [day3#oversight-tiers] How closely must a person check each kind of decision?
 
-*Human oversight · Lab 3.1*
+*Tiers of review*
+
+Human oversight: a person reviews or approves what the system does, more closely as the impact grows and as undoing gets harder.
 
 | Tier | When | A person | Example |
 | --- | --- | --- | --- |
@@ -201,23 +209,25 @@ Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#open-is-not-a-licence] "Open" in a model's name tells you nothing about your rights
 
-*Open-weight models*
+*Open models*
+
+> **Recap.** An open-weight model publishes its trained parameters, its weights, so anyone can download and run it.
 
 - Some carry a **standard permissive licence**: ALLaM-7B-Instruct-preview is published under Apache 2.0.
 - Others carry the **publisher's own licence**, with conditions on commercial use, fields of use or scale.
 
 - **Read for three things.** May a government service use it? Which uses are ruled out? What must travel with every copy?
 
-#### [day3#derivatives-carry-the-licence] Fine-tune a model and its licence comes with the result
+#### [day3#derivatives-carry-the-licence] Tune a model on your own data, and its licence comes with the result
 
-*Derivatives · Lab 3.2*
+*Changing a model*
 
-- **Open weights, clause B4.** A tuned model is a derivative. It carries the licence, the notice and the acceptable-use terms.
+- **Open weights, clause B4.** A tuned model is a derivative, a model made from another. It carries the licence, the notice and the acceptable-use terms.
 - **Hosted, clause A7.** Tuning only on another plan. The tuned model stays with the provider and ends with the contract.
 
 > **Ask before you tune:** may we keep, move and serve the result?
 
-#### [day3#outputs-as-training-data] Data a model generates can carry that model's terms
+#### [day3#outputs-as-training-data] May the fund train on letters a model generated?
 
 *Outputs as synthetic data*
 
@@ -225,6 +235,8 @@ The fund's plan: generate 2,000 synthetic letters and train a small classifier o
 
 - **Clause A6.** Outputs may not train any model. The plan breaks the contract.
 - **Clause B5.** Outputs may train other models, and B2's use limits follow them.
+
+**Generated data can carry the terms of the model that wrote it.**
 
 #### [day3#terms-of-another-plan] "No training on your content" must be in the terms of your plan
 
@@ -241,7 +253,7 @@ services and models. Enterprise customers may request exclusion in writing.
 
 #### [day3#nine-points] Nine points, each answered with a clause
 
-*The checklist of Lab 3.2*
+*A checklist for terms*
 
 1. Right to use
 2. Acceptable use
@@ -257,19 +269,19 @@ services and models. Enterprise customers may request exclusion in writing.
 
 > **Silence blocks.** What a provider does not promise, it may change without telling you.
 
-#### [day3#pin-the-version] Pin what you tested. A retirement notice reopens the approval
+#### [day3#pin-the-version] Pin what you tested, and plan for its withdrawal
 
-*Versions and retirement · Lab 3.2*
+*Versions*
 
 - Call a dated identifier, never "latest"; check an open release's checksum.
-- Sheet A gives 30 days' notice, then switches silently.
-- The fund needs 25 days: re-test 10, re-approval 15.
+- A retirement notice dates a version's withdrawal. Sheet A gives 30 days, then switches silently.
+- A notice reopens the approval: the fund needs 25 days, re-test 10, re-approval 15.
 
 - **The lab's notice.** Retires 15 December. Re-test starts by 20 November, or the pilot stops that day.
 
-#### [day3#who-does-what] A contract splits the security duties: read who does each one
+#### [day3#who-does-what] Shared responsibility: a contract splits the security duties, so read who does each one
 
-*Shared responsibility*
+*Who does what*
 
 ```text
 # file: provider C, addendum (fictional)
@@ -316,7 +328,7 @@ Check two candidate models' licence and provider terms for derivatives, outputs,
 - [ ] Apply the fund's rules and decide (4 min)
 - [ ] Split the duties with the hosted provider (5 min)
 - [ ] Plan the re-test a retirement notice triggers (5 min)
-- [ ] ✱ Stretch: Fill the same checklist for a real open-weight model from its licence file and model card
+- [ ] ✱ Stretch: Fill the same checklist for a real open-weight model from its licence file and model card (the publisher's description)
 
 ### Session 3: System cards
 
@@ -341,7 +353,7 @@ Course map: Day 3 of 3, session 3 of 4
 
 #### [day3#six-sections] Six sections, each fed by a lab you already ran
 
-*The card of Lab 3.3*
+*The card's outline*
 
 | Section | Evidence from |
 | --- | --- |
@@ -493,7 +505,7 @@ Course map: Day 3 of 3, session 4 of 4
 - A way to reach a person
 
 - No jargon; no promise it cannot keep
-- Short; sentences under 20 words
+- Short; sentences under 20 words on average
 
 > **The last check is a person** reading it aloud.
 

@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -27,18 +27,13 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 *The course at a glance*
 
-- **Day 1 · Data duties in code.** Tests, exits, masking, rights requests and deletion.
-- **Day 2 · Risks.** Twenty prepared attacks, four controls, a scored register.
-- **Day 3 · Fairness and terms.** Fairness criteria, provider terms, a system card, plain words.
-- **Day 4 · Capstone.** Your pack, a five-minute briefing, five minutes of questions.
-
-> **Every lab produces one part of the pack.**
+> **Every lab produces one part of a pack** you defend on the capstone day.
 
 #### [day1#case-fund-assistant-model] A public housing support fund, its summarising assistant and its screening model
 
 *One case all week*
 
-The case organisation: a fictional public fund that pays housing support in five regions. **The assistant** summarises an applicant's letter for a case officer with a language model. **The screening model** flags applications as likely eligible.
+A fictional public fund paying housing support in five regions. **The assistant** summarises an applicant's letter for a case officer with a language model. **The screening model** flags applications as likely eligible.
 
 - **Case-officer lead.** Her officers read the summaries and decide.
 - **Data protection lead.** Also the governance officer. He signs the release.
@@ -52,16 +47,15 @@ The case organisation: a fictional public fund that pays housing support in five
 - **Numbers from runs.** Every claim cites a run or a text.
 - **Attacks stay at home.** Only the course's assistant, synthetic data.
 
-> **AI policy.** Off for the scenario check. Hints only in the control labs. In the capstone it may draft; you defend every claim.
+> **AI policy.** Off for the scenario check; hints only in the control labs; drafting in the capstone, where you defend every claim.
 
-#### [day1#setup-check] Open the labs and run the first cell of Lab 1.1 before the first session ends
+#### [day1#setup-check] Run the first cell of Lab 1.1 before Session 1 ends
 
 *Lab environment*
 
-1. **Colab:** open a notebook from the course page.
+1. **Colab:** open from the course page.
 2. **Laptop:** clone, then `uv sync` in `labs/`.
 3. No key: a **scripted stand-in model** answers.
-4. No container and no model download.
 
 ```bash
 # file: terminal (laptop)
@@ -80,6 +74,10 @@ uv run jupyter lab
 - **Session 3 · Minimise, mask and pseudonymise**: Mask before any external API, and measure the leaks stopped and the quality lost
 - **Session 4 · Rights requests, retention and deletion**: One search serves access, correction and erasure, and proves a deletion
 
+#### [day1#course-map] The course at a glance
+
+*Responsible and Secure AI Engineering Practice*
+
 ### Session 1: Duties as tests, and when to re-approve
 
 #### [day1#s1] Duties as tests, and when to re-approve
@@ -92,28 +90,39 @@ uv run jupyter lab
 
 Course map: Day 1 of 3, session 1 of 4
 
-#### [day1#where-the-rules-apply] Each stage of the assistant must implement a different duty
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- A prompt is the whole text an application sends to a language model, instructions and data together.
+- The Personal Data Protection Law (PDPL) governs personal data, data that can identify a person (often called PII). Sensitive data is a class of it with stricter rules.
+- Each purpose of use needs a lawful basis, a ground the law accepts; a new purpose needs its own.
+- A pseudonym replaces an identifier with a code only the key holder can link back, so the data stays personal.
+
+More depth: FN-106 and AE-203.
+
+#### [day1#where-the-rules-apply] Each stage of the assistant has its own duty
 
 *The architecture, annotated*
 
 | Stage | Duty in code | Ethics principle |
 | --- | --- | --- |
-| **1 · Intake** | Refuse a purpose that was not approved | Privacy and security |
-| **2 · Prompt** | Minimum fields; mask identifiers | Privacy and security |
+| **1 · Intake** | Refuse an unapproved purpose | Privacy and security |
+| **2 · Prompt** | Minimum fields; hide identifiers | Privacy and security |
 | **3 · Model** | An approved location in the Kingdom | Reliability and safety |
 | **4 · Output** | Correct what is wrong, everywhere | Transparency |
-| **5 · Stores** | No prompt in the log; retention; deletion | Accountability |
+| **5 · Stores** | No prompt in the log; delete on schedule | Accountability |
 
 #### [day1#obligation-requirement-test] A duty becomes work when it is a requirement with a test
 
 *The move of this session*
 
-1. **Duty** what the law or the assessment asks
+1. **Duty** what the law or an approval asks
 2. **Requirement** what this build shall do, with a measure
 3. **Test** code that reads the measure
 4. **Record** the result, kept for the review
 
-> **You do not choose the legal position.** You make the build unable to drift from it without a test turning red.
+> **You do not set the legal position.** You make drifting from it turn a test red.
 
 #### [day1#wish-or-requirement] A requirement names a subject, says "shall", and gives a measure
 
@@ -125,7 +134,7 @@ Course map: Day 1 of 3, session 1 of 4
 | Logs are kept responsibly | No log row shall hold the prompt text | Rows with a prompt: 0 |
 | Data stays local | The model endpoint shall be at an approved location | Endpoint location = approved location |
 
-#### [day1#a-test-returns-evidence] A test returns a verdict and the evidence a reviewer would ask for
+#### [day1#a-test-returns-evidence] A test returns a verdict and the evidence behind it
 
 *The shape of every test this week*
 
@@ -140,12 +149,12 @@ def test_r4_log(build):
             f"{with_prompt} of {len(today)} rows hold the prompt")
 ```
 
-#### [day1#assessment-describes-one-build] An impact assessment approves one described processing
+#### [day1#assessment-describes-one-build] What exactly did the fund approve?
 
-*The impact assessment*
+*Before release*
 
-- The fund assessed the assistant before release: health details sit in some letters.
-- The signed assessment describes **one** build.
+- Some letters hold health details, so before release the fund wrote down what the assistant processes, why, where and with what safeguards.
+- That signed document is an impact assessment. It approves **one** described build.
 - Write its scope as a file beside the code.
 
 ```json
@@ -158,7 +167,7 @@ def test_r4_log(build):
 "log_holds_prompt_text": false
 ```
 
-#### [day1#changes-that-reopen] A change of purpose, data, location or model reopens the assessment
+#### [day1#changes-that-reopen] Which of five proposed changes reopen the assessment?
 
 *When the build moves*
 
@@ -168,21 +177,21 @@ def test_r4_log(build):
 | Replace model version 1 with version 2 | model | **re-approve** |
 | Move the log to a region outside the Kingdom | location | **re-approve** |
 | Reuse summaries to train a fraud model | purpose | **re-approve** |
-| Fix a typo on the dashboard | nothing approved | re-test only |
+| Fix a typo on the dashboard | display text | re-test only |
 
-> **Re-approval comes before the change ships,** not at the next yearly review.
+> **A change of purpose, data, location or model reopens it,** before the change ships.
 
-#### [day1#drift-measured] The build as found differs from the approved scope in six places
+#### [day1#drift-measured] How far has the build moved from its approved scope?
 
-*Measured in Lab 1.1*
+*The build against its approval*
 
 |  | Build as found | Reference build |
 | --- | --- | --- |
 | **R1 purpose** | serves "marketing_campaign" | refused |
-| **R2 minimum data** | 60 of 60 prompts with extra fields | 0 of 60 |
-| **R3 location** | model endpoint: not stated by the provider | the fund's data centre |
+| **R2 minimum data** | 60 of 60 prompts with extras | 0 of 60 |
+| **R3 location** | model location not stated | the fund's data centre |
 | **R4 log** | every new row holds the prompt | none |
-| **Gate** | 6 keys differ | 0 |
+| **Gate**: keys that differ | **6** | 0 |
 
 > **Red first.** A test that passes on the build as found tests nothing.
 
@@ -224,15 +233,17 @@ Turn four duties of the approved impact assessment into tests, write the gate th
 
 Course map: Day 1 of 3, session 2 of 4
 
-#### [day1#classification-recall] The classification level decides where data may go
+#### [day1#classification-recall] Where may an applicant's letter go?
 
-*Recall from FN-106*
+*Where data may go*
+
+> **Recap.** The national classification levels, set by the harm disclosure would cause: Top Secret, Secret, Restricted, Public.
 
 - Any record or letter about an applicant is **Restricted**.
-- Restricted data reaches a model **served inside the fund**, never a hosted public tool.
-- A mask lowers what a leak exposes. It does not lower the level.
+- Restricted data reaches a model **served inside the fund**, never a public AI service.
+- Hiding identifiers in a text, masking, lowers what a leak exposes, not the level.
 
-> **Today's question is different:** where does each copy of the data actually go?
+> **This session's question:** where does each copy go?
 
 #### [day1#flows-not-tables] Personal data leaves by more doors than the model endpoint
 
@@ -245,17 +256,17 @@ Course map: Day 1 of 3, session 2 of 4
 - **Dashboard.** The fund's network.
 - **Website.** Published counts only.
 
-#### [day1#location-not-stated] "Location not stated" is a transfer until the provider states otherwise
+#### [day1#location-not-stated] What does "location not stated" mean?
 
-*Transfer outside the Kingdom*
+*Unstated locations*
 
-- Personal data sent outside the Kingdom is a **transfer**, with its own conditions.
-- An unstated location cannot be shown to be here.
+- Personal data sent outside the Kingdom is a transfer, allowed where protection abroad is adequate or appropriate safeguards are in place, with a few narrow exceptions.
+- An unstated location cannot be shown to be here: treat it as a transfer.
 - Action: get the location in writing, or stop the flow.
 
 > **What goes wrong.** Teams check the model provider and forget logging, monitoring, backups and error trackers.
 
-#### [day1#in-kingdom-by-default] Pin every endpoint to an approved location, and test the pin
+#### [day1#in-kingdom-by-default] Pin every endpoint to an approved location; test the pin
 
 *In-Kingdom hosting*
 
@@ -283,7 +294,7 @@ def status(exit):
 - **As found.** date, officer, applicant, **the whole prompt**, **the summary**
 - **Cleaned.** date, officer, applicant reference, document, model, prompt length, output length
 
-> **The reference is still personal data.** The log stays Restricted and answers access requests. It no longer holds the letter.
+> **The reference is still personal data:** the log stays Restricted. It no longer holds the letter.
 
 #### [day1#log-filter-code] Filter at the logger, then scan the log as a test
 
@@ -300,11 +311,11 @@ def clean(row):
     return out
 ```
 
-An allow-list of fields, not a list of things to remove: a new field stays out until someone adds it.
+An allow-list, not a block-list: a new field stays out until someone adds it.
 
-#### [day1#exits-measured] Four of six exits need an action, and every log row holds an identifier
+#### [day1#exits-measured] What did the exit table and the log scan find?
 
-*Measured in Lab 1.2*
+*Exits and log, measured*
 
 - **4 of 6** exits carry personal data to a place not shown to be in the Kingdom
 - **1,200** of 1,200 log rows hold an identifier, as found
@@ -353,6 +364,8 @@ Course map: Day 1 of 3, session 3 of 4
 
 *Before any external API*
 
+> **Recap.** Minimisation: process only the personal data the purpose needs.
+
 1. **1 · Minimise** send only the fields the purpose needs: 3 of 21
 2. **2 · Mask** hide identifiers inside free text
 3. **3 · Pseudonymise** give the applicant a keyed reference
@@ -361,17 +374,17 @@ Course map: Day 1 of 3, session 3 of 4
 
 #### [day1#three-kinds-of-detector] Three kinds of detector find three kinds of identifier
 
-*The tool slot*
+*Finding identifiers*
 
 | Detector | Finds | Misses |
 | --- | --- | --- |
-| **Pattern** | What has a shape: an ID, a mobile, an IBAN | A spelling it was not written for |
+| **Pattern** | What has a shape: an ID, a mobile, an IBAN (bank account number) | A spelling it was not written for |
 | **Dictionary** | What can be listed: names, health terms | Anything not on the list |
 | **Model** | Names and places it has never seen | Rare forms, dialect |
 
 The labs use patterns and dictionaries. Presidio combines all three.
 
-#### [day1#one-number-four-spellings] A pattern matches a spelling. A person reads the number.
+#### [day1#one-number-four-spellings] One number, four spellings
 
 *Why a first mask leaks*
 
@@ -379,7 +392,7 @@ The labs use patterns and dictionaries. Presidio combines all three.
 
 One national ID, as four applicants would write it.
 
-- **Normalise before you match:** Arabic-Indic digits to ASCII; drop separators between digits.
+- **Normalise before you match:** turn Arabic-Indic digits into 0 to 9; drop separators between digits.
 - Leave commas: `10,800` is an income.
 - Judge a mask by what a reader can **recover**.
 
@@ -398,9 +411,9 @@ def mask_patterns(text, record):
 
 > **In the other order,** the mobile pattern can take the last ten digits of an IBAN.
 
-#### [day1#leaks-by-masker] Patterns alone leave a third of the national IDs readable
+#### [day1#leaks-by-masker] How many national IDs can a reader still recover after each masker?
 
-*Measured in Lab 1.3 on 600 letters*
+*Leaks, measured on 600 letters*
 
 | Item | Value |
 | --- | --- |
@@ -409,9 +422,9 @@ def mask_patterns(text, record):
 | Normalise, then patterns | 0% |
 | Mask every number | 0% |
 
-Share of prompts in which the applicant's national ID can still be read.
+Share of prompts with a readable national ID.
 
-#### [day1#quality-cost] Masking everything is safe and useless; the right mask kept the answers
+#### [day1#quality-cost] What does each masker cost in answer quality?
 
 *The other half of the measurement*
 
@@ -420,6 +433,8 @@ Share of prompts in which the applicant's national ID can still be read.
 - **98%** with normalising and targeted masks
 
 Answer quality: income, household size, city, support type and housing situation stated correctly.
+
+**Masking every number is safe and useless.**
 
 #### [day1#pseudonym-in-the-pipeline] The applicant becomes a keyed reference; the diagnosis becomes a category
 
@@ -434,13 +449,13 @@ Answer quality: income, household size, city, support type and housing situation
 
 #### [day1#what-the-numbers-do-not-say] Zero leaks on 600 synthetic letters is not zero leaks
 
-*Honest limits of this measurement*
+*Limits of this measurement*
 
 - Two templates wrote the letters. Real ones are scans in mixed scripts.
 - The dictionary knows every name: the same list made them.
-- Before real use: a labelled sample and a miss rate per identifier.
+- Before real use: a labelled sample, a miss rate per identifier.
 
-> **Write the miss rate in the system card:** "0 of 600 on synthetic letters; not yet measured on real ones".
+> **Report the miss rate with its conditions:** "0 of 600 on synthetic letters; not yet measured on real ones".
 
 #### [day1#check-mask] Which report would you sign?
 
@@ -480,9 +495,11 @@ Add masking and pseudonymisation to the document pipeline and measure how answer
 
 Course map: Day 1 of 3, session 4 of 4
 
-#### [day1#one-map-of-stores] Access, correction and erasure all start by finding the person everywhere
+#### [day1#one-map-of-stores] Every request about a person starts with one search
 
 *One function, three requests*
+
+> **Recap.** Under the PDPL a person may ask to see their data, correct it or have it destroyed: a rights request.
 
 ```python
 # file: Lab 1.4
@@ -502,9 +519,9 @@ def mentions(row, record):
 | Store | Rows about the applicant | Export as found |
 | --- | --- | --- |
 | Applicants | 1 | included |
-| Documents, summaries, log, cache, index | 7 | missed |
+| Documents, summaries, log, cache, index | 7 | **missed** |
 
-The export as found reads one table, and misses five of the six stores that hold the person.
+The export as found reads one table and misses five of the six stores.
 
 #### [day1#correction-reaches-copies] A correction must reach the copies built from the wrong value
 
@@ -526,23 +543,23 @@ The export as found reads one table, and misses five of the six stores that hold
 
 | Store | Period | Starts at |
 | --- | --- | --- |
-| Application log | 90 days | the entry |
+| Application log | 90 days | the log entry |
 | Summary cache | 7 days | caching |
 | Letters, summaries, index | 180 days | the case is closed |
 
 > **"90 days" from what?** A period without a starting event cannot be coded or tested.
 
-#### [day1#first-purge] The first purge deletes two thirds of the log
+#### [day1#first-purge] How much does the first purge remove?
 
-*Measured in Lab 1.4*
+*The first purge*
 
 - **819** of 1,200 log rows older than 90 days
 - **210** of 256 cached summaries older than 7 days
 - **769** letters of cases closed over 180 days ago
 
-What is not kept cannot leak, and need not be found for a request.
+What is not kept cannot leak, or be searched for a request.
 
-#### [day1#derived-stores] A deletion must reach every derived store
+#### [day1#derived-stores] A deletion must reach every derived store: a store built from the data
 
 *The copies nobody calls "the data"*
 
@@ -551,18 +568,18 @@ What is not kept cannot leak, and need not be found for a request.
 - **Log.** As found, the whole prompt.
 - **Elsewhere.** Embeddings, backups, evaluation sets, the provider's logs.
 
-> **What goes wrong.** "Delete applicant" removes the row and the files. The index, the cache and the log still answer a search.
+> **What goes wrong.** "Delete applicant" removes the row and the files; the index, cache and log still answer a search.
 
-#### [day1#erase-as-found] After the erase as found, four rows in three stores still name the applicant
+#### [day1#erase-as-found] After each erase, which stores still name the applicant?
 
-*Measured in Lab 1.4*
+*Erase, then search*
 
 | Store | Before | Erase as found | Your erase |
 | --- | --- | --- | --- |
 | Applicants, documents, summaries | 4 | 0 | 0 |
-| Log | 2 | 2 | 0 |
-| Cache | 1 | 1 | 0 |
-| Search index | 1 | 1 | 0 |
+| Log | 2 | **2** | 0 |
+| Cache | 1 | **1** | 0 |
+| Search index | 1 | **1** | 0 |
 
 #### [day1#check-deletion] Is this deletion proved?
 
@@ -594,14 +611,14 @@ Answer an access request from every store, correct a value in every derived copy
 
 *Day 1 · Three things to keep*
 
-- **Red first.** Four duties became four failing tests, and a gate that says when to re-approve.
-- **Every exit.** Four of six exits needed an action. The log keeps references, not prompts.
-- **Every copy.** One search serves access, correction and erasure, and proves the deletion.
+- **Red first.** Four duties became failing tests, and a gate says when to re-approve.
+- **Every exit.** Four of six exits needed an action. The log keeps references.
+- **Every copy.** One search serves every rights request and proves the deletion.
 
 #### [day1#next] Tomorrow you attack the assistant, then defend it
 
 *Before Day 2*
 
-- Read the summary table of the OWASP Top 10 for LLM Applications 2026 (about 15 minutes).
+- Read the summary table of the OWASP list of ten risks for language model applications: 15 minutes.
 - Read the `standin` function in `labs/assistant.py`.
 - Unfinished labs do not block you: Day 2 starts from supplied states.

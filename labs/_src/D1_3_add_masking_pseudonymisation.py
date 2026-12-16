@@ -190,7 +190,7 @@ U.table(rows)
 # A name has no shape; a dictionary finds it. (No real person is named here: every name is an
 # Arabic placeholder, "so-and-so", with a letter for each name slot, such as `Fulana-B Al-Fulani-T`.)
 # The pipeline knows who the applicant is, so it can replace that name with a **keyed pseudonym**: the same applicant gets the same reference in
-# every summary, and nobody without the key can go back to the name (the recipe is from FN-106;
+# every summary, and nobody without the key can go back to the name (a keyed hash;
 # `assistant.pseudonym(applicant_id)` applies it).
 #
 # ✏️ **Exercise** · Write `mask_full(text, record)`: after `mask_normalised`, replace the

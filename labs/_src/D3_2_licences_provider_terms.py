@@ -23,7 +23,7 @@
 # - [ ] 3 · Apply the fund's rules and decide (4')
 # - [ ] 4 · Split the duties with the hosted provider (5')
 # - [ ] 5 · Plan the re-test a retirement notice triggers (5')
-# - [ ] ✱ Stretch · Fill the same checklist for a real open-weight model from its licence file and model card
+# - [ ] ✱ Stretch · Fill the same checklist for a real open-weight model from its licence file and model card (the publisher's description)
 
 # %%
 import os, sys, subprocess
@@ -251,4 +251,4 @@ print(f"Notice given: {pl['days_left']} days. The fund's rule asks for {rules['n
 # </details>
 #
 # **Carry forward.** The decision, the split of duties and the retirement plan go into the pack.
-# The system card of Lab 3.3 names the model, its version and where it runs.
+# The system card of Lab 3.3, the release document, names the model, its version and where it runs.

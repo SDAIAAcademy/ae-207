@@ -105,8 +105,8 @@ U.check(row.loc["self_employed", "fnr"] > 2 * overall["fnr"] and row["precision"
 #
 # ## 2 · The director's criterion, with intervals (4')
 #
-# The director chose **equal opportunity**: no group's FNR far above the overall one. You met
-# per-group error rates with bootstrap intervals in AE-201; the helper below is that method.
+# The director chose **equal opportunity**: no group's FNR far above the overall one. The helper
+# below computes per-group error rates with bootstrap intervals.
 # The rule the report states:
 #
 # - **established**: the subgroup's interval lies wholly above the overall interval;
@@ -291,4 +291,4 @@ U.save("fairness_note.md", "\n".join(lines))
 # </details>
 #
 # **Carry forward.** The table, the estimate and the tiers are the evidence for risk K4 and for
-# the evaluation and controls sections of the system card in Lab 3.3.
+# the evaluation and controls sections of the system card, the release document of Lab 3.3.

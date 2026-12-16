@@ -12,8 +12,8 @@
 # decide what must change, and then make the log itself safe: a log row that says who did what
 # to which reference, without the prompt.
 #
-# **Reference state.** The build's exits in `data/exits.json`, its data flows with the levels
-# decided by the FN-106 method (supplied below) and the application log as found.
+# **Reference state.** The build's exits in `data/exits.json`, its data flows with their
+# classification levels (supplied below) and the application log as found.
 #
 # **Tasks**
 # - [ ] 1 · Read the exits and the fund's location rule (3')
@@ -52,7 +52,7 @@ U.table(EXITS["exits"])
 # %% [markdown]
 # ## 1 · The exits and the location rule (3')
 #
-# The levels are FN-106's work, supplied here: eight of the ten flows are Restricted, because they
+# The levels are supplied here: eight of the ten flows are Restricted, because they
 # carry data about applicants. The fund's rule for anything personal:
 #
 # > Personal data goes only to endpoints **inside the Kingdom**: the fund's data centre, its

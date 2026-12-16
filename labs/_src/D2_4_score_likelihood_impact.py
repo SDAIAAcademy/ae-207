@@ -8,7 +8,7 @@
 # Day 2 · Session 4 (Scoring the assistant's risks from test evidence) · 25 min.
 #
 # Five top risks of the document-summarising assistant and the eligibility screening model are supplied, each with evidence from the labs. You apply the
-# scale of the National AI Risk Management Framework, which FN-106 taught, to this application:
+# scale of the National AI Risk Management Framework to this application:
 # likelihood argued from the measured attack rates and the exposure, impact from the harm to
 # applicants, one of the four treatments and a named owner, a residual score from the re-run, and
 # a register that passes a lint and keeps the framework's order: identify, assess, treat, monitor.
@@ -85,7 +85,7 @@ U.table(risks)[["id", "risk", "affected", "evidence_before", "evidence_after"]]
 # %% [markdown]
 # ## 2 · Inherent likelihood and impact, from the evidence (6')
 #
-# The scale is the national framework's, recalled from FN-106 and supplied below as `band`:
+# The scale is the national framework's, recapped in Session 4 and supplied below as `band`:
 # likelihood and impact from 1 to 4, level = likelihood × impact, bands low (1-2), medium (3-6),
 # high (8-12) and catastrophic (16). **Inherent** means the build as found, before treatment.
 #

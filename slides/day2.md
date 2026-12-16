@@ -53,6 +53,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Map the components of an application to the entries that apply to them
 - Rank the most relevant risks with a stated exposure and impact
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#why-a-risk-list] A shared list turns "is it secure?" into ten questions with names
 
 *Why start from a list*
@@ -163,6 +165,8 @@ Map the assistant's components to the OWASP list and rank the five most relevant
 - Explain why a model cannot tell an instruction from data in its context
 - Run prepared injection attempts and detect a changed output or a leak by code
 - Record every outcome in a test log mapped to the risk list
+
+Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#one-text] The model receives one text, and nothing in it marks who wrote which part
 
@@ -299,6 +303,8 @@ Run ten prepared injection attempts hidden in applicant documents and record whi
 - Separate untrusted content from instructions and state what that does not stop
 - Validate model output against a schema before anything acts on it
 - Restrict tools to least privilege and put decisions about people behind an approval
+
+Course map: Day 2 of 3, session 3 of 4
 
 #### [day2#no-reliable-prevention] Nothing reliably stops a model from following an injected instruction
 
@@ -462,6 +468,8 @@ Add content separation, output validation, least-privilege tools and an approval
 - Argue the likelihood of a risk from measured attack success rates and exposure, on the national scale
 - Score impact by the harm to applicants and choose a treatment and a named owner
 - Record inherent and residual levels from the re-run in a register that passes a lint
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#the-scale] You know the scale; today the evidence comes from your own test log
 

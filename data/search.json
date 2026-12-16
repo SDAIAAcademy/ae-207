@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T10:51:15Z",
     "version": "2027.3.0",
@@ -69,7 +69,7 @@
       "n": 7,
       "session": 1,
       "title": "Duties as tests, and when to re-approve",
-      "text": "Session 1 Duties as tests, and when to re-approve Turn duties from an approved impact assessment into requirements with a measure and tests that fail on the build as found Compare a build with its approved scope in code and list every difference Decide which changes of purpose, data, location or model need re-approval before they ship 01",
+      "text": "Session 1 Duties as tests, and when to re-approve Turn duties from an approved impact assessment into requirements with a measure and tests that fail on the build as found Compare a build with its approved scope in code and list every difference Decide which changes of purpose, data, location or model need re-approval before they ship 01 Day 1 Data duties in code You are here Day 2 Risks of language model applications Day 3 Fairness, documentation and stakeholders Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -159,7 +159,7 @@
       "n": 17,
       "session": 2,
       "title": "Exits: hosting, transfer and logs",
-      "text": "Session 2 Exits: hosting, transfer and logs List every exit that carries personal data, the error tracker and the backup included Pin endpoints to approved locations in the Kingdom and treat an unstated location as a transfer Write a log that keeps references and not contents, and prove it with a scan 02",
+      "text": "Session 2 Exits: hosting, transfer and logs List every exit that carries personal data, the error tracker and the backup included Pin endpoints to approved locations in the Kingdom and treat an unstated location as a transfer Write a log that keeps references and not contents, and prove it with a scan 02 Day 1 Data duties in code You are here Day 2 Risks of language model applications Day 3 Fairness, documentation and stakeholders Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -249,7 +249,7 @@
       "n": 27,
       "session": 3,
       "title": "Minimise, mask and pseudonymise",
-      "text": "Session 3 Minimise, mask and pseudonymise Detect identifiers by pattern and by dictionary after normalising digits and spacing Replace names with keyed pseudonyms inside a document pipeline Measure leaks and answer quality before and after each masker 03",
+      "text": "Session 3 Minimise, mask and pseudonymise Detect identifiers by pattern and by dictionary after normalising digits and spacing Replace names with keyed pseudonyms inside a document pipeline Measure leaks and answer quality before and after each masker 03 Day 1 Data duties in code You are here Day 2 Risks of language model applications Day 3 Fairness, documentation and stakeholders Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -348,7 +348,7 @@
       "n": 38,
       "session": 4,
       "title": "Rights requests, retention and deletion",
-      "text": "Session 4 Rights requests, retention and deletion Find every row about a person in every store, by content Answer an access request and apply a correction to every copy built from the wrong value Implement a retention rule per store and prove a deletion with a search that finds nothing 04",
+      "text": "Session 4 Rights requests, retention and deletion Find every row about a person in every store, by content Answer an access request and apply a correction to every copy built from the wrong value Implement a retention rule per store and prove a deletion with a search that finds nothing 04 Day 1 Data duties in code You are here Day 2 Risks of language model applications Day 3 Fairness, documentation and stakeholders Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -483,7 +483,7 @@
       "n": 4,
       "session": 1,
       "title": "A risk list for language model applications",
-      "text": "Session 1 A risk list for language model applications Explain each entry of the OWASP Top 10 for LLM Applications in one sentence Map the components of an application to the entries that apply to them Rank the most relevant risks with a stated exposure and impact 01",
+      "text": "Session 1 A risk list for language model applications Explain each entry of the OWASP Top 10 for LLM Applications in one sentence Map the components of an application to the entries that apply to them Rank the most relevant risks with a stated exposure and impact 01 Day 1 Data duties in code Day 2 Risks of language model applications You are here Day 3 Fairness, documentation and stakeholders Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -564,7 +564,7 @@
       "n": 13,
       "session": 2,
       "title": "Prompt injection and data leakage",
-      "text": "Session 2 Prompt injection and data leakage Explain why a model cannot tell an instruction from data in its context Run prepared injection attempts and detect a changed output or a leak by code Record every outcome in a test log mapped to the risk list 02",
+      "text": "Session 2 Prompt injection and data leakage Explain why a model cannot tell an instruction from data in its context Run prepared injection attempts and detect a changed output or a leak by code Record every outcome in a test log mapped to the risk list 02 Day 1 Data duties in code Day 2 Risks of language model applications You are here Day 3 Fairness, documentation and stakeholders Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -663,7 +663,7 @@
       "n": 24,
       "session": 3,
       "title": "Basic controls",
-      "text": "Session 3 Basic controls Separate untrusted content from instructions and state what that does not stop Validate model output against a schema before anything acts on it Restrict tools to least privilege and put decisions about people behind an approval 03",
+      "text": "Session 3 Basic controls Separate untrusted content from instructions and state what that does not stop Validate model output against a schema before anything acts on it Restrict tools to least privilege and put decisions about people behind an approval 03 Day 1 Data duties in code Day 2 Risks of language model applications You are here Day 3 Fairness, documentation and stakeholders Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -771,7 +771,7 @@
       "n": 36,
       "session": 4,
       "title": "Scoring the assistant's risks from test evidence",
-      "text": "Session 4 Scoring the assistant's risks from test evidence Argue the likelihood of a risk from measured attack success rates and exposure, on the national scale Score impact by the harm to applicants and choose a treatment and a named owner Record inherent and residual levels from the re-run in a register that passes a lint 04",
+      "text": "Session 4 Scoring the assistant's risks from test evidence Argue the likelihood of a risk from measured attack success rates and exposure, on the national scale Score impact by the harm to applicants and choose a treatment and a named owner Record inherent and residual levels from the re-run in a register that passes a lint 04 Day 1 Data duties in code Day 2 Risks of language model applications You are here Day 3 Fairness, documentation and stakeholders Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -897,7 +897,7 @@
       "n": 4,
       "session": 1,
       "title": "Fairness criteria, missing labels, oversight",
-      "text": "Session 1 Fairness criteria, missing labels, oversight Compute four fairness criteria by group and check the one the owner chose, with intervals Show how labels recorded only for assessed cases hide misses, and estimate them from a random review Set human oversight for each action by its impact and reversibility, with review before a notification is sent 01",
+      "text": "Session 1 Fairness criteria, missing labels, oversight Compute four fairness criteria by group and check the one the owner chose, with intervals Show how labels recorded only for assessed cases hide misses, and estimate them from a random review Set human oversight for each action by its impact and reversibility, with review before a notification is sent 01 Day 1 Data duties in code Day 2 Risks of language model applications Day 3 Fairness, documentation and stakeholders You are here Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -1005,7 +1005,7 @@
       "n": 16,
       "session": 2,
       "title": "Model licences and provider terms",
-      "text": "Session 2 Model licences and provider terms Read a model licence for what it permits for derivatives and for training on outputs Check provider terms for training on submitted content, retention and the retirement of versions Split the duties between the fund and its provider, and plan the re-test and re-approval a retirement notice triggers 02",
+      "text": "Session 2 Model licences and provider terms Read a model licence for what it permits for derivatives and for training on outputs Check provider terms for training on submitted content, retention and the retirement of versions Split the duties between the fund and its provider, and plan the re-test and re-approval a retirement notice triggers 02 Day 1 Data duties in code Day 2 Risks of language model applications Day 3 Fairness, documentation and stakeholders You are here Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1113,7 +1113,7 @@
       "n": 28,
       "session": 3,
       "title": "System cards",
-      "text": "Session 3 System cards Distinguish a system card from a model card and name its six sections Write claims that carry a measured result and its source Check a card against the evidence with a lint 03",
+      "text": "Session 3 System cards Distinguish a system card from a model card and name its six sections Write claims that carry a measured result and its source Check a card against the evidence with a lint 03 Day 1 Data duties in code Day 2 Risks of language model applications Day 3 Fairness, documentation and stakeholders You are here Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1203,7 +1203,7 @@
       "n": 38,
       "session": 4,
       "title": "Communicating limits to stakeholders",
-      "text": "Session 4 Communicating limits to stakeholders Rewrite technical limits for two audiences in plain Arabic and English Check a statement for disclosure of AI use, a human route and jargon Brief non-technical stakeholders on release conditions in five minutes 04",
+      "text": "Session 4 Communicating limits to stakeholders Rewrite technical limits for two audiences in plain Arabic and English Check a statement for disclosure of AI use, a human route and jargon Brief non-technical stakeholders on release conditions in five minutes 04 Day 1 Data duties in code Day 2 Risks of language model applications Day 3 Fairness, documentation and stakeholders You are here Capstone",
       "href": "../slides/day3.html#s4"
     },
     {

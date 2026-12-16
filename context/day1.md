@@ -90,6 +90,8 @@ uv run jupyter lab
 - Compare a build with its approved scope in code and list every difference
 - Decide which changes of purpose, data, location or model need re-approval before they ship
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#where-the-rules-apply] Each stage of the assistant must implement a different duty
 
 *The architecture, annotated*
@@ -220,6 +222,8 @@ Turn four duties of the approved impact assessment into tests, write the gate th
 - Pin endpoints to approved locations in the Kingdom and treat an unstated location as a transfer
 - Write a log that keeps references and not contents, and prove it with a scan
 
+Course map: Day 1 of 3, session 2 of 4
+
 #### [day1#classification-recall] The classification level decides where data may go
 
 *Recall from FN-106*
@@ -342,6 +346,8 @@ List the exits of the assistant, check where each one is, decide the action for 
 - Detect identifiers by pattern and by dictionary after normalising digits and spacing
 - Replace names with keyed pseudonyms inside a document pipeline
 - Measure leaks and answer quality before and after each masker
+
+Course map: Day 1 of 3, session 3 of 4
 
 #### [day1#three-moves-in-order] Remove first, then mask, then replace what must stay linkable
 
@@ -471,6 +477,8 @@ Add masking and pseudonymisation to the document pipeline and measure how answer
 - Find every row about a person in every store, by content
 - Answer an access request and apply a correction to every copy built from the wrong value
 - Implement a retention rule per store and prove a deletion with a search that finds nothing
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#one-map-of-stores] Access, correction and erasure all start by finding the person everywhere
 

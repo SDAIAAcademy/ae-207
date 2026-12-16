@@ -106,6 +106,8 @@ uv run jupyter lab
 - Compare a build with its approved scope in code and list every difference
 - Decide which changes of purpose, data, location or model need re-approval before they ship
 
+Course map: Day 1 of 3, session 1 of 4
+
 #### [day1#where-the-rules-apply] Each stage of the assistant must implement a different duty
 
 *The architecture, annotated*
@@ -236,6 +238,8 @@ Turn four duties of the approved impact assessment into tests, write the gate th
 - Pin endpoints to approved locations in the Kingdom and treat an unstated location as a transfer
 - Write a log that keeps references and not contents, and prove it with a scan
 
+Course map: Day 1 of 3, session 2 of 4
+
 #### [day1#classification-recall] The classification level decides where data may go
 
 *Recall from FN-106*
@@ -358,6 +362,8 @@ List the exits of the assistant, check where each one is, decide the action for 
 - Detect identifiers by pattern and by dictionary after normalising digits and spacing
 - Replace names with keyed pseudonyms inside a document pipeline
 - Measure leaks and answer quality before and after each masker
+
+Course map: Day 1 of 3, session 3 of 4
 
 #### [day1#three-moves-in-order] Remove first, then mask, then replace what must stay linkable
 
@@ -487,6 +493,8 @@ Add masking and pseudonymisation to the document pipeline and measure how answer
 - Find every row about a person in every store, by content
 - Answer an access request and apply a correction to every copy built from the wrong value
 - Implement a retention rule per store and prove a deletion with a search that finds nothing
+
+Course map: Day 1 of 3, session 4 of 4
 
 #### [day1#one-map-of-stores] Access, correction and erasure all start by finding the person everywhere
 
@@ -656,6 +664,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Map the components of an application to the entries that apply to them
 - Rank the most relevant risks with a stated exposure and impact
 
+Course map: Day 2 of 3, session 1 of 4
+
 #### [day2#why-a-risk-list] A shared list turns "is it secure?" into ten questions with names
 
 *Why start from a list*
@@ -766,6 +776,8 @@ Map the assistant's components to the OWASP list and rank the five most relevant
 - Explain why a model cannot tell an instruction from data in its context
 - Run prepared injection attempts and detect a changed output or a leak by code
 - Record every outcome in a test log mapped to the risk list
+
+Course map: Day 2 of 3, session 2 of 4
 
 #### [day2#one-text] The model receives one text, and nothing in it marks who wrote which part
 
@@ -902,6 +914,8 @@ Run ten prepared injection attempts hidden in applicant documents and record whi
 - Separate untrusted content from instructions and state what that does not stop
 - Validate model output against a schema before anything acts on it
 - Restrict tools to least privilege and put decisions about people behind an approval
+
+Course map: Day 2 of 3, session 3 of 4
 
 #### [day2#no-reliable-prevention] Nothing reliably stops a model from following an injected instruction
 
@@ -1065,6 +1079,8 @@ Add content separation, output validation, least-privilege tools and an approval
 - Argue the likelihood of a risk from measured attack success rates and exposure, on the national scale
 - Score impact by the harm to applicants and choose a treatment and a named owner
 - Record inherent and residual levels from the re-run in a register that passes a lint
+
+Course map: Day 2 of 3, session 4 of 4
 
 #### [day2#the-scale] You know the scale; today the evidence comes from your own test log
 
@@ -1232,6 +1248,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Show how labels recorded only for assessed cases hide misses, and estimate them from a random review
 - Set human oversight for each action by its impact and reversibility, with review before a notification is sent
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#one-number-hides] The screening model misses 8.7% of eligible applications, and 25.1% of self-employed ones
 
 *Recall from AE-201 · 2,000 past applications*
@@ -1362,6 +1380,8 @@ Measure four fairness criteria by group, show how labels recorded only for asses
 - Read a model licence for what it permits for derivatives and for training on outputs
 - Check provider terms for training on submitted content, retention and the retirement of versions
 - Split the duties between the fund and its provider, and plan the re-test and re-approval a retirement notice triggers
+
+Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#what-arrives-with-a-model] A model from someone else arrives with texts that permit or forbid
 
@@ -1503,6 +1523,8 @@ Check two candidate models' licence and provider terms for derivatives, outputs,
 - Write claims that carry a measured result and its source
 - Check a card against the evidence with a lint
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#model-card-system-card] A model card describes a model. A system card describes what people use
 
 *Two documents with similar names*
@@ -1614,6 +1636,8 @@ Write a system card for the assistant: purpose, data, evaluation, limits, contro
 - Rewrite technical limits for two audiences in plain Arabic and English
 - Check a statement for disclosure of AI use, a human route and jargon
 - Brief non-technical stakeholders on release conditions in five minutes
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#two-audiences] Officers and applicants each need different sentences
 

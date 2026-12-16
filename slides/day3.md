@@ -53,6 +53,8 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 - Show how labels recorded only for assessed cases hide misses, and estimate them from a random review
 - Set human oversight for each action by its impact and reversibility, with review before a notification is sent
 
+Course map: Day 3 of 3, session 1 of 4
+
 #### [day3#one-number-hides] The screening model misses 8.7% of eligible applications, and 25.1% of self-employed ones
 
 *Recall from AE-201 · 2,000 past applications*
@@ -183,6 +185,8 @@ Measure four fairness criteria by group, show how labels recorded only for asses
 - Read a model licence for what it permits for derivatives and for training on outputs
 - Check provider terms for training on submitted content, retention and the retirement of versions
 - Split the duties between the fund and its provider, and plan the re-test and re-approval a retirement notice triggers
+
+Course map: Day 3 of 3, session 2 of 4
 
 #### [day3#what-arrives-with-a-model] A model from someone else arrives with texts that permit or forbid
 
@@ -324,6 +328,8 @@ Check two candidate models' licence and provider terms for derivatives, outputs,
 - Write claims that carry a measured result and its source
 - Check a card against the evidence with a lint
 
+Course map: Day 3 of 3, session 3 of 4
+
 #### [day3#model-card-system-card] A model card describes a model. A system card describes what people use
 
 *Two documents with similar names*
@@ -435,6 +441,8 @@ Write a system card for the assistant: purpose, data, evaluation, limits, contro
 - Rewrite technical limits for two audiences in plain Arabic and English
 - Check a statement for disclosure of AI use, a human route and jargon
 - Brief non-technical stakeholders on release conditions in five minutes
+
+Course map: Day 3 of 3, session 4 of 4
 
 #### [day3#two-audiences] Officers and applicants each need different sentences
 

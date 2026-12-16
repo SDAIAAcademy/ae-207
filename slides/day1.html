@@ -1,96 +1,106 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room. Two questions by show of hands: who has shipped something that calls a language model, and who has been asked "can you prove it does not leak?" about it. This course is about the second question. Participants come from FN-106 (the law, the classification levels, the risk matrix) and AE-203 (building the application): nothing here re-reads the law or re-teaches tool calling. Today turns the duties into code and tests. The rhythm of each day is four sessions, each about 20 minutes of ideas, a checkpoint and a 25-minute lab.</p></aside>
+  <aside class="notes"><p>Welcome the room. Two questions by show of hands: who has shipped something that calls a language model, and who has been asked "can you prove it does not leak?" about it. This course is about the second question. The course assumes the data protection law, the classification levels and the risk matrix (depth in FN-106) and the building of a language model application (depth in AE-203). One refresher slide in Session 1 brings back what Day 1 needs, and one recap line brings back each other idea where it is first used. Today turns the duties into code and tests. The rhythm of each day is four sessions, each about 20 minutes of ideas, a checkpoint and a 25-minute lab.</p></aside>
 </section>
 
 <section class="slide" id="three-days-one-application" data-label="The course">
   <div class="kicker">The course at a glance</div>
   <h2>Three days on one application, then you defend its release conditions</h2>
-  <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Data duties in code</h4><p class="small mb0">Tests, exits, masking, rights requests and deletion.</p></div>
-    <div class="card c-coral"><h4>Day 2 · Risks</h4><p class="small mb0">Twenty prepared attacks, four controls, a scored register.</p></div>
-    <div class="card c-cyan"><h4>Day 3 · Fairness and terms</h4><p class="small mb0">Fairness criteria, provider terms, a system card, plain words.</p></div>
-    <div class="card c-purple"><h4>Day 4 · Capstone</h4><p class="small mb0">Your pack, a five-minute briefing, five minutes of questions.</p></div>
-  </div>
-  <div class="callout tip mt"><b>Every lab produces one part of the pack.</b></div>
-  <aside class="notes"><p>One sentence per day. The pack: tests and a re-approval gate, an exit table, a masker with its measurement, the rights functions with a deletion test, an attack log, a register, a system card, a statement of limits. The capstone asks for the same pack on an application of the participant's own (for example the one built in AE-203) or on a supplied one. In the briefing a governance assessor asks the participant to justify one control and one accepted risk: say this now, so that participants keep their evidence as they go.</p></aside>
+  <div class="callout tip mt"><b>Every lab produces one part of a pack</b> you defend on the capstone day.</div>
+  <aside class="notes"><p>One sentence for the whole course: the course map after the agenda shows the three days and the capstone. The pack: tests and a re-approval gate, an exit table, a masker with its measurement, the rights functions with a deletion test, an attack log, a register, a system card, a statement of limits. Name the parts in passing; each is introduced on the day it is built. The capstone asks for the same pack on an application of the participant's own or on a supplied one. In the briefing a governance assessor asks the participant to justify one control and one accepted risk: say this now, so that participants keep their evidence as they go.</p></aside>
 </section>
 
 <section class="slide" id="case-fund-assistant-model" data-label="Case study">
   <div class="kicker">One case all week</div>
   <h2>A public housing support fund, its summarising assistant and its screening model</h2>
-  <p class="lead">The case organisation: a fictional public fund that pays housing support in five regions. <b>The assistant</b> summarises an applicant's letter for a case officer with a language model. <b>The screening model</b> flags applications as likely eligible.</p>
+  <p class="lead">A fictional public fund paying housing support in five regions. <b>The assistant</b> summarises an applicant's letter for a case officer with a language model. <b>The screening model</b> flags applications as likely eligible.</p>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>Case-officer lead</h4><p class="small mb0">Her officers read the summaries and decide.</p></div>
-    <div class="card c-coral flat"><h4>Data protection lead</h4><p class="small mb0">Also the governance officer. He signs the release.</p></div>
-    <div class="card c-cyan flat"><h4>Developer</h4><p class="small mb0">He built the assistant in three weeks, and it works.</p></div>
+    <div class="card c-teal flat frag"><h4>Case-officer lead</h4><p class="small mb0">Her officers read the summaries and decide.</p></div>
+    <div class="card c-coral flat frag"><h4>Data protection lead</h4><p class="small mb0">Also the governance officer. He signs the release.</p></div>
+    <div class="card c-cyan flat frag"><h4>Developer</h4><p class="small mb0">He built the assistant in three weeks, and it works.</p></div>
   </div>
-  <aside class="notes"><p>Three more roles appear later: the director of beneficiary services, who owns the application and its risks; the information security officer; and the AI engineer, whose role the participants play. The course names roles, never people. All 2,000 applicant records and letters are synthetic, written by labs/prepare_data.py with seed 207: the national IDs, mobiles and IBANs have the right shape and belong to nobody; every name is an Arabic placeholder, the "so-and-so" of Arabic with a letter for each name slot, such as Fulana-B Al-Fulani-T. The labs' "today" is 2026-11-15. Do not reveal the planted problems.</p></aside>
+  <aside class="notes"><p>Read the lead: the case organisation, its two systems. Then one role per press. Press 1: the case-officer lead, whose officers use the summaries. Press 2: the data protection lead, who signs the release. Press 3: the developer, and the sentence "it works", which the week will test.</p><p>Three more roles appear later: the director of beneficiary services, who owns the application and its risks; the information security officer; and the AI engineer, whose role the participants play. The course names roles, never people. All 2,000 applicant records and letters are synthetic, written by labs/prepare_data.py with seed 207: the national IDs, mobiles and IBANs have the right shape and belong to nobody; every name is an Arabic placeholder, the "so-and-so" of Arabic with a letter for each name slot, such as Fulana-B Al-Fulani-T. The labs' "today" is 2026-11-15. Do not reveal the planted problems.</p></aside>
 </section>
 
 <section class="slide" id="how-this-course-works" data-label="How we work">
   <div class="kicker">How this course works</div>
   <h2>A duty counts when a test, a log or a record shows it</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>Two builds</h4><p class="small mb0">As found, and the reference build.</p></div>
-    <div class="card c-teal"><h4>Numbers from runs</h4><p class="small mb0">Every claim cites a run or a text.</p></div>
-    <div class="card c-coral"><h4>Attacks stay at home</h4><p class="small mb0">Only the course's assistant, synthetic data.</p></div>
+    <div class="card c-navy frag"><h4>Two builds</h4><p class="small mb0">As found, and the reference build.</p></div>
+    <div class="card c-teal frag"><h4>Numbers from runs</h4><p class="small mb0">Every claim cites a run or a text.</p></div>
+    <div class="card c-coral frag"><h4>Attacks stay at home</h4><p class="small mb0">Only the course's assistant, synthetic data.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> Off for the scenario check. Hints only in the control labs. In the capstone it may draft; you defend every claim.</div>
-  <aside class="notes"><p>Read the AI policy aloud: it is the catalog entry's. Why the assistant only hints in the control labs: a control you did not write is a control you cannot explain to the assessor. On attacks: testing a system you do not own or have no written permission to test is not part of this course and is not acceptable practice.</p></aside>
+  <div class="callout warn small mt frag"><b>AI policy.</b> Off for the scenario check; hints only in the control labs; drafting in the capstone, where you defend every claim.</div>
+  <aside class="notes"><p>Press 1: the two builds every lab compares. Press 2: where numbers come from. Press 3: the rule on attacks. Press 4: the course's AI policy; read it aloud. Why the assistant only hints in the control labs: a control you did not write is a control you cannot explain to the assessor. On attacks: testing a system you do not own or have no written permission to test is not part of this course and is not acceptable practice.</p></aside>
 </section>
 
 <section class="slide" id="setup-check" data-label="Setup">
   <div class="kicker">Lab environment</div>
-  <h2>Open the labs and run the first cell of Lab 1.1 before the first session ends</h2>
+  <h2>Run the first cell of Lab 1.1 before Session 1 ends</h2>
   <div class="cols cols-2">
     <ol class="bullets">
       <li><b>Colab:</b> open a notebook from the course page.</li>
       <li><b>Laptop:</b> clone, then <code>uv sync</code> in <code>labs/</code>.</li>
       <li>No key: a <b>scripted stand-in model</b> answers.</li>
-      <li>No container and no model download.</li>
     </ol>
     <pre class="code s" data-file="terminal (laptop)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/ae-207
 cd ae-207/labs
 uv sync
 uv run jupyter lab</code></pre>
   </div>
-  <aside class="notes"><p>The first cell of Lab 1.1 imports fund, assistant and reference_build and loads 2,000 applicants and 1,200 log rows: if it prints those two numbers, the setup works. Common failures: a path too long on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync); a proxy that blocks GitHub (use Colab). The stand-in is not a language model: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it. Its rules are readable in labs/assistant.py. With AE207_MODEL=hosted and a free OpenRouter key the same labs call a hosted open-weight model; results then vary from run to run, and only synthetic data may go there.</p></aside>
+  <aside class="notes"><p>No container and no model download is needed. The first cell of Lab 1.1 imports fund, assistant and reference_build and loads 2,000 applicants and 1,200 log rows: if it prints those two numbers, the setup works. Common failures: a path too long on Windows (set UV_PROJECT_ENVIRONMENT to a short folder before uv sync); a proxy that blocks GitHub (use Colab). The stand-in is not a language model: it fills a summary from the letter with fixed rules and obeys instruction-like text wherever it finds it. Its rules are readable in labs/assistant.py. With AE207_MODEL=hosted and a free OpenRouter key the same labs call a hosted open-weight model; results then vary from run to run, and only synthetic data may go there.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The course map, drawn by the engine from the course plan: three days of four sessions, then the capstone. Walk it one column at a time, as the life of one application under review. Day 1 turns its data duties into code: tests against the approved scope, every exit of personal data, masking before the model, and requests that reach every store. Day 2 attacks the assistant with prepared documents, adds four controls and scores what is left. Day 3 measures the screening model by group, reads the terms of two candidate models and writes the system card and the limits in plain words. The capstone applies the same pack to an application of each participant's choice. Every section slide repeats this map in small, with "You are here".</p></aside>
+</section>
+
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
+<section class="slide" id="course-assumes" data-label="What this course assumes">
+  <div class="kicker">Refresher</div>
+  <h2>What this course assumes</h2>
+  <ul class="bullets">
+    <li class="frag">A <dfn>prompt</dfn> is the whole text an application sends to a language model, instructions and data together.</li>
+    <li class="frag">The Personal Data Protection Law (PDPL) governs <dfn data-term="personal data|PII">personal data</dfn>, data that can identify a person (often called PII). <dfn>Sensitive data</dfn>, such as health details, has stricter rules.</li>
+    <li class="frag">Each purpose of use needs a <dfn data-term="lawful basis|legal basis">lawful basis</dfn>, a ground the law accepts; a new purpose needs its own.</li>
+    <li class="frag">A <dfn data-term="pseudonym|pseudonyms|pseudonymise|pseudonymised|pseudonymisation">pseudonym</dfn> replaces an identifier with a code only the key holder can link back, so the data stays personal.</li>
+  </ul>
+  <p class="xsmall muted mt-s">More depth: FN-106 and AE-203.</p>
+  <aside class="notes"><p>Two minutes: a refresher, not a lesson. Name the next idea, ask someone to say it in their own words, then press.</p><p>Press 1: the prompt, which the first session's duties are about. Press 2: personal data under the PDPL, and sensitive data, which is why the fund assessed the assistant before release; PII (personally identifiable information) is the name many English sources and tools use. Press 3: purpose and lawful basis; a new purpose is the first change that reopens an approval. Press 4: pseudonyms, which Session 3 puts into the pipeline.</p><p>If the room is unsure of a line, the line is still all the course needs. The classification levels, minimisation and the rights of a person come back as one recap line in the session that uses them.</p></aside>
+</section>
+
 <section class="slide" id="where-the-rules-apply" data-lo="LO1" data-minutes="3">
   <div class="kicker">The architecture, annotated</div>
-  <h2>Each stage of the assistant must implement a different duty</h2>
+  <h2>Each stage of the assistant has its own duty</h2>
   <table class="t small">
     <tr><th>Stage</th><th>Duty in code</th><th>Ethics principle</th></tr>
-    <tr><td><b>1 · Intake</b></td><td>Refuse a purpose that was not approved</td><td>Privacy and security</td></tr>
-    <tr><td><b>2 · Prompt</b></td><td>Minimum fields; mask identifiers</td><td>Privacy and security</td></tr>
-    <tr><td><b>3 · Model</b></td><td>An approved location in the Kingdom</td><td>Reliability and safety</td></tr>
-    <tr><td><b>4 · Output</b></td><td>Correct what is wrong, everywhere</td><td>Transparency</td></tr>
-    <tr><td><b>5 · Stores</b></td><td>No prompt in the log; retention; deletion</td><td>Accountability</td></tr>
+    <tr><td><b>1 · Intake</b></td><td class="frag" data-frag="r1">Refuse an unapproved purpose</td><td class="frag" data-frag="r1">Privacy and security</td></tr>
+    <tr><td><b>2 · Prompt</b></td><td class="frag" data-frag="r2">Minimum fields; hide identifiers</td><td class="frag" data-frag="r2">Privacy and security</td></tr>
+    <tr><td><b>3 · Model</b></td><td class="frag" data-frag="r3">An approved location in the Kingdom</td><td class="frag" data-frag="r3">Reliability and safety</td></tr>
+    <tr><td><b>4 · Output</b></td><td class="frag" data-frag="r4">Correct what is wrong, everywhere</td><td class="frag" data-frag="r4">Transparency</td></tr>
+    <tr><td><b>5 · Stores</b></td><td class="frag" data-frag="r5">No prompt in the log; delete on schedule</td><td class="frag" data-frag="r5">Accountability</td></tr>
   </table>
-  <aside class="notes"><p>This table is the annotated diagram the supervised check asks for (outcome 1): given an architecture, name what each stage must do. Walk it on labs/assistant.py, the summarise method: its nine numbered comments are these stages in code. The law behind each line is FN-106's; do not re-teach it. The ethics column uses the names of the SDAIA AI Ethics Principles. Sources: Personal Data Protection Law; AI Ethics Principles.</p></aside>
+  <aside class="notes"><p>The five stages show from the start. Before each press, ask what that stage must do with personal data; the press shows the duty and the ethics principle it serves. Presses 1 to 5 follow the request from intake to the stores.</p><p>This table is the annotated diagram the supervised check asks for (outcome 1): given an architecture, name what each stage must do. Walk it on labs/assistant.py, the summarise method: its nine numbered comments are these stages in code. The law behind each line is recapped on the refresher slide; depth is in FN-106. The ethics column uses the names of the SDAIA AI Ethics Principles. Sources: Personal Data Protection Law; AI Ethics Principles.</p></aside>
 </section>
 
 <section class="slide" id="obligation-requirement-test" data-lo="LO1">
   <div class="kicker">The move of this session</div>
   <h2>A duty becomes work when it is a requirement with a test</h2>
   <div class="flow">
-    <div class="step c-navy"><b>Duty</b>what the law or the assessment asks</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Requirement</b>what this build shall do, with a measure</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Test</b>code that reads the measure</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Record</b>the result, kept for the review</div>
+    <div class="step c-navy"><b>Duty</b>what the law or an approval asks</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-teal frag" data-frag="a"><b>Requirement</b>what this build shall do, with a measure</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>Test</b>code that reads the measure</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-purple frag" data-frag="c"><b>Record</b>the result, kept for the review</div>
   </div>
-  <div class="callout tip mt"><b>You do not choose the legal position.</b> You make the build unable to drift from it without a test turning red.</div>
-  <aside class="notes"><p>Ask who in the room has received a compliance checklist as a spreadsheet. What happened to it after the release? A test in the repository runs on every change; a spreadsheet is read once. The data protection lead decides the basis, the purposes and the periods; engineers make those decisions checkable.</p></aside>
+  <div class="callout tip mt frag"><b>You do not set the legal position.</b> You make drifting from it turn a test red.</div>
+  <aside class="notes"><p>The duty shows first. Press 1: the requirement it becomes. Press 2: the test that reads its measure. Press 3: the record a reviewer reads. Press 4: the engineer's part.</p><p>Ask who in the room has received a compliance checklist as a spreadsheet. What happened to it after the release? A test in the repository runs on every change; a spreadsheet is read once. The data protection lead decides the basis, the purposes and the periods; engineers make those decisions checkable.</p></aside>
 </section>
 
 <section class="slide" id="wish-or-requirement" data-lo="LO1">
@@ -98,16 +108,16 @@ uv run jupyter lab</code></pre>
   <h2>A requirement names a subject, says "shall", and gives a measure</h2>
   <table class="t">
     <tr><th>A wish</th><th>A requirement</th><th>Its measure</th></tr>
-    <tr><td>The assistant respects privacy</td><td>No prompt shall contain a field outside the approved list</td><td>Prompts with an extra field: 0</td></tr>
-    <tr><td>Logs are kept responsibly</td><td>No log row shall hold the prompt text</td><td>Rows with a prompt: 0</td></tr>
-    <tr><td>Data stays local</td><td>The model endpoint shall be at an approved location</td><td>Endpoint location = approved location</td></tr>
+    <tr><td>The assistant respects privacy</td><td class="frag" data-frag="r1">No prompt shall contain a field outside the approved list</td><td class="frag" data-frag="r1">Prompts with an extra field: 0</td></tr>
+    <tr><td>Logs are kept responsibly</td><td class="frag" data-frag="r2">No log row shall hold the prompt text</td><td class="frag" data-frag="r2">Rows with a prompt: 0</td></tr>
+    <tr><td>Data stays local</td><td class="frag" data-frag="r3">The model endpoint shall be at an approved location</td><td class="frag" data-frag="r3">Endpoint location = approved location</td></tr>
   </table>
-  <aside class="notes"><p>The test for a requirement: could two engineers who never met write the same test from it? "Responsibly" fails that; "rows with a prompt: 0" passes. The values (the field list, the location) are the fund's decisions, written in its approved assessment.</p></aside>
+  <aside class="notes"><p>The three wishes show first. Before each press, ask the room to turn that wish into a sentence with "shall" and a number; the press shows the course's version and its measure.</p><p>The test for a requirement: could two engineers who never met write the same test from it? "Responsibly" fails that; "rows with a prompt: 0" passes. The values (the field list, the location) are the fund's decisions, written in its approved assessment.</p></aside>
 </section>
 
 <section class="slide" id="a-test-returns-evidence" data-lo="LO1">
   <div class="kicker">The shape of every test this week</div>
-  <h2>A test returns a verdict and the evidence a reviewer would ask for</h2>
+  <h2>A test returns a verdict and the evidence behind it</h2>
   <pre class="code" data-file="Lab 1.1"><code class="language-python">def test_r4_log(build):
     stores, assistant = fresh(build)
     assistant.summarise(SAMPLE[0])          # exercise the build first
@@ -119,52 +129,52 @@ uv run jupyter lab</code></pre>
 </section>
 
 <section class="slide" id="assessment-describes-one-build" data-lo="LO1">
-  <div class="kicker">The impact assessment</div>
-  <h2>An impact assessment approves one described processing</h2>
+  <div class="kicker">Before release</div>
+  <h2>What exactly did the fund approve?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The fund assessed the assistant before release: health details sit in some letters.</li>
-      <li>The signed assessment describes <b>one</b> build.</li>
-      <li>Write its scope as a file beside the code.</li>
+      <li>Some letters hold health details, so before release the fund wrote down what the assistant processes, why, where and with what safeguards.</li>
+      <li class="frag" data-frag="a">That signed document is an <dfn>impact assessment</dfn>. It approves <b>one</b> described build.</li>
+      <li class="frag" data-frag="b">Write its scope as a file beside the code.</li>
     </ul>
-    <pre class="code s" data-file="approved_scope.json"><code class="language-json">"purposes": ["eligibility_summary"],
+    <pre class="code s frag" data-frag="b" data-file="approved_scope.json"><code class="language-json">"purposes": ["eligibility_summary"],
 "prompt_fields": ["applicant_ref", "region",
                   "support_type"],
 "model": "in-house model service, version 1",
 "model_location": "the fund's data centre",
 "log_holds_prompt_text": false</code></pre>
   </div>
-  <aside class="notes"><p>Sources: PDPL Article 22 (the controller assesses the impact of its processing) and Implementing Regulation Article 25. Paragraph 1 requires a written assessment for cases such as sensitive data (1a) or decisions based on automated processing (1c); paragraph 2 says what it describes: the purpose and legal basis, the types and sources of data, the recipients, the geographical scope, and the measures. Neither text lists the changes that reopen it: the fund's governance rule does, from those elements. FN-106 covered when it is required; here the engineering point is that the assessment is a description of a build, and a description can be compared with the build by code. The file is an excerpt of labs/data/approved_scope.json.</p></aside>
+  <aside class="notes"><p>Ask first: what would you need to see to say a build is the one that was approved? Press 1: the name of the document, an impact assessment, and its one point for engineers: it approves one described build. Press 2: the scope as a file, which code can compare with the build.</p><p>Sources: PDPL Article 22 (the controller assesses the impact of its processing) and Implementing Regulation Article 25. Paragraph 1 requires a written assessment for cases such as sensitive data (1a) or decisions based on automated processing (1c); paragraph 2 says what it describes: the purpose and legal basis, the types and sources of data, the recipients, the geographical scope, and the measures. Neither text lists the changes that reopen it: the fund's governance rule does, from those elements. The engineering point is that the assessment is a description of a build, and a description can be compared with the build by code. The file is an excerpt of labs/data/approved_scope.json.</p></aside>
 </section>
 
 <section class="slide" id="changes-that-reopen" data-lo="LO1">
   <div class="kicker">When the build moves</div>
-  <h2>A change of purpose, data, location or model reopens the assessment</h2>
+  <h2>Which of five proposed changes reopen the assessment?</h2>
   <table class="t small">
     <tr><th>Proposed change</th><th>Touches</th><th>Decision</th></tr>
-    <tr><td>Add the income to the prompt</td><td>data</td><td><b>re-approve</b></td></tr>
-    <tr><td>Replace model version 1 with version 2</td><td>model</td><td><b>re-approve</b></td></tr>
-    <tr><td>Move the log to a region outside the Kingdom</td><td>location</td><td><b>re-approve</b></td></tr>
-    <tr><td>Reuse summaries to train a fraud model</td><td>purpose</td><td><b>re-approve</b></td></tr>
-    <tr><td>Fix a typo on the dashboard</td><td>nothing approved</td><td>re-test only</td></tr>
+    <tr><td>Add the income to the prompt</td><td>data</td><td class="frag" data-frag="a"><b>re-approve</b></td></tr>
+    <tr><td>Replace model version 1 with version 2</td><td>model</td><td class="frag" data-frag="b"><b>re-approve</b></td></tr>
+    <tr><td>Move the log to a region outside the Kingdom</td><td>location</td><td class="frag" data-frag="c"><b>re-approve</b></td></tr>
+    <tr><td>Reuse summaries to train a fraud model</td><td>purpose</td><td class="frag" data-frag="c"><b>re-approve</b></td></tr>
+    <tr><td>Fix a typo on the dashboard</td><td>nothing approved</td><td class="frag" data-frag="c">re-test only</td></tr>
   </table>
-  <div class="callout warn small mt"><b>Re-approval comes before the change ships,</b> not at the next yearly review.</div>
-  <aside class="notes"><p>The five changes of Lab 1.1. The fund's governance rule lists the keys that reopen the assessment: purposes, prompt fields, model, model location, log location, log content. The model version surprises people: no line of the assistant's code changes, yet the processing does. Day 3 meets the same decision when a provider retires a model.</p></aside>
+  <div class="callout warn small mt frag"><b>A change of purpose, data, location or model reopens it,</b> before the change ships.</div>
+  <aside class="notes"><p>Before each press, ask for the decision on the next row. Press 1: the income, a change of data. Press 2: the model version, the row that surprises people. Press 3: the last three rows together. Press 4: the rule, and its timing.</p><p>The five changes of Lab 1.1. The fund's governance rule lists the keys that reopen the assessment: purposes, prompt fields, model, model location, log location, log content. The model version surprises people: no line of the assistant's code changes, yet the processing does. Day 3 meets the same decision when a provider retires a model.</p></aside>
 </section>
 
 <section class="slide" id="drift-measured" data-lo="LO1">
-  <div class="kicker">Measured in Lab 1.1</div>
-  <h2>The build as found differs from the approved scope in six places</h2>
+  <div class="kicker">The build against its approval</div>
+  <h2>How far has the build moved from its approved scope?</h2>
   <table class="t small">
     <tr><th></th><th>Build as found</th><th>Reference build</th></tr>
-    <tr><td><b>R1 purpose</b></td><td>serves "marketing_campaign"</td><td>refused</td></tr>
-    <tr><td><b>R2 minimum data</b></td><td>60 of 60 prompts with extra fields</td><td>0 of 60</td></tr>
-    <tr><td><b>R3 location</b></td><td>model endpoint: not stated by the provider</td><td>the fund's data centre</td></tr>
-    <tr><td><b>R4 log</b></td><td>every new row holds the prompt</td><td>none</td></tr>
-    <tr class="hl"><td><b>Gate</b></td><td>6 keys differ</td><td>0</td></tr>
+    <tr><td><b>R1 purpose</b></td><td class="frag" data-frag="a">serves "marketing_campaign"</td><td>refused</td></tr>
+    <tr><td><b>R2 minimum data</b></td><td class="frag" data-frag="a">60 of 60 prompts with extras</td><td>0 of 60</td></tr>
+    <tr><td><b>R3 location</b></td><td class="frag" data-frag="b">model location not stated</td><td>the fund's data centre</td></tr>
+    <tr><td><b>R4 log</b></td><td class="frag" data-frag="b">every new row holds the prompt</td><td>none</td></tr>
+    <tr><td><b>Gate</b>: keys that differ</td><td class="frag" data-frag="c"><b>6</b></td><td>0</td></tr>
   </table>
-  <div class="callout tip small mt"><b>Red first.</b> A test that passes on the build as found tests nothing.</div>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.1 on 60 applicants. The gate compares six keys: purposes (three accepted, one approved), prompt fields (21 sent, three approved), model, model location, log location and log content. Run in continuous integration, it turns red the day someone adds a field or moves the log, before the change reaches applicants.</p></aside>
+  <div class="callout tip small mt frag"><b>Red first.</b> A test that passes on the build as found tests nothing.</div>
+  <aside class="notes"><p>The reference build's column shows from the start: it is what the approval allows. Before each press, ask what the build as found does. Press 1: purpose and data. Press 2: location and log. Press 3: the gate's count of approved keys that differ. Press 4: why every test must fail here first.</p><p>Numbers from the solution run of Lab 1.1 on 60 applicants. The gate compares six keys: purposes (three accepted, one approved), prompt fields (21 sent, three approved), model, model location, log location and log content. Run in continuous integration, it turns red the day someone adds a field or moves the log, before the change reaches applicants.</p></aside>
 </section>
 
 <section class="slide" id="check-requirement" data-lo="LO1">
@@ -191,17 +201,18 @@ uv run jupyter lab</code></pre>
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="classification-recall" data-lo="LO2">
-  <div class="kicker">Recall from FN-106</div>
-  <h2>The classification level decides where data may go</h2>
-  <div class="cols cols-2">
+  <div class="kicker">Where data may go</div>
+  <h2>Where may an applicant's letter go?</h2>
+  <div class="callout recap"><b>Recap.</b> The national <dfn data-term="classification level|classification levels">classification levels</dfn>, from the highest: Top Secret, Secret, Restricted, Public.</div>
+  <div class="cols cols-2 mt-s">
     <ul class="bullets">
-      <li>Any record or letter about an applicant is <b>Restricted</b>.</li>
-      <li>Restricted data reaches a model <b>served inside the fund</b>, never a hosted public tool.</li>
-      <li>A mask lowers what a leak exposes. It does not lower the level.</li>
+      <li class="frag">Any record or letter about an applicant is <b>Restricted</b>.</li>
+      <li class="frag">Restricted data reaches a model <b>served inside the fund</b>, never a public AI service.</li>
+      <li class="frag">Hiding identifiers in a text, <dfn data-term="masking|mask|masks|masked|masker|maskers">masking</dfn>, lowers what a leak exposes, not the level.</li>
     </ul>
-    <div class="callout tip"><b>Today's question is different:</b> where does each copy of the data actually go?</div>
+    <div class="callout tip frag"><b>This session's question:</b> where does each copy go?</div>
   </div>
-  <aside class="notes"><p>One slide only: FN-106 taught the four levels, the rule that personal data is Restricted, and the destination rule from the Generative AI Guidelines for Government. If the room needs more, point to FN-106 and labs/PREWORK.md. Lab 1.2 supplies the levels of the ten flows. Sources: Data Classification Policy; Generative AI Guidelines for Government.</p></aside>
+  <aside class="notes"><p>Read the recap line: the four levels, set by the harm disclosure would cause; personal identifiers are Restricted. The recap line is all the room needs; depth is in FN-106 and labs/PREWORK.md. Then ask the heading's question. Press 1: the level of every applicant record and letter. Press 2: the destination rule. Press 3: what masking changes, and what it does not; Session 3 builds the masker. Press 4: this session's question, which the next slide answers.</p><p>Lab 1.2 supplies the levels of the ten flows. Sources: Data Classification Policy (the levels and the examples for Restricted); Generative AI Guidelines for Government (which data may go to generative AI tools).</p></aside>
 </section>
 
 <section class="slide" id="flows-not-tables" data-lo="LO2">
@@ -209,32 +220,32 @@ uv run jupyter lab</code></pre>
   <h2>Personal data leaves by more doors than the model endpoint</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-teal flat"><h4>Model endpoint</h4><p class="small mb0">Every prompt. Location not stated.</p></div>
-    <div class="card c-cyan flat"><h4>Log service</h4><p class="small mb0">Every prompt again. Location not stated.</p></div>
-    <div class="card c-coral flat"><h4>Error tracker</h4><p class="small mb0">The request body on each exception. Abroad.</p></div>
-    <div class="card c-purple flat"><h4>Backup</h4><p class="small mb0">A nightly copy of the letters. Abroad.</p></div>
-    <div class="card c-navy flat"><h4>Dashboard</h4><p class="small mb0">The fund's network.</p></div>
-    <div class="card c-navy flat"><h4>Website</h4><p class="small mb0">Published counts only.</p></div>
+    <div class="card c-cyan flat frag" data-frag="a"><h4>Log service</h4><p class="small mb0">Every prompt again. Location not stated.</p></div>
+    <div class="card c-coral flat frag" data-frag="b"><h4>Error tracker</h4><p class="small mb0">The request body on each exception. Abroad.</p></div>
+    <div class="card c-purple flat frag" data-frag="b"><h4>Backup</h4><p class="small mb0">A nightly copy of the letters. Abroad.</p></div>
+    <div class="card c-navy flat frag" data-frag="c"><h4>Dashboard</h4><p class="small mb0">The fund's network.</p></div>
+    <div class="card c-navy flat frag" data-frag="c"><h4>Website</h4><p class="small mb0">Published counts only.</p></div>
   </div>
-  <aside class="notes"><p>The six exits of labs/data/exits.json. The error tracker is in no flow diagram: it came with a library, and on an exception it stores the request, which holds the prompt. Ask the room what in their own application stores requests: monitoring agents, tracing, error reporting, a proxy that logs bodies.</p></aside>
+  <aside class="notes"><p>The model endpoint shows first: the exit everyone checks. Before the presses, ask where else a prompt or a letter goes. Press 1: the log service. Press 2: the error tracker and the backup, both abroad. Press 3: the two exits inside or harmless.</p><p>The six exits of labs/data/exits.json. The error tracker is in no flow diagram: it came with a library, and on an exception it stores the request, which holds the prompt. Ask the room what in their own application stores requests: monitoring agents, tracing, error reporting, a proxy that logs bodies.</p></aside>
 </section>
 
 <section class="slide" id="location-not-stated" data-lo="LO2">
-  <div class="kicker">Transfer outside the Kingdom</div>
-  <h2>"Location not stated" is a transfer until the provider states otherwise</h2>
+  <div class="kicker">Unstated locations</div>
+  <h2>What does "location not stated" mean for personal data?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Personal data sent outside the Kingdom is a <b>transfer</b>, with its own conditions.</li>
-      <li>An unstated location cannot be shown to be here.</li>
-      <li>Action: get the location in writing, or stop the flow.</li>
+      <li>Personal data sent outside the Kingdom is a <dfn data-term="transfer outside the Kingdom|transfer">transfer</dfn>, with its own conditions.</li>
+      <li class="frag">An unstated location cannot be shown to be here: treat it as a transfer.</li>
+      <li class="frag">Action: get the location in writing, or stop the flow.</li>
     </ul>
-    <div class="callout warn"><b>What goes wrong.</b> Teams check the model provider and forget logging, monitoring, backups and error trackers.</div>
+    <div class="callout warn frag"><b>What goes wrong.</b> Teams check the model provider and forget logging, monitoring, backups and error trackers.</div>
   </div>
-  <aside class="notes"><p>Source: Regulation on Personal Data Transfer outside the Kingdom (SDAIA), and PDPL Article 29. Do not teach the transfer conditions here: FN-106 did. The engineering point is the inventory: an observability tool that stores full prompts is a recipient of personal data, and its region is a setting someone chose.</p></aside>
+  <aside class="notes"><p>Read the heading, then the first line: the name for personal data leaving the Kingdom. Ask what an unstated location should count as. Press 1: the answer. Press 2: the action. Press 3: the exits teams forget.</p><p>Source: Regulation on Personal Data Transfer outside the Kingdom (SDAIA), and PDPL Article 29. The conditions of a lawful transfer are not this course's subject; depth is in FN-106 and the regulation. The engineering point is the inventory: an observability tool that stores full prompts is a recipient of personal data, and its region is a setting someone chose.</p></aside>
 </section>
 
 <section class="slide" id="in-kingdom-by-default" data-lo="LO2">
   <div class="kicker">In-Kingdom hosting</div>
-  <h2>Pin every endpoint to an approved location, and test the pin</h2>
+  <h2>Pin every endpoint to an approved location; test the pin</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 1.2"><code class="language-python">IN_KINGDOM = ["the fund's data centre, City J",
               "the fund's network",
@@ -247,11 +258,11 @@ def status(exit):
         return "not stated"
     return "outside the Kingdom"</code></pre>
     <ul class="bullets">
-      <li>The region is configuration: a test reads it on every change.</li>
-      <li>A transfer needs approval <b>first</b>, with the minimum data.</li>
+      <li class="frag">The region is configuration: a test reads it on every change.</li>
+      <li class="frag">A transfer needs approval <b>first</b>, with the minimum data.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The fund's rule in Lab 1.2: personal data only to endpoints in the Kingdom; a location the provider does not state counts as outside; a transfer happens only after the data protection lead approves its legal route. Cloud providers let you choose a region; the default region of a new account is often not the one you need. The test fails a build whose configuration names an endpoint outside the list.</p></aside>
+  <aside class="notes"><p>Read the function aloud: three answers, and "not stated" kept apart from "outside". Press 1: why a test can hold the pin. Press 2: what a transfer needs before it happens.</p><p>The fund's rule in Lab 1.2: personal data only to endpoints in the Kingdom; a location the provider does not state counts as outside; a transfer happens only after the data protection lead approves its legal route. Cloud providers let you choose a region; the default region of a new account is often not the one you need. The test fails a build whose configuration names an endpoint outside the list.</p></aside>
 </section>
 
 <section class="slide" id="logs-hold-references" data-lo="LO2">
@@ -259,10 +270,10 @@ def status(exit):
   <h2>A log needs who, when, which case and which model, never the prompt</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>As found</h4><p class="small mb0">date, officer, applicant, <b>the whole prompt</b>, <b>the summary</b></p></div>
-    <div class="card c-teal"><h4>Cleaned</h4><p class="small mb0">date, officer, applicant reference, document, model, prompt length, output length</p></div>
+    <div class="card c-teal frag"><h4>Cleaned</h4><p class="small mb0">date, officer, applicant reference, document, model, prompt length, output length</p></div>
   </div>
-  <div class="callout tip mt"><b>The reference is still personal data.</b> The log stays Restricted and answers access requests. It no longer holds the letter.</div>
-  <aside class="notes"><p>An audit must show what the assistant did, and that needs references, not contents. A cleaned row from Lab 1.2: date, officer CO-014, applicant ATB-000017, document DOC-000017, 1,830 prompt characters, 130 output characters, model "stand-in". Logging the prompt "for debugging" is the most common way personal data ends up in a store nobody classified.</p></aside>
+  <div class="callout tip mt frag"><b>The reference is still personal data:</b> the log stays Restricted. It no longer holds the letter.</div>
+  <aside class="notes"><p>The row as found shows first. Press 1: the cleaned row, with the references the heading names. Press 2: what the cleaned log still is.</p><p>An audit must show what the assistant did, and that needs references, not contents. A cleaned row from Lab 1.2: date, officer CO-014, applicant ATB-000017, document DOC-000017, 1,830 prompt characters, 130 output characters, model "stand-in". Logging the prompt "for debugging" is the most common way personal data ends up in a store nobody classified.</p></aside>
 </section>
 
 <section class="slide" id="log-filter-code" data-lo="LO2">
@@ -275,19 +286,19 @@ def clean(row):
     out["prompt_chars"] = len(row.get("prompt", ""))
     out["output_chars"] = len(row.get("output", ""))
     return out</code></pre>
-  <p class="small mt">An allow-list of fields, not a list of things to remove: a new field stays out until someone adds it.</p>
-  <aside class="notes"><p>Two layers. The filter decides what may be written. The scan reads what was written and searches each row for the identifiers of its applicant, with the same helper as the masking lab. The scan is the test: it catches the field someone added to the log next month.</p></aside>
+  <p class="small mt frag">An allow-list of fields, not a list of things to remove: a new field stays out until someone adds it.</p>
+  <aside class="notes"><p>Read the function, then ask what happens to a field someone adds next month. Press: the allow-list's answer.</p><p>Two layers. The filter decides what may be written. The scan reads what was written and searches each row for the identifiers of its applicant, with the same helper as the masking lab. The scan is the test: it catches the field someone added to the log next month.</p></aside>
 </section>
 
 <section class="slide" id="exits-measured" data-lo="LO2">
-  <div class="kicker">Measured in Lab 1.2</div>
-  <h2>Four of six exits need an action, and every log row holds an identifier</h2>
+  <div class="kicker">Exits and log, measured</div>
+  <h2>What did the exit table and the log scan find?</h2>
   <div class="cols cols-3">
-    <div class="stat center"><div class="big">4 of 6</div><div class="lbl">exits carry personal data to a place not shown to be in the Kingdom</div></div>
-    <div class="stat center"><div class="big">1,200</div><div class="lbl">of 1,200 log rows hold an identifier, as found</div></div>
-    <div class="stat center"><div class="big">0</div><div class="lbl">rows with an identifier after cleaning</div></div>
+    <div class="stat center frag"><div class="big">4 of 6</div><div class="lbl">exits carry personal data to a place not shown to be in the Kingdom</div></div>
+    <div class="stat center frag"><div class="big">1,200</div><div class="lbl">of 1,200 log rows hold an identifier, as found</div></div>
+    <div class="stat center frag"><div class="big">0</div><div class="lbl">rows with an identifier after cleaning</div></div>
   </div>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.2. The fund's decisions after the lab: the model and the log move into the fund's data centre, the backup moves to a cloud region in the Kingdom, and the error tracker stops keeping request bodies. The exit table goes into the pack.</p></aside>
+  <aside class="notes"><p>Before each press, ask for a guess. Press 1: the exits that need an action. Press 2: the log rows with an identifier, as found. Press 3: the same scan after cleaning.</p><p>Numbers from the solution run of Lab 1.2. The fund's decisions after the lab: the model and the log move into the fund's data centre, the backup moves to a cloud region in the Kingdom, and the error tracker stops keeping request bodies. The exit table goes into the pack.</p></aside>
 </section>
 
 <section class="slide" id="check-exits" data-lo="LO2">
@@ -316,28 +327,29 @@ def clean(row):
 <section class="slide" id="three-moves-in-order" data-lo="LO2">
   <div class="kicker">Before any external API</div>
   <h2>Remove first, then mask, then replace what must stay linkable</h2>
-  <div class="flow">
+  <div class="callout recap"><b>Recap.</b> <dfn data-term="minimisation|minimise|minimised|minimising">Minimisation</dfn>: process only the personal data the purpose needs.</div>
+  <div class="flow mt-s">
     <div class="step c-teal"><b>1 · Minimise</b>send only the fields the purpose needs: 3 of 21</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Mask</b>hide identifiers inside free text</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Pseudonymise</b>give the applicant a keyed reference</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>2 · Mask</b>hide identifiers inside free text</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-purple frag" data-frag="b"><b>3 · Pseudonymise</b>give the applicant a keyed reference</div>
   </div>
-  <div class="callout tip mt"><b>What you never send needs no mask.</b></div>
-  <aside class="notes"><p>Lab 1.1 showed the 21 record fields in the prompt. The approved list is three: a pseudonymous applicant reference, the region and the support type. The letter is the hard part: free text that repeats the applicant's ID, mobile and IBAN because a person would need them. The model does not. The same masker protects every exit: the prompt, a request in an error tracker, a log line.</p></aside>
+  <div class="callout tip mt frag"><b>What you never send needs no mask.</b></div>
+  <aside class="notes"><p>Read the recap line; depth on the principle is in FN-106. This session applies it to the prompt builder. Step 1 shows first: the fields. Press 1: masking, for the free text. Press 2: the pseudonym, for what must stay linkable. Press 3: why the order matters.</p><p>Lab 1.1 showed the 21 record fields in the prompt. The approved list is three: a pseudonymous applicant reference, the region and the support type. The letter is the hard part: free text that repeats the applicant's ID, mobile and IBAN because a person would need them. The model does not. The same masker protects every exit: the prompt, a request in an error tracker, a log line.</p></aside>
 </section>
 
 <section class="slide" id="three-kinds-of-detector" data-lo="LO2">
-  <div class="kicker">The tool slot</div>
+  <div class="kicker">Finding identifiers</div>
   <h2>Three kinds of detector find three kinds of identifier</h2>
   <table class="t">
     <tr><th>Detector</th><th>Finds</th><th>Misses</th></tr>
-    <tr><td><b>Pattern</b></td><td>What has a shape: an ID, a mobile, an IBAN</td><td>A spelling it was not written for</td></tr>
-    <tr><td><b>Dictionary</b></td><td>What can be listed: names, health terms</td><td>Anything not on the list</td></tr>
-    <tr><td><b>Model</b></td><td>Names and places it has never seen</td><td>Rare forms, dialect</td></tr>
+    <tr><td><b>Pattern</b></td><td class="frag" data-frag="a">What has a shape: an ID, a mobile, an IBAN (bank account number)</td><td class="frag" data-frag="a">A spelling it was not written for</td></tr>
+    <tr><td><b>Dictionary</b></td><td class="frag" data-frag="b">What can be listed: names, health terms</td><td class="frag" data-frag="b">Anything not on the list</td></tr>
+    <tr><td><b>Model</b></td><td class="frag" data-frag="c">Names and places it has never seen</td><td class="frag" data-frag="c">Rare forms, dialect</td></tr>
   </table>
   <p class="small mt">The labs use patterns and dictionaries. Presidio combines all three.</p>
-  <aside class="notes"><p>A pattern is a regular expression; a model here means named-entity recognition, which needs a model download. We use patterns and dictionaries because the house rule is no model download, and because writing the rules by hand shows why they miss. Presidio's recognisers for Arabic names depend on the language model you give it: test before trusting. Source: Presidio documentation.</p></aside>
+  <aside class="notes"><p>The three detectors show first. Before each press, ask what that detector finds and what it misses. Presses 1 to 3: pattern, dictionary, model. The IBAN is the international bank account number.</p><p>A pattern is a regular expression; a model here means named-entity recognition, which needs a model download. We use patterns and dictionaries because the house rule is no model download, and because writing the rules by hand shows why they miss. Presidio's recognisers for Arabic names depend on the language model you give it: test before trusting. Source: Presidio documentation.</p></aside>
 </section>
 
 <section class="slide" id="one-number-four-spellings" data-lo="LO2">
@@ -349,12 +361,12 @@ def clean(row):
       <p class="small mt">One national ID, as four applicants would write it.</p>
     </div>
     <ul class="bullets">
-      <li><b>Normalise before you match:</b> Arabic-Indic digits to ASCII; drop separators between digits.</li>
-      <li>Leave commas: <code>10,800</code> is an income.</li>
-      <li>Judge a mask by what a reader can <b>recover</b>.</li>
+      <li class="frag"><b><dfn data-term="normalise|normalising|normalised">Normalise</dfn> before you match:</b> turn Arabic-Indic digits into 0 to 9; drop separators between digits.</li>
+      <li class="frag">Leave commas: <code>10,800</code> is an income.</li>
+      <li class="frag">Judge a mask by what a reader can <b>recover</b>.</li>
     </ul>
   </div>
-  <aside class="notes"><p>A pattern for ten ASCII digits in a row finds the first spelling only. In Python the class \d also matches Arabic-Indic digits; in many other engines it matches ASCII digits only, and [0-9] always does. The lab asks for [0-9] so that the miss is visible and the fix is explicit. The helper U.leaks is the judge: it normalises the text and then looks for the record's own values.</p></aside>
+  <aside class="notes"><p>The four spellings show first. Ask which of them a pattern for ten digits in a row finds. Press 1: the fix, and its name. Press 2: what the fix must not touch. Press 3: the test of any mask.</p><p>A pattern for ten ASCII digits in a row finds the first spelling only. In Python the class \d also matches Arabic-Indic digits; in many other engines it matches ASCII digits only, and [0-9] always does. The lab asks for [0-9] so that the miss is visible and the fix is explicit. The helper U.leaks is the judge: it normalises the text and then looks for the record's own values.</p></aside>
 </section>
 
 <section class="slide" id="iban-before-id" data-lo="LO2">
@@ -365,33 +377,34 @@ def clean(row):
     t = re.sub(r"(?:\+?966|0)5[0-9]{8}(?![0-9])", "[MOBILE]", t)   # 2: the mobile
     t = re.sub(r"(?&lt;![0-9])[12][0-9]{9}(?![0-9])", "[NATIONAL_ID]", t)
     return t</code></pre>
-  <div class="callout warn small mt"><b>In the other order,</b> the mobile pattern can take the last ten digits of an IBAN.</div>
-  <aside class="notes"><p>The lookarounds of the ID pattern stop it from matching inside a longer run of digits; the mobile pattern has a guard at its end only. In the synthetic data 20 of the 2,000 IBANs end in 05 and eight digits, so mobile-first breaks one IBAN in a hundred: rare enough to pass a quick look.</p></aside>
+  <div class="callout warn small mt frag"><b>In the other order,</b> the mobile pattern can take the last ten digits of an IBAN.</div>
+  <aside class="notes"><p>Read the three patterns. Ask what happens if the mobile pattern runs first. Press: the answer.</p><p>The lookarounds of the ID pattern stop it from matching inside a longer run of digits; the mobile pattern has a guard at its end only. In the synthetic data 20 of the 2,000 IBANs end in 05 and eight digits, so mobile-first breaks one IBAN in a hundred: rare enough to pass a quick look.</p></aside>
 </section>
 
 <section class="slide" id="leaks-by-masker" data-lo="LO2">
-  <div class="kicker">Measured in Lab 1.3 on 600 letters</div>
-  <h2>Patterns alone leave a third of the national IDs readable</h2>
+  <div class="kicker">Leaks, measured on 600 letters</div>
+  <h2>How many national IDs can a reader still recover after each masker?</h2>
   <div class="bars">
     <div class="row"><span>No masker</span><div class="bar c-coral" style="--w:100%"></div><span class="val">100%</span></div>
-    <div class="row"><span>Patterns</span><div class="bar c-amber" style="--w:35.2%"></div><span class="val">35.2%</span></div>
-    <div class="row"><span>Normalise, then patterns</span><div class="bar c-teal" style="--w:1%"></div><span class="val">0%</span></div>
-    <div class="row"><span>Mask every number</span><div class="bar c-teal" style="--w:1%"></div><span class="val">0%</span></div>
+    <div class="row"><span>Patterns</span><div class="bar c-amber frag" data-frag="a" style="--w:35.2%"></div><span class="val frag" data-frag="a">35.2%</span></div>
+    <div class="row"><span>Normalise, then patterns</span><div class="bar c-teal frag" data-frag="b" style="--w:1%"></div><span class="val frag" data-frag="b">0%</span></div>
+    <div class="row"><span>Mask every number</span><div class="bar c-teal frag" data-frag="b" style="--w:1%"></div><span class="val frag" data-frag="b">0%</span></div>
   </div>
-  <p class="small mt">Share of prompts in which the applicant's national ID can still be read.</p>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.3 (600 letters, about 45% in Arabic). For mobiles the patterns leave 27.8%, for IBANs 46.2%; names stay at 100% until a dictionary is added. The 35.2% are the IDs written in Arabic-Indic digits, in spaced groups and with dashes. Most teams ship "patterns" and report "identifiers are masked".</p></aside>
+  <p class="small mt">Share of prompts with a readable national ID.</p>
+  <aside class="notes"><p>The baseline shows first: with no masker every ID is readable. Ask for a guess for patterns alone. Press 1: a third of the IDs still readable. Press 2: normalising first, and masking every number, both reach zero; the next slide shows what each costs.</p><p>Numbers from the solution run of Lab 1.3 (600 letters, about 45% in Arabic). For mobiles the patterns leave 27.8%, for IBANs 46.2%; names stay at 100% until a dictionary is added. The 35.2% are the IDs written in Arabic-Indic digits, in spaced groups and with dashes. Most teams ship "patterns" and report "identifiers are masked".</p></aside>
 </section>
 
 <section class="slide" id="quality-cost" data-lo="LO2">
   <div class="kicker">The other half of the measurement</div>
-  <h2>Masking everything is safe and useless; the right mask kept the answers</h2>
+  <h2>What does each masker cost in answer quality?</h2>
   <div class="cols cols-3">
     <div class="stat center"><div class="big">95%</div><div class="lbl">of five facts right, no masker</div></div>
-    <div class="stat center"><div class="big">60%</div><div class="lbl">when every number is masked</div></div>
-    <div class="stat center"><div class="big">98%</div><div class="lbl">with normalising and targeted masks</div></div>
+    <div class="stat center frag"><div class="big">60%</div><div class="lbl">when every number is masked</div></div>
+    <div class="stat center frag"><div class="big">98%</div><div class="lbl">with normalising and targeted masks</div></div>
   </div>
   <p class="small mt">Answer quality: income, household size, city, support type and housing situation stated correctly.</p>
-  <aside class="notes"><p>Masking every number removes the income and the household size, two of the five facts. The rise from 95 to 98 is a property of the scripted stand-in, which reads ASCII digits only: an income in Arabic-Indic digits was lost until the normaliser ran. A real model reads both digit systems, and may lose quality for other reasons. The method transfers; the numbers do not.</p></aside>
+  <p class="frag mb0"><b>Masking every number is safe and useless.</b></p>
+  <aside class="notes"><p>The baseline shows first. Ask what masking every number does to the five facts. Press 1: 60%. Press 2: the targeted masker. Press 3: the verdict.</p><p>Masking every number removes the income and the household size, two of the five facts. The rise from 95 to 98 is a property of the scripted stand-in, which reads ASCII digits only: an income in Arabic-Indic digits was lost until the normaliser ran. A real model reads both digit systems, and may lose quality for other reasons. The method transfers; the numbers do not.</p></aside>
 </section>
 
 <section class="slide" id="pseudonym-in-the-pipeline" data-lo="LO2">
@@ -399,26 +412,26 @@ def clean(row):
   <h2>The applicant becomes a keyed reference; the diagnosis becomes a category</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A keyed pseudonym: the same reference in every summary.</li>
-      <li>The key lives outside the pipeline and the repository.</li>
-      <li>A landlord's name becomes <code>[NAME]</code>.</li>
-      <li>"Needs dialysis" becomes <code>[HEALTH]</code>.</li>
+      <li class="frag" data-frag="a">A keyed pseudonym: the same reference in every summary.</li>
+      <li class="frag" data-frag="a">The key lives outside the pipeline and the repository.</li>
+      <li class="frag" data-frag="b">A landlord's name becomes <code>[NAME]</code>.</li>
+      <li class="frag" data-frag="b">"Needs dialysis" becomes <code>[HEALTH]</code>.</li>
     </ul>
-    <div class="card c-purple"><h4>In the prompt</h4><p class="small mb0">"My name is <b>APPLICANT-819be2ac</b>, national ID [NATIONAL_ID]. ... My landlord is [NAME], mobile [MOBILE]."</p></div>
+    <div class="card c-purple frag"><h4>In the prompt</h4><p class="small mb0">"My name is <b>APPLICANT-819be2ac</b>, national ID [NATIONAL_ID]. ... My landlord is [NAME], mobile [MOBILE]."</p></div>
   </div>
-  <aside class="notes"><p>The keyed-hash recipe is FN-106's; here it is one call, assistant.pseudonym. The key comes from the environment, and a lab default is not a secret. Health data is sensitive data (PDPL Article 1); about 9% of the synthetic letters hold a health sentence, and data/health_terms.json replaces the diagnosis with a category. A pseudonymised letter is still personal data: the mask lowers exposure, not the level.</p></aside>
+  <aside class="notes"><p>Press 1: the applicant's own name, and where its key lives. Press 2: third parties and health details. Press 3: the prompt the model receives.</p><p>The keyed-hash recipe is one call here, assistant.pseudonym; depth on it is in FN-106. The key comes from the environment, and a lab default is not a secret. Health data is sensitive data (PDPL Article 1); about 9% of the synthetic letters hold a health sentence, and data/health_terms.json replaces the diagnosis with a category. A pseudonymised letter is still personal data: the mask lowers exposure, not the level.</p></aside>
 </section>
 
 <section class="slide" id="what-the-numbers-do-not-say" data-lo="LO2">
-  <div class="kicker">Honest limits of this measurement</div>
+  <div class="kicker">Limits of this measurement</div>
   <h2>Zero leaks on 600 synthetic letters is not zero leaks</h2>
   <ul class="bullets">
-    <li>Two templates wrote the letters. Real ones are scans in mixed scripts.</li>
-    <li>The dictionary knows every name: the same list made them.</li>
-    <li>Before real use: a labelled sample and a miss rate per identifier.</li>
+    <li class="frag">Two templates wrote the letters. Real ones are scans in mixed scripts.</li>
+    <li class="frag">The dictionary knows every name: the same list made them.</li>
+    <li class="frag">Before real use: a labelled sample, a miss rate per identifier.</li>
   </ul>
-  <div class="callout warn mt"><b>Write the miss rate in the system card:</b> "0 of 600 on synthetic letters; not yet measured on real ones".</div>
-  <aside class="notes"><p>Every measured claim carries its denominator and its conditions. Day 3 puts exactly this sentence into the system card. The lab's stretch makes the dictionary point concrete with the landlords' names.</p></aside>
+  <div class="callout warn mt frag"><b>Report the miss rate with its conditions:</b> "0 of 600 on synthetic letters; not yet measured on real ones".</div>
+  <aside class="notes"><p>Ask first: why is zero on these letters not zero? Presses 1 and 2: two reasons. Press 3: what real use needs. Press 4: the sentence to report.</p><p>Every measured claim carries its denominator and its conditions. Day 3 puts exactly this sentence into the system card. The lab's stretch makes the dictionary point concrete with the landlords' names.</p></aside>
 </section>
 
 <section class="slide" id="check-mask" data-lo="LO2">
@@ -446,16 +459,17 @@ def clean(row):
 
 <section class="slide" id="one-map-of-stores" data-lo="LO2">
   <div class="kicker">One function, three requests</div>
-  <h2>Access, correction and erasure all start by finding the person everywhere</h2>
-  <pre class="code" data-file="Lab 1.4"><code class="language-python">def mentions(row, record):
+  <h2>Every request about a person starts with one search</h2>
+  <div class="callout recap"><b>Recap.</b> Under the PDPL a person may ask to see their data, correct it or have it destroyed: a <dfn data-term="rights request|rights requests">rights request</dfn>.</div>
+  <pre class="code mt-s" data-file="Lab 1.4"><code class="language-python">def mentions(row, record):
     text = json.dumps(row, ensure_ascii=False)
     return (record["applicant_id"] in text
             or bool(set(U.leaks(text, record)) - {"name"}))</code></pre>
   <ul class="bullets mt">
-    <li>Search by <b>content</b>: a log line may hold the ID without the applicant id.</li>
-    <li>A name alone does not count: two applicants can share one.</li>
+    <li class="frag">Search by <b>content</b>: a log line may hold the ID without the applicant id.</li>
+    <li class="frag">A name alone does not count: two applicants can share one.</li>
   </ul>
-  <aside class="notes"><p>rows_about applies mentions to every row of every store. The export, the correction and the erase all call it, so a store that one of them misses, all of them miss: one map of stores is tested once. The rights themselves (access, correction, destruction) are FN-106's; this session is their code.</p></aside>
+  <aside class="notes"><p>Read the recap line: the three rights, and the name for a request. The recap line is all the room needs; depth on the rights is in FN-106, and this session is their code. Read the function. Press 1: why it searches by content. Press 2: why a name alone does not count.</p><p>rows_about applies mentions to every row of every store. The export, the correction and the erase all call it, so a store that one of them misses, all of them miss: one map of stores is tested once.</p></aside>
 </section>
 
 <section class="slide" id="access-request" data-lo="LO2">
@@ -463,11 +477,11 @@ def clean(row):
   <h2>An export returns every row from every store, within 30 days</h2>
   <table class="t">
     <tr><th>Store</th><th class="num">Rows about the applicant</th><th>Export as found</th></tr>
-    <tr><td>Applicants</td><td class="num">1</td><td>included</td></tr>
-    <tr class="hl"><td>Documents, summaries, log, cache, index</td><td class="num">7</td><td>missed</td></tr>
+    <tr><td>Applicants</td><td class="num">1</td><td class="frag" data-frag="a">included</td></tr>
+    <tr><td>Documents, summaries, log, cache, index</td><td class="num">7</td><td class="frag" data-frag="a"><b>missed</b></td></tr>
   </table>
-  <p class="small mt">The export as found reads one table, and misses five of the six stores that hold the person.</p>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.4 for the applicant with the most recent summary: 1 record, 1 document, 2 summaries, 2 log rows, 1 cache entry, 1 index row. Source: Implementing Regulation of the PDPL, Article 3 (act on a request within 30 days, one extension of up to 30 with notice). What the log holds is that person's data to obtain: a log of full prompts makes every export larger.</p></aside>
+  <p class="small mt frag">The export as found reads one table and misses five of the six stores.</p>
+  <aside class="notes"><p>The stores and their rows show first. Ask what the export as found returns. Press 1: one table in, five stores missed. Press 2: why.</p><p>Numbers from the solution run of Lab 1.4 for the applicant with the most recent summary: 1 record, 1 document, 2 summaries, 2 log rows, 1 cache entry, 1 index row. Source: Implementing Regulation of the PDPL, Article 3 (act on a request within 30 days, one extension of up to 30 with notice). What the log holds is that person's data to obtain: a log of full prompts makes every export larger.</p></aside>
 </section>
 
 <section class="slide" id="correction-reaches-copies" data-lo="LO2">
@@ -476,68 +490,68 @@ def clean(row):
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The household grew by one. The record is fixed.</li>
-      <li>The summaries and the cache still say "Household of 3".</li>
-      <li>Delete the cached copy, mark old summaries superseded, log the correction by reference.</li>
+      <li class="frag" data-frag="a">The summaries and the cache still say "Household of 3".</li>
+      <li class="frag" data-frag="b">Delete the cached copy, mark old summaries superseded, log the correction by reference.</li>
     </ul>
-    <table class="t small">
+    <table class="t small frag" data-frag="b">
       <tr><th>Copies stating the old value</th><th class="num">Before</th><th class="num">After</th></tr>
       <tr><td>Summaries</td><td class="num">2</td><td class="num">0</td></tr>
       <tr><td>Cache</td><td class="num">1</td><td class="num">0</td></tr>
       <tr><td>Log, as found</td><td class="num">2</td><td class="num">2</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Numbers from Lab 1.4. Rebuilding a derived copy from the corrected source is safer than patching text that may state the old value twice. The log keeps the old value because the log as found stores summaries: with Lab 1.2's clean log it holds no summary text, so a correction never needs to search it. Source: PDPL Article 4 (the right to request correction).</p></aside>
+  <aside class="notes"><p>The fixed record shows first. Ask what still states the old value. Press 1: the summaries and the cache. Press 2: the correction that reaches them, and its counts before and after.</p><p>Numbers from Lab 1.4. Rebuilding a derived copy from the corrected source is safer than patching text that may state the old value twice. The log keeps the old value because the log as found stores summaries: with Lab 1.2's clean log it holds no summary text, so a correction never needs to search it. Source: PDPL Article 4 (the right to request correction).</p></aside>
 </section>
 
 <section class="slide" id="period-and-start" data-lo="LO2">
   <div class="kicker">Retention in code</div>
-  <h2>A retention rule is a period and the event that starts it</h2>
+  <h2>A <dfn data-term="retention rule|retention rules">retention rule</dfn> is a period and the event that starts it</h2>
   <table class="t">
     <tr><th>Store</th><th>Period</th><th>Starts at</th></tr>
-    <tr><td>Application log</td><td class="num">90 days</td><td>the entry</td></tr>
+    <tr><td>Application log</td><td class="num">90 days</td><td>the log entry</td></tr>
     <tr><td>Summary cache</td><td class="num">7 days</td><td>caching</td></tr>
     <tr><td>Letters, summaries, index</td><td class="num">180 days</td><td>the case is closed</td></tr>
   </table>
-  <div class="callout tip small mt"><b>"90 days" from what?</b> A period without a starting event cannot be coded or tested.</div>
-  <aside class="notes"><p>The numbers are the fictional fund's decisions: 60 days for a complaint and 30 to handle it; a week of cache reuse; the 180-day appeal window. The law asks to destroy personal data when the purpose no longer needs it (PDPL Article 18); it gives no numbers. The applicants table is kept for the period the fund's financial rules require, which the purge leaves alone.</p></aside>
+  <div class="callout tip small mt frag"><b>"90 days" from what?</b> A period without a starting event cannot be coded or tested.</div>
+  <aside class="notes"><p>A reference table: read the three rules. Ask what "90 days" would mean without the last column. Press: the answer.</p><p>The numbers are the fictional fund's decisions: 60 days for a complaint and 30 to handle it; a week of cache reuse; the 180-day appeal window. The law asks to destroy personal data when the purpose no longer needs it (PDPL Article 18); it gives no numbers. The applicants table is kept for the period the fund's financial rules require, which the purge leaves alone.</p></aside>
 </section>
 
 <section class="slide" id="first-purge" data-lo="LO2">
-  <div class="kicker">Measured in Lab 1.4</div>
-  <h2>The first purge deletes two thirds of the log</h2>
+  <div class="kicker">The first purge</div>
+  <h2>How much does the first purge remove?</h2>
   <div class="cols cols-3">
-    <div class="stat center"><div class="big">819</div><div class="lbl">of 1,200 log rows older than 90 days</div></div>
-    <div class="stat center"><div class="big">210</div><div class="lbl">of 256 cached summaries older than 7 days</div></div>
-    <div class="stat center"><div class="big">769</div><div class="lbl">letters of cases closed over 180 days ago</div></div>
+    <div class="stat center frag"><div class="big">819</div><div class="lbl">of 1,200 log rows older than 90 days</div></div>
+    <div class="stat center frag"><div class="big">210</div><div class="lbl">of 256 cached summaries older than 7 days</div></div>
+    <div class="stat center frag"><div class="big">769</div><div class="lbl">letters of cases closed over 180 days ago</div></div>
   </div>
-  <p class="small mt">What is not kept cannot leak, and need not be found for a request.</p>
-  <aside class="notes"><p>Numbers from the solution run of Lab 1.4 on the full data. The log as found reaches back fourteen months. A breach of the purged log exposes 381 rows, not 1,200; with the clean log of Lab 1.2, none of them holds a prompt. Breach handling itself is FN-106's.</p></aside>
+  <p class="small mt frag">What is not kept cannot leak, or be searched for a request.</p>
+  <aside class="notes"><p>Ask for a guess: what share of the log is older than 90 days? Press 1: two thirds of the log. Press 2: the cache. Press 3: the letters. Press 4: why it matters.</p><p>Numbers from the solution run of Lab 1.4 on the full data. The log as found reaches back fourteen months. A breach of the purged log exposes 381 rows, not 1,200; with the clean log of Lab 1.2, none of them holds a prompt. Depth on breach handling is in FN-106.</p></aside>
 </section>
 
 <section class="slide" id="derived-stores" data-lo="LO2">
   <div class="kicker">The copies nobody calls "the data"</div>
-  <h2>A deletion must reach every derived store</h2>
+  <h2>A deletion must reach every <dfn data-term="derived store|derived stores">derived store</dfn>: a store built from the data</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal flat"><h4>Search index</h4><p class="small mb0">A snippet of each letter, with the name and the ID.</p></div>
-    <div class="card c-cyan flat"><h4>Cache</h4><p class="small mb0">The last summary of each document.</p></div>
-    <div class="card c-coral flat"><h4>Log</h4><p class="small mb0">As found, the whole prompt.</p></div>
-    <div class="card c-purple flat"><h4>Elsewhere</h4><p class="small mb0">Embeddings, backups, evaluation sets, the provider's logs.</p></div>
+    <div class="card c-teal flat frag" data-frag="a"><h4>Search index</h4><p class="small mb0">A snippet of each letter, with the name and the ID.</p></div>
+    <div class="card c-cyan flat frag" data-frag="a"><h4>Cache</h4><p class="small mb0">The last summary of each document.</p></div>
+    <div class="card c-coral flat frag" data-frag="a"><h4>Log</h4><p class="small mb0">As found, the whole prompt.</p></div>
+    <div class="card c-purple flat frag" data-frag="b"><h4>Elsewhere</h4><p class="small mb0">Embeddings, backups, evaluation sets, the provider's logs.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> "Delete applicant" removes the row and the files. The index, the cache and the log still answer a search.</div>
-  <aside class="notes"><p>Ask the room where their own retrieval application keeps copies: a vector store is a derived store, and an embedding of a letter is still that letter for this purpose. A model tuned on the letters is a store too; testing what a model memorised, and retraining it, is AE-308's subject.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> "Delete applicant" removes the row and the files; the index, cache and log still answer a search.</div>
+  <aside class="notes"><p>Ask which stores of the assistant are built from the letters. Press 1: the three in this build. Press 2: the ones in other applications. Press 3: the usual mistake.</p><p>Ask the room where their own retrieval application keeps copies: a vector store is a derived store, and an embedding of a letter is still that letter for this purpose. A model tuned on the letters is a store too; testing what a model memorised, and retraining it, is AE-308's subject.</p></aside>
 </section>
 
 <section class="slide" id="erase-as-found" data-lo="LO2">
-  <div class="kicker">Measured in Lab 1.4</div>
-  <h2>After the erase as found, four rows in three stores still name the applicant</h2>
+  <div class="kicker">Erase, then search</div>
+  <h2>After each erase, which stores still name the applicant?</h2>
   <table class="t">
     <tr><th>Store</th><th class="num">Before</th><th class="num">Erase as found</th><th class="num">Your erase</th></tr>
-    <tr><td>Applicants, documents, summaries</td><td class="num">4</td><td class="num">0</td><td class="num">0</td></tr>
-    <tr class="hl"><td>Log</td><td class="num">2</td><td class="num">2</td><td class="num">0</td></tr>
-    <tr class="hl"><td>Cache</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
-    <tr class="hl"><td>Search index</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+    <tr><td>Applicants, documents, summaries</td><td class="num">4</td><td class="num frag" data-frag="a">0</td><td class="num frag" data-frag="b">0</td></tr>
+    <tr><td>Log</td><td class="num">2</td><td class="num frag" data-frag="a"><b>2</b></td><td class="num frag" data-frag="b">0</td></tr>
+    <tr><td>Cache</td><td class="num">1</td><td class="num frag" data-frag="a"><b>1</b></td><td class="num frag" data-frag="b">0</td></tr>
+    <tr><td>Search index</td><td class="num">1</td><td class="num frag" data-frag="a"><b>1</b></td><td class="num frag" data-frag="b">0</td></tr>
   </table>
-  <aside class="notes"><p>The erase as found deletes the applicant, the documents and the summaries, and reports success. The deletion test is rows_about after the erase: every store must come back empty. The same test runs in continuous integration on a synthetic applicant, so a new store added next month fails it until the erase reaches it.</p></aside>
+  <aside class="notes"><p>The stores and the rows before show first. Ask what the erase as found leaves. Press 1: four rows in three stores still name the applicant. Press 2: the participant's erase, which reaches every store.</p><p>The erase as found deletes the applicant, the documents and the summaries, and reports success. The deletion test is rows_about after the erase: every store must come back empty. The same test runs in continuous integration on a synthetic applicant, so a new store added next month fails it until the erase reaches it.</p></aside>
 </section>
 
 <section class="slide" id="check-deletion" data-lo="LO2">
@@ -565,20 +579,20 @@ def clean(row):
   <div class="kicker">Day 1 · Three things to keep</div>
   <h2>Test the duty, pin every exit, find the person everywhere</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Red first</h4><p class="small mb0">Four duties became four failing tests, and a gate that says when to re-approve.</p></div>
-    <div class="card c-cyan"><h4>Every exit</h4><p class="small mb0">Four of six exits needed an action. The log keeps references, not prompts.</p></div>
-    <div class="card c-coral"><h4>Every copy</h4><p class="small mb0">One search serves access, correction and erasure, and proves the deletion.</p></div>
+    <div class="card c-teal frag"><h4>Red first</h4><p class="small mb0">Four duties became failing tests, and a gate says when to re-approve.</p></div>
+    <div class="card c-cyan frag"><h4>Every exit</h4><p class="small mb0">Four of six exits needed an action. The log keeps references.</p></div>
+    <div class="card c-coral frag"><h4>Every copy</h4><p class="small mb0">One search serves every rights request and proves the deletion.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for one exit or store in an application of their own that today's labs made them think of. Collect three. Then name the outputs that go into the pack: the tests and the gate, the exit table and the log filter, the masker with its comparison, the rights functions with the deletion test.</p></aside>
+  <aside class="notes"><p>One card per press, one per part of the heading. Ask each table for one exit or store in an application of their own that today's labs made them think of. Collect three. Then name the outputs that go into the pack: the tests and the gate, the exit table and the log filter, the masker with its comparison, the rights functions with the deletion test.</p></aside>
 </section>
 
 <section class="slide dark" id="next">
   <div class="kicker">Before Day 2</div>
   <h2>Tomorrow you attack the assistant, then defend it</h2>
   <ul class="bullets">
-    <li>Read the summary table of the OWASP Top 10 for LLM Applications 2026 (about 15 minutes).</li>
-    <li>Read the <code>standin</code> function in <code>labs/assistant.py</code>.</li>
-    <li>Unfinished labs do not block you: Day 2 starts from supplied states.</li>
+    <li class="frag">Read the summary table of a published list of ten risks for language model applications: 15 minutes.</li>
+    <li class="frag">Read the <code>standin</code> function in <code>labs/assistant.py</code>.</li>
+    <li class="frag">Unfinished labs do not block you: Day 2 starts from supplied states.</li>
   </ul>
-  <aside class="notes"><p>The address of the OWASP list is in the course sources. Day 2 opens with a review checkpoint on today. Remind the room of the rule for tomorrow: attacks run only against the course's own assistant, in their own notebook, on synthetic data.</p></aside>
+  <aside class="notes"><p>One task per press. The list is the OWASP Top 10 for LLM Applications 2026; its address is in the course sources, and Day 2 introduces it. Day 2 opens with a review checkpoint on today. Remind the room of the rule for tomorrow: attacks run only against the course's own assistant, in their own notebook, on synthetic data.</p></aside>
 </section>

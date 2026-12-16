@@ -674,6 +674,7 @@
     "derived store|derived stores",
     "tool call|tool calls|tool calling",
     "prompt injection",
+    "indirect injection|indirect prompt injection",
     "excessive agency",
     "schema",
     "least privilege",

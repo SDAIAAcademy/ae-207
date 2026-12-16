@@ -65,12 +65,12 @@ uv run jupyter lab</code></pre>
   <h2>What this course assumes</h2>
   <ul class="bullets">
     <li class="frag">A <dfn>prompt</dfn> is the whole text an application sends to a language model, instructions and data together.</li>
-    <li class="frag">The Personal Data Protection Law (PDPL) governs <dfn data-term="personal data|PII">personal data</dfn>, data that can identify a person (often called PII). <dfn>Sensitive data</dfn>, such as health details, has stricter rules.</li>
+    <li class="frag">The Personal Data Protection Law (PDPL) governs <dfn data-term="personal data|PII">personal data</dfn>, data that can identify a person (often called PII). <dfn>Sensitive data</dfn> is a class of it with stricter rules.</li>
     <li class="frag">Each purpose of use needs a <dfn data-term="lawful basis|legal basis">lawful basis</dfn>, a ground the law accepts; a new purpose needs its own.</li>
     <li class="frag">A <dfn data-term="pseudonym|pseudonyms|pseudonymise|pseudonymised|pseudonymisation">pseudonym</dfn> replaces an identifier with a code only the key holder can link back, so the data stays personal.</li>
   </ul>
   <p class="xsmall muted mt-s">More depth: FN-106 and AE-203.</p>
-  <aside class="notes"><p>Two minutes: a refresher, not a lesson. Name the next idea, ask someone to say it in their own words, then press.</p><p>Press 1: the prompt, which the first session's duties are about. Press 2: personal data under the PDPL, and sensitive data, which is why the fund assessed the assistant before release; PII (personally identifiable information) is the name many English sources and tools use. Press 3: purpose and lawful basis; a new purpose is the first change that reopens an approval. Press 4: pseudonyms, which Session 3 puts into the pipeline.</p><p>If the room is unsure of a line, the line is still all the course needs. The classification levels, minimisation and the rights of a person come back as one recap line in the session that uses them.</p></aside>
+  <aside class="notes"><p>Two minutes: a refresher, not a lesson. Name the next idea, ask someone to say it in their own words, then press.</p><p>Press 1: the prompt, which the first session's duties are about. Press 2: personal data under the PDPL, and sensitive data, such as health details, which is why the fund assessed the assistant before release; PII (personally identifiable information) is the name many English sources and tools use. Press 3: purpose and lawful basis; a new purpose is the first change that reopens an approval. Press 4: pseudonyms, which Session 3 puts into the pipeline.</p><p>If the room is unsure of a line, the line is still all the course needs. The classification levels, minimisation and the rights of a person come back as one recap line in the session that uses them.</p></aside>
 </section>
 
 <section class="slide" id="where-the-rules-apply" data-lo="LO1" data-minutes="3">
@@ -156,7 +156,7 @@ uv run jupyter lab</code></pre>
     <tr><td>Replace model version 1 with version 2</td><td>model</td><td class="frag" data-frag="b"><b>re-approve</b></td></tr>
     <tr><td>Move the log to a region outside the Kingdom</td><td>location</td><td class="frag" data-frag="c"><b>re-approve</b></td></tr>
     <tr><td>Reuse summaries to train a fraud model</td><td>purpose</td><td class="frag" data-frag="c"><b>re-approve</b></td></tr>
-    <tr><td>Fix a typo on the dashboard</td><td>nothing approved</td><td class="frag" data-frag="c">re-test only</td></tr>
+    <tr><td>Fix a typo on the dashboard</td><td>display text</td><td class="frag" data-frag="c">re-test only</td></tr>
   </table>
   <div class="callout warn small mt frag"><b>A change of purpose, data, location or model reopens it,</b> before the change ships.</div>
   <aside class="notes"><p>Before each press, ask for the decision on the next row. Press 1: the income, a change of data. Press 2: the model version, the row that surprises people. Press 3: the last three rows together. Press 4: the rule, and its timing.</p><p>The five changes of Lab 1.1. The fund's governance rule lists the keys that reopen the assessment: purposes, prompt fields, model, model location, log location, log content. The model version surprises people: no line of the assistant's code changes, yet the processing does. Day 3 meets the same decision when a provider retires a model.</p></aside>
@@ -234,13 +234,13 @@ uv run jupyter lab</code></pre>
   <h2>What does "location not stated" mean for personal data?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Personal data sent outside the Kingdom is a <dfn data-term="transfer outside the Kingdom">transfer</dfn>, with its own conditions.</li>
+      <li>Personal data sent outside the Kingdom is a <dfn data-term="transfer outside the Kingdom">transfer</dfn>, allowed only with adequate protection abroad or appropriate safeguards.</li>
       <li class="frag">An unstated location cannot be shown to be here: treat it as a transfer.</li>
       <li class="frag">Action: get the location in writing, or stop the flow.</li>
     </ul>
     <div class="callout warn frag"><b>What goes wrong.</b> Teams check the model provider and forget logging, monitoring, backups and error trackers.</div>
   </div>
-  <aside class="notes"><p>Read the heading, then the first line: the name for personal data leaving the Kingdom. Ask what an unstated location should count as. Press 1: the answer. Press 2: the action. Press 3: the exits teams forget.</p><p>Source: Regulation on Personal Data Transfer outside the Kingdom (SDAIA), and PDPL Article 29. The conditions of a lawful transfer are not this course's subject; depth is in FN-106 and the regulation. The engineering point is the inventory: an observability tool that stores full prompts is a recipient of personal data, and its region is a setting someone chose.</p></aside>
+  <aside class="notes"><p>Read the heading, then the first line: the name for personal data leaving the Kingdom, and its two lawful routes. Ask what an unstated location should count as. Press 1: the answer. Press 2: the action. Press 3: the exits teams forget.</p><p>Sources: PDPL Article 29, and SDAIA's Regulation on Personal Data Transfer outside the Kingdom. The regulation allows a transfer by one of two routes: to a destination SDAIA has assessed as giving an adequate level of protection, or, failing that, under appropriate safeguards such as SDAIA's standard contractual clauses. Read its current text before quoting article numbers in the room. Whether a given transfer is lawful is the data protection lead's decision under the regulation; depth is in FN-106. The engineer's part is the inventory and the pin: an observability tool that stores full prompts is a recipient of personal data, and its region is a setting someone chose.</p></aside>
 </section>
 
 <section class="slide" id="in-kingdom-by-default" data-lo="LO2">
@@ -336,7 +336,7 @@ def clean(row):
     <div class="step c-purple frag" data-frag="b"><b>3 · Pseudonymise</b>give the applicant a keyed reference</div>
   </div>
   <div class="callout tip mt frag"><b>What you never send needs no mask.</b></div>
-  <aside class="notes"><p>Read the recap line; depth on the principle is in FN-106. This session applies it to the prompt builder. Step 1 shows first: the fields. Press 1: masking, for the free text. Press 2: the pseudonym, for what must stay linkable. Press 3: why the order matters.</p><p>Lab 1.1 showed the 21 record fields in the prompt. The approved list is three: a pseudonymous applicant reference, the region and the support type. The letter is the hard part: free text that repeats the applicant's ID, mobile and IBAN because a person would need them. The model does not. The same masker protects every exit: the prompt, a request in an error tracker, a log line.</p></aside>
+  <aside class="notes"><p>The kicker's API is an application programming interface, here the model provider's. Read the recap line; depth on the principle is in FN-106. This session applies it to the prompt builder. Step 1 shows first: the fields. Press 1: masking, for the free text. Press 2: the pseudonym, for what must stay linkable. Press 3: why the order matters.</p><p>Lab 1.1 showed the 21 record fields in the prompt. The approved list is three: a pseudonymous applicant reference, the region and the support type. The letter is the hard part: free text that repeats the applicant's ID, mobile and IBAN because a person would need them. The model does not. The same masker protects every exit: the prompt, a request in an error tracker, a log line.</p></aside>
 </section>
 
 <section class="slide" id="three-kinds-of-detector" data-lo="LO2">
@@ -354,7 +354,7 @@ def clean(row):
 
 <section class="slide" id="one-number-four-spellings" data-lo="LO2">
   <div class="kicker">Why a first mask leaks</div>
-  <h2>A pattern matches a spelling. A person reads the number.</h2>
+  <h2>One number, four spellings</h2>
   <div class="cols cols-2">
     <div>
       <div class="tokens ids"><span>1045233987</span><span>١٠٤٥٢٣٣٩٨٧</span><span>1 0452 3398 7</span><span>1045-233-987</span></div>
@@ -590,7 +590,7 @@ def clean(row):
   <div class="kicker">Before Day 2</div>
   <h2>Tomorrow you attack the assistant, then defend it</h2>
   <ul class="bullets">
-    <li class="frag">Read the summary table of a published list of ten risks for language model applications: 15 minutes.</li>
+    <li class="frag">Read the summary table of the OWASP list of ten risks for language model applications: 15 minutes.</li>
     <li class="frag">Read the <code>standin</code> function in <code>labs/assistant.py</code>.</li>
     <li class="frag">Unfinished labs do not block you: Day 2 starts from supplied states.</li>
   </ul>

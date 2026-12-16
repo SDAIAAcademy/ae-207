@@ -1,8 +1,8 @@
 # Pre-work: two hours before Day 1
 
 This guide covers the three things every lab leans on:
-the Personal Data Protection Law (PDPL), the four national classification levels and the risk list
-for language model applications (more depth in FN-106, AE-201 and AE-203). Read the official texts, not summaries of them. The addresses are
+the Personal Data Protection Law (PDPL) and the four national classification levels (more depth in
+FN-106), and the risk list for language model applications (more depth in AE-203). Read the official texts, not summaries of them. The addresses are
 in the course README under "Sources". Then take the entry quiz at the end: the trainer checks it at
 the start of Day 1.
 
@@ -38,7 +38,7 @@ defence goes.
 
 ## 4 · Set up (15 minutes)
 
-Open `labs/D1_1_turn_five_pdpl.ipynb` in Google Colab from the course page, or clone the
+Open `labs/D1_1_duties_and_reapproval.ipynb` in Google Colab from the course page, or clone the
 repository and run `uv sync` in `labs/`. Run the first two cells. They must print the number of
 applicants and of log rows. No key is needed.
 

@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -1248,7 +1248,7 @@ AI Engineering Track · 3 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Fairness criteria, missing labels, oversight**: The owner chooses which error matters; labels from approved cases hide the misses; oversight grows with impact and irreversibility
+- **Session 1 · Fairness criteria, missing labels, oversight**: The owner chooses which error matters; labels from assessed cases hide the misses; oversight grows with impact and irreversibility
 - **Session 2 · Model licences and provider terms**: A licence governs derivatives and outputs, the terms govern your content, and a retirement notice reopens the approval
 - **Session 3 · System cards**: Purpose, data, evaluation, limits, controls and owner, with every number traceable to a run
 - **Session 4 · Communicating limits to stakeholders**: The same limits in plain Arabic and English for officers and applicants, and a five-minute briefing
@@ -1621,7 +1621,7 @@ Course map: Day 3 of 3, session 3 of 4
 | Limit | Owner |
 | --- | --- |
 | A false statement in a letter appears in the summary as a fact | Case-officer lead |
-| The screening model misses eligible self-employed applicants three times as often; its flag is off for them | Director of beneficiary services |
+| The screening model misses eligible self-employed applicants at three times the overall rate; its flag is off for them | Director of beneficiary services |
 | The masker was not measured on transcribed handwriting | Data protection lead |
 
 > **Not a limit:** "results may occasionally be inaccurate". It names no failure and nobody owns it.

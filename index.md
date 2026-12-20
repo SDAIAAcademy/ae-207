@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-207/index.html"
@@ -202,4 +202,4 @@ A responsible-use and security pack for an application the participant built, fo
 
 SDAIA Academy · AI Engineering Track · Responsible and Secure AI Engineering Practice
 
-Course version 2027.5.0 · engine 1.1.1 · built 2026-12-20 · commit 4399409
+Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit 41cd0da

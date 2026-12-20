@@ -6,7 +6,7 @@
     "code": "AE-207",
     "title": "Responsible and Secure AI Engineering Practice",
     "lang": "en",
-    "version": "2027.5.0"
+    "version": "2027.6.0"
   },
   "questions": [
     {
@@ -874,7 +874,7 @@
       "explanation": "Both requests start from the same search of every store. The export includes the letters, replies, log rows, cache and index rows about her; the correction reaches the copies built from the wrong value: the cache is rebuilt from the corrected record and the old replies stop being presented as current, while the log stays a record of what was shown on the day.",
       "misconceptions": [
         "",
-        "Answers from one table; five other stores hold her data and two of them repeat the wrong number",
+        "Answers from one table; five other stores hold her data and three of them repeat the wrong number",
         "Lets retention do the correction; the officers read the wrong number for up to 14 months",
         "Searches by key instead of content, and rewrites a log that records what was shown on the day"
       ],
@@ -1227,7 +1227,7 @@
     {
       "id": "lo4-gate-and-list",
       "type": "single",
-      "prompt": "A team removed set_status from the tool list. A reviewer still asks for an approval gate before any status change. What is the reviewer's reasoning?",
+      "prompt": "A team removed set_status from the tool list, and the pipeline refuses any tool that is not on the list. A reviewer still asks for an approval gate before any status change. What is the reviewer's reasoning?",
       "options": [
         "Two controls always double the protection",
         "A list can be edited later; a gate in code holds whatever is on offer",
@@ -1790,7 +1790,7 @@
       "correct": [
         2
       ],
-      "explanation": "Draft 3 is within both limits (90 words, 13-word sentences) and is the only draft that says AI is used, who decides and how to reach a person. Draft 1 gives no route to a person, Draft 2 breaks both limits (130 words, 21-word sentences) with terms applicants do not know, and Draft 4 makes a promise no test supports.",
+      "explanation": "Draft 3 is within both limits (90 words, 13-word sentences) and is the only draft within them that says AI is used, who decides and how to reach a person. Draft 1 gives no route to a person, Draft 2 breaks both limits (130 words, 21-word sentences) with terms applicants do not know, and Draft 4 makes a promise no test supports.",
       "misconceptions": [
         "Treats disclosure alone as enough; with no route to a person the applicant cannot act",
         "Equates more technical detail with transparency; the draft breaks both limits and uses jargon",

@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:31:48Z",
-    "version": "2027.5.0",
-    "commit": "4399409"
+    "at": "2026-12-20T06:24:42Z",
+    "version": "2027.6.0",
+    "commit": "41cd0da"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-207",
     "code": "AE-207",
-    "version": "2027.5.0",
+    "version": "2027.6.0",
     "title": "Responsible and Secure AI Engineering Practice",
     "tagline": "Turn data protection, security and responsible-AI duties into tests, controls and records on one language model application, and defend its release conditions",
     "description": "Participants turn data protection, security and responsible-AI duties into engineering work on one application. For a fictional housing support fund that uses a language model to summarise applicant documents and an eligibility screening model, they turn the duties of an approved impact assessment into failing tests and a re-approval gate, pin every exit of personal data in the Kingdom, keep logs without personal data, mask identifiers before a hosted model, answer access and correction requests and prove deletions across every store, test the assistant against prepared injection and leakage attacks, add basic controls, score the risks with the national framework from test evidence, choose a fairness criterion for the screening model and correct for labels that exist only for approved cases, read model licences and provider terms, and write a system card and a plain-language statement of limits for case officers and applicants. Full attack and hardening work is left to AE-308.",
@@ -503,7 +503,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "Fairness criteria, missing labels, oversight",
-            "summary": "The owner chooses which error matters; labels from approved cases hide the misses; oversight grows with impact and irreversibility",
+            "summary": "The owner chooses which error matters; labels from assessed cases hide the misses; oversight grows with impact and irreversibility",
             "outcomes": [
               "Compute four fairness criteria by group and check the one the owner chose, with intervals",
               "Show how labels recorded only for assessed cases hide misses, and estimate them from a random review",

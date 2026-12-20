@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:31:48Z",
-    "version": "2027.5.0",
-    "commit": "4399409"
+    "at": "2026-12-20T06:24:42Z",
+    "version": "2027.6.0",
+    "commit": "41cd0da"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 4,
     "slides": 158,
-    "words": 10511,
+    "words": 10513,
     "notes": 142,
     "notes_ratio": 0.9,
     "activities": 14,
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Fairness, documentation and stakeholders",
       "slides": 49,
-      "words": 3273,
+      "words": 3275,
       "notes": 44,
       "notes_ratio": 0.9,
       "activities": 5,
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "System cards",
           "slides": 10,
-          "words": 622,
+          "words": 624,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,

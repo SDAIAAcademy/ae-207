@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-207",
   "code": "AE-207",
-  "version": "2027.5.0",
+  "version": "2027.6.0",
   "lang": "en",
   "title": {
     "en": "Responsible and Secure AI Engineering Practice",
@@ -486,7 +486,7 @@
             ],
             "stretch": "Lower the threshold for self-employed applicants until their miss rate meets the overall one, and say who may decide it"
           },
-          "summary": "The owner chooses which error matters; labels from approved cases hide the misses; oversight grows with impact and irreversibility"
+          "summary": "The owner chooses which error matters; labels from assessed cases hide the misses; oversight grows with impact and irreversibility"
         },
         {
           "title": "Model licences and provider terms",

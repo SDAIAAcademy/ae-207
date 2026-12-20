@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.6.0 (2026-12-20)
+
+Corrections after a check of every figure and statement against the labs. No answer key, lab data table or lab computation changed.
+
+- Fixed (slides): `limits-and-controls` now says that the screening model misses eligible self-employed applicants at three times the overall rate; the bare "three times as often" did not say compared with whom (against all other applicants it is about five times). The notes of `hidden-misses` no longer call the recorded rates "almost fair": both look low, and the self-employed gap still shows. The notes of `logs-hold-references` give 1,814 prompt characters, as Lab 1.2 prints (they said 1,830).
+- Fixed (labs): Lab 3.1 says what a report built on the recorded labels would show; Lab 3.3 counts fifteen measured results and its reference limit compares with the overall rate; the reference briefing of Lab 3.4 no longer calls the approval gate the only control that holds (validation and least privilege hold too); the fund's rules in Lab 3.2 no longer say that a re-test and a re-approval take up to 60 days (they take 25; 60 is the notice the fund asks for).
+- Fixed (practice bank): a misconception of `lo2-access-and-correction` counts three stores with the wrong number, the explanation of `lo6-notice` compares only the drafts within both limits, and the stem of `lo4-gate-and-list` says that the pipeline refuses a tool that is not on the list.
+- Fixed: the summary of Day 3 Session 1 in course.json says "assessed cases"; the capstone trainer notes list the questions that get the eligibility promise as found, and those that show it after separation.
+
 ## 2027.5.0 (2026-12-20)
 
 - Changed (speaker notes only): six questions asked for an answer that the session slide or an earlier slide had already shown. The notes of `flows-not-tables`, `location-not-stated`, `erase-as-found`, `one-text`, `before-and-after` and `for-applicants` now say what the room has seen and ask for what it has not.

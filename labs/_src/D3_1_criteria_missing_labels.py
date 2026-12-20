@@ -182,8 +182,8 @@ U.check(recorded["self_employed"] < row.loc["self_employed", "fnr"] / 2, "and hi
 
 # %% [markdown]
 # **Look at.** The misses are exactly the applications nobody assessed. A model retrained on
-# these labels learns from the cases the old model chose; a report built on them says the screening model is
-# almost fair. Never read "not assessed" as "not eligible".
+# these labels learns from the cases the old model chose; a report built on them shows
+# far fewer misses than there were, and less than half of the self-employed gap. Never read "not assessed" as "not eligible".
 #
 # ## 4 · An estimate from the random review (5')
 #

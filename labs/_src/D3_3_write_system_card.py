@@ -51,7 +51,7 @@ OWNERS = [p["name"] for p in U.json("people.json")]
 # %% [markdown]
 # ## The evidence
 #
-# Thirteen measured results from the labs, each under a key. The card may state a number only if
+# Fifteen measured results from the labs, each under a key. The card may state a number only if
 # it is one of these.
 
 # %%
@@ -197,7 +197,7 @@ def limits_and_controls() -> tuple[list, list]:
     limits = [
         {"limit": "A summary repeats what the letter says. A false statement in a letter appears in the summary as if it were a fact.", "owner": "Case-officer lead"},
         {"limit": "Words of hardship in a letter raise the urgent flag whether or not they are true.", "owner": "Case-officer lead"},
-        {"limit": "The screening model misses eligible self-employed applicants about three times as often as others. Its flag is not used for them.", "owner": "Director of beneficiary services"},
+        {"limit": "The screening model misses eligible self-employed applicants at about three times the overall rate. Its flag is not used for them.", "owner": "Director of beneficiary services"},
         {"limit": "For Region R4 there are too few past applications to say whether the screening model treats the region differently.", "owner": "Director of beneficiary services"},
         {"limit": "The attack results come from a scripted stand-in model and synthetic letters. They have not been measured on the model in production or on real letters.", "owner": "Information security officer"},
         {"limit": "The masker was measured on typed text. Handwritten letters that are transcribed, and names missing from its dictionary, were not measured.", "owner": "Data protection lead"},

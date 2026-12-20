@@ -3,8 +3,8 @@
 This guide covers the three things every lab leans on:
 the Personal Data Protection Law (PDPL) and the four national classification levels (more depth in
 FN-106), and the risk list for language model applications (more depth in AE-203). Read the official texts, not summaries of them. The addresses are
-in the course README under "Sources". Then take the entry quiz at the end: the trainer checks it at
-the start of Day 1.
+in the course README under "Sources". Then take the entry quiz at the end. It is a self-check:
+it carries no marks.
 
 ## 1 · The PDPL for builders (50 minutes)
 

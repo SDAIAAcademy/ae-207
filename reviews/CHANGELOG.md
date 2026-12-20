@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.7.0 (2026-12-20)
+
+The public text promises only what the course has. No lab, data, checkpoint or answer key changed.
+
+- Removed: the supervised scenario check, which had no paper in the course. Its 25% is shared between the other two parts: the capstone pack is now 75% of the result and the briefing with its questions 25%. Passing needs 70% overall and at least 60% on the capstone rubric. The README now says this too.
+- Changed: the evidence of outcome 1 is the work that shows it, the tests and re-approval decisions of Lab 1.1 and the table of data flows and exits in the capstone pack (`course.json`, README, notes of `where-the-rules-apply`).
+- Changed: the AI policy on the Day 1 rules slide no longer names the check. Assistants hint only in the control labs and may draft in the capstone.
+- Changed: the entry quiz in `labs/PREWORK.md` is a self-check without marks.
+
 ## 2027.6.0 (2026-12-20)
 
 Corrections after a check of every figure and statement against the labs. No answer key, lab data table or lab computation changed.

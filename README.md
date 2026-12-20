@@ -18,7 +18,7 @@ Participants turn data protection, security and responsible-AI duties into engin
 
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
-| LO1 | Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant | Awareness | an annotated diagram and a re-approval decision for a proposed change, scored against a rubric in the supervised check |
+| LO1 | Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant | Awareness | failing tests for four duties and a re-approval decision on each of five proposed changes (Lab 1.1), and the table of data flows and exits in the capstone pack |
 | LO2 | Implement and test the personal data controls of an AI application: masking before a hosted model, endpoints pinned in the Kingdom, logs without personal data, access and correction requests, and retention and deletion that reach every store, given the assistant's pipeline and synthetic applicant records | Applied | an exit table, code changes and tests showing that identifiers never reach the model or the logs and that a request reaches every store |
 | LO3 | Test a language model application against prepared injection and data-leakage cases mapped to a standard risk list, and record which succeed, given the case assistant and 20 prepared attack documents | Applied | a test log with the outcome of every attack, mapped to the risk list |
 | LO4 | Implement basic controls: separation of untrusted content, output validation, least-privilege tool access and a human approval step for decisions about people, given the attack results and the assistant's code | Applied | a re-run showing fewer successful attacks, with each remaining one explained |
@@ -71,7 +71,9 @@ A responsible-use and security pack for an application the participant built, fo
 
 The supplied application and the templates of the pack are in `labs/capstone/`. The rubric: data flows and privacy controls 25, attack testing and controls 25, risk register 20, system card 15, statement of limits 15.
 
-**Before Day 1:** [`labs/PREWORK.md`](labs/PREWORK.md), two hours on the PDPL, the classification levels and the risk list, with an entry quiz. **After the course:** the follow-up task applies the same pack to an application from the participant's own work, with personal data removed.
+**Assessment:** the pack, scored with this rubric, is 75% of the result; the briefing with its questions is 25%. Passing needs 70% overall and at least 60% on the rubric.
+
+**Before Day 1:** [`labs/PREWORK.md`](labs/PREWORK.md), two hours on the PDPL, the classification levels and the risk list, with an entry quiz as a self-check, without marks. **After the course:** the follow-up task applies the same pack to an application from the participant's own work, with personal data removed.
 
 ## Prerequisites
 

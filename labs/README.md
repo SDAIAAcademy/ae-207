@@ -20,7 +20,7 @@
 | Day 3 | Session 3 · System cards | [`D3_3_write_system_card.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_3_write_system_card.ipynb) |
 | Day 3 | Session 4 · Communicating limits to stakeholders | [`D3_4_rewrite_limits_section.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-207/blob/main/labs/D3_4_rewrite_limits_section.ipynb) |
 
-Before Day 1: [`PREWORK.md`](PREWORK.md), two hours with an entry quiz. For the capstone: [`capstone/`](capstone/README.md).
+Before Day 1: [`PREWORK.md`](PREWORK.md), two hours with an entry quiz as a self-check. For the capstone: [`capstone/`](capstone/README.md).
 
 ## The case and its data
 

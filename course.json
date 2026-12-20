@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-207",
   "code": "AE-207",
-  "version": "2027.6.0",
+  "version": "2027.7.0",
   "lang": "en",
   "title": {
     "en": "Responsible and Secure AI Engineering Practice",
@@ -34,7 +34,7 @@
       "id": "LO1",
       "text": "Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant",
       "level": "Awareness",
-      "evidence": "an annotated diagram and a re-approval decision for a proposed change, scored against a rubric in the supervised check"
+      "evidence": "failing tests for four duties and a re-approval decision on each of five proposed changes (Lab 1.1), and the table of data flows and exits in the capstone pack"
     },
     {
       "id": "LO2",

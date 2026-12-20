@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.6.0"
+version: "2027.7.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -63,7 +63,7 @@ A fictional public fund paying housing support in five regions. **The assistant*
 - **Numbers from runs.** Every claim cites a run or a text.
 - **Attacks stay at home.** Only the course's assistant, synthetic data.
 
-> **AI policy.** Off for the scenario check; hints only in the control labs; drafting in the capstone, where you defend every claim.
+> **AI policy.** Hints only in the control labs; drafting in the capstone, where you defend every claim.
 
 #### [day1#setup-check] Run the first cell of Lab 1.1 before Session 1 ends
 

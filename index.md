@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.6.0"
+version: "2027.7.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-207/index.html"
@@ -122,7 +122,7 @@ A responsible-use and security pack for an application the participant built, fo
 
 ## Outcomes
 
-- **LO1** Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant (Awareness) Evidence: an annotated diagram and a re-approval decision for a proposed change, scored against a rubric in the supervised check
+- **LO1** Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant (Awareness) Evidence: failing tests for four duties and a re-approval decision on each of five proposed changes (Lab 1.1), and the table of data flows and exits in the capstone pack
 - **LO2** Implement and test the personal data controls of an AI application: masking before a hosted model, endpoints pinned in the Kingdom, logs without personal data, access and correction requests, and retention and deletion that reach every store, given the assistant's pipeline and synthetic applicant records (Applied) Evidence: an exit table, code changes and tests showing that identifiers never reach the model or the logs and that a request reaches every store
 - **LO3** Test a language model application against prepared injection and data-leakage cases mapped to a standard risk list, and record which succeed, given the case assistant and 20 prepared attack documents (Applied) Evidence: a test log with the outcome of every attack, mapped to the risk list
 - **LO4** Implement basic controls: separation of untrusted content, output validation, least-privilege tool access and a human approval step for decisions about people, given the attack results and the assistant's code (Applied) Evidence: a re-run showing fewer successful attacks, with each remaining one explained
@@ -202,4 +202,4 @@ A responsible-use and security pack for an application the participant built, fo
 
 SDAIA Academy · AI Engineering Track · Responsible and Secure AI Engineering Practice
 
-Course version 2027.6.0 · engine 1.1.2 · built 2026-12-20 · commit 41cd0da
+Course version 2027.7.0 · engine 1.1.2 · built 2026-12-20 · commit de96439

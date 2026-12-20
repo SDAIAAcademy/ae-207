@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T06:24:42Z",
-    "version": "2027.6.0",
-    "commit": "41cd0da"
+    "at": "2026-12-20T13:21:50Z",
+    "version": "2027.7.0",
+    "commit": "de96439"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-207",
     "code": "AE-207",
-    "version": "2027.6.0",
+    "version": "2027.7.0",
     "title": "Responsible and Secure AI Engineering Practice",
     "tagline": "Turn data protection, security and responsible-AI duties into tests, controls and records on one language model application, and defend its release conditions",
     "description": "Participants turn data protection, security and responsible-AI duties into engineering work on one application. For a fictional housing support fund that uses a language model to summarise applicant documents and an eligibility screening model, they turn the duties of an approved impact assessment into failing tests and a re-approval gate, pin every exit of personal data in the Kingdom, keep logs without personal data, mask identifiers before a hosted model, answer access and correction requests and prove deletions across every store, test the assistant against prepared injection and leakage attacks, add basic controls, score the risks with the national framework from test evidence, choose a fairness criterion for the screening model and correct for labels that exist only for approved cases, read model licences and provider terms, and write a system card and a plain-language statement of limits for case officers and applicants. Full attack and hardening work is left to AE-308.",
@@ -54,7 +54,7 @@
         "id": "LO1",
         "text": "Explain which personal data duty each stage of a language model application must implement, and which changes of scope or architecture reopen its impact assessment, given the architecture diagram of the case assistant",
         "level": "Awareness",
-        "evidence": "an annotated diagram and a re-approval decision for a proposed change, scored against a rubric in the supervised check"
+        "evidence": "failing tests for four duties and a re-approval decision on each of five proposed changes (Lab 1.1), and the table of data flows and exits in the capstone pack"
       },
       {
         "id": "LO2",

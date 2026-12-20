@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T06:24:42Z",
-    "version": "2027.6.0",
-    "commit": "41cd0da"
+    "at": "2026-12-20T13:21:50Z",
+    "version": "2027.7.0",
+    "commit": "de96439"
   },
   "lang": "en",
   "dir": "ltr",
@@ -42,7 +42,7 @@
       "n": 4,
       "session": 0,
       "title": "A duty counts when a test, a log or a record shows it",
-      "text": "How this course works A duty counts when a test, a log or a record shows it Two builds As found, and the reference build. Numbers from runs Every claim cites a run or a text. Attacks stay at home Only the course's assistant, synthetic data. AI policy. Off for the scenario check; hints only in the control labs; drafting in the capstone, where you defend every claim.",
+      "text": "How this course works A duty counts when a test, a log or a record shows it Two builds As found, and the reference build. Numbers from runs Every claim cites a run or a text. Attacks stay at home Only the course's assistant, synthetic data. AI policy. Hints only in the control labs; drafting in the capstone, where you defend every claim.",
       "href": "../slides/day1.html#how-this-course-works"
     },
     {

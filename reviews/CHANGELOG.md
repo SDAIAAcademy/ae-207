@@ -1,5 +1,10 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+- Changed (speaker notes only): six questions asked for an answer that the session slide or an earlier slide had already shown. The notes of `flows-not-tables`, `location-not-stated`, `erase-as-found`, `one-text`, `before-and-after` and `for-applicants` now say what the room has seen and ask for what it has not.
+- Fixed (speaker notes only): `four-criteria` and `the-pack` asked about a row or a part before its press showed it; the question now follows the press. `erase-as-found` said that the function reports success; it returns without an error and reports nothing.
+
 ## 2027.4.0 (2026-12-16)
 
 - Changed (pacing): every deck now reveals lists, cards, flows and result cells one press at a time, in speaking order, with the answer last; the speaker notes say what each press shows and what to ask before it.

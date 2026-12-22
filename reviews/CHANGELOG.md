@@ -2,9 +2,10 @@
 
 ## 2027.8.0 (2026-12-22)
 
-The description and outcome 5 say what the data holds. No slide, lab, data, checkpoint key or practice-question key changed.
+The description and outcome 5 say what the data holds, and one slide is more exact. No slide id, lab, data, checkpoint key or practice-question key changed.
 
 - The description and outcome 5 said that labels exist only for "approved cases". In Lab 3.1 and on the slides the labels exist only for assessed cases, so both texts now say "assessed cases".
+- Day 1, the slide on transfers outside the Kingdom: without adequate protection abroad, appropriate safeguards open the way only in the cases that the transfer regulation lists.
 
 ## 2027.7.0 (2026-12-20)
 

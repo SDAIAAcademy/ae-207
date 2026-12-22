@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.7.0"
+version: "2027.8.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -260,7 +260,7 @@ Course map: Day 1 of 3, session 2 of 4
 
 *Unstated locations*
 
-- Personal data sent outside the Kingdom is a transfer, allowed where protection abroad is adequate or appropriate safeguards are in place, with a few narrow exceptions.
+- Personal data sent outside the Kingdom is a transfer, allowed where protection abroad is adequate or, only in the cases the regulation lists, under appropriate safeguards.
 - An unstated location cannot be shown to be here: treat it as a transfer.
 - Action: get the location in writing, or stop the flow.
 

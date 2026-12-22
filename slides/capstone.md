@@ -1,7 +1,7 @@
 ---
 course: "Responsible and Secure AI Engineering Practice"
 code: "AE-207"
-version: "2027.7.0"
+version: "2027.8.0"
 deck: "capstone"
 day: 4
 language: "en"

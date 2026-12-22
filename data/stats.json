@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:21:50Z",
-    "version": "2027.7.0",
-    "commit": "de96439"
+    "at": "2026-12-22T13:30:04Z",
+    "version": "2027.8.0",
+    "commit": "fe9432b"
   },
   "lang": "en",
   "dir": "ltr",
@@ -891,7 +891,7 @@
     },
     {
       "id": "LO5",
-      "text": "Analyse the risks of an AI application, including a fairness criterion for the screening model, selection bias from labels that exist only for approved cases, and the licence and provider terms of candidate models, and record each in a risk register with likelihood, impact, treatment and owner, given screening predictions with group fields and the terms of two candidate models",
+      "text": "Analyse the risks of an AI application, including a fairness criterion for the screening model, selection bias from labels that exist only for assessed cases, and the licence and provider terms of candidate models, and record each in a risk register with likelihood, impact, treatment and owner, given screening predictions with group fields and the terms of two candidate models",
       "level": "Applied",
       "slides": [
         "day2#the-scale",

@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.8.0 (2026-12-22)
+
+The description and outcome 5 say what the data holds. No slide, lab, data, checkpoint key or practice-question key changed.
+
+- The description and outcome 5 said that labels exist only for "approved cases". In Lab 3.1 and on the slides the labels exist only for assessed cases, so both texts now say "assessed cases".
+
 ## 2027.7.0 (2026-12-20)
 
 The public text promises only what the course has. No lab, data, checkpoint or answer key changed.
